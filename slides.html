@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'IA, ton nouveau collègue</title>
 <style>
-  /* Charte MGH Consulting : tokens de brand.css, police Sora, fond clair, un seul accent rouge par slide. */
+  /* Charte Maxime GHIGNET : tokens de brand.css, police Sora, fond clair, un seul accent rouge par slide. */
   @font-face { font-family: "Sora"; src: url("assets/Sora-VariableFont_wght.ttf") format("truetype"); font-weight: 100 800; font-style: normal; }
+  @font-face { font-family: "Patrick Hand"; src: url("assets/PatrickHand-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
 
   :root {
     --mgh-navy: #14246b;
@@ -81,7 +82,62 @@
   /* Page de titre : titre à gauche, grand aplat jaune à droite avec le symbole seul. */
   .title { justify-content: center; gap: 28px; padding: 60px 560px 40px 72px; }
   .title::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 460px; background: var(--mgh-yellow) url("assets/mgh-symbole-mono-marine.svg") center / 230px no-repeat; }
+  .title .team { width: 300px; height: auto; }
+  /* Slides en cours de relecture : badge et liseré, à retirer une fois validées. */
+  .slide.draft { outline: 4px dashed var(--mgh-yellow); outline-offset: -12px; }
+  .slide.draft::before { content: "Nouveau · à valider"; position: absolute; top: 24px; right: 40px; padding: 4px 14px; border-radius: 999px; background: var(--mgh-yellow); color: var(--mgh-ink); font-size: 15px; font-weight: 700; }
+  /* Faux posts LinkedIn : noms et avatars inventés. */
+  .post { display: flex; flex-direction: column; background: #fff; border: 1.5px solid var(--mgh-line); border-radius: 12px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(20, 36, 107, .08); font-size: 20px; line-height: 1.4; }
+  .post .author { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .post img.avatar { object-fit: cover; }
+  .post .avatar { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--c); color: #fff; font-size: 20px; font-weight: 700; }
+  .post .name { display: block; font-size: 17px; font-weight: 700; line-height: 1.2; }
+  .post .meta { display: block; font-size: 13px; color: var(--mgh-text-muted); line-height: 1.3; }
+  .post .text { font-size: 22px; margin-bottom: 14px; }
+  .post .reactions { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--mgh-line); font-size: 14px; color: var(--mgh-text-muted); display: flex; justify-content: space-between; }
+  /* Décor GitHub (commentaires) et post-it : noms et contenus inventés. */
+  .gh { gap: 16px; max-width: 1000px; }
+  .gh-comment { border: 1px solid #d0d7de; border-radius: 6px; background: #fff; font-size: 20px; line-height: 1.45; overflow: hidden; }
+  .gh-comment header { display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: #f6f8fa; border-bottom: 1px solid #d0d7de; font-size: 15px; color: #57606a; }
+  .gh-comment header strong { color: #1f2328; }
+  .gh-comment .avatar { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; font-size: 11px; font-weight: 700; }
+  .gh-ref { color: #0969da; font-weight: 600; }
+  .gh-comment p { padding: 10px 16px; line-height: 1.35; }
+  /* Irrégularité voulue : tailles, décalages, rotations et chevauchements différents (propriétés individuelles, pour ne pas gêner l'animation .step). */
+  .posts { grid-template-columns: 1.1fr 1fr 1.25fr; align-items: start; gap: 0; margin-top: 10px; }
+  .posts .post:nth-child(1) { rotate: -3deg; translate: 0 30px; font-size: 24px; padding: 24px 26px; z-index: 1; }
+  .posts .post:nth-child(2) { rotate: 2.2deg; translate: -18px 150px; font-size: 17px; z-index: 2; }
+  .posts .post:nth-child(3) { rotate: -1.2deg; translate: -10px 10px; font-size: 26px; padding: 26px 28px; }
+  .posts .post:nth-child(1) .text { font-size: 28px; }
+  .posts .post:nth-child(2) .text { font-size: 20px; }
+  .posts .post:nth-child(3) .text { font-size: 32px; }
+  .gh { margin-top: -14px; gap: 0; max-width: 1080px; }
+  .gh-comment footer { padding: 2px 16px 10px; line-height: 1.2; font-size: 14px; color: #57606a; display: flex; align-items: center; gap: 8px; }
+  .gh-status { margin-left: auto; padding: 0 10px; border-radius: 999px; background: #cf222e; color: #fff; font-size: 13px; font-weight: 700; }
+  .gh-status.merged { background: #8250df; }
+  .gh-comment ul { list-style: none; padding: 0 16px 6px; display: flex; gap: 18px; font-size: .75em; font-weight: 600; color: #1a7f37; }
+  .gh-comment.refractaire { border-color: #cf222e; box-shadow: inset 6px 0 0 #cf222e; rotate: -1.4deg; translate: -10px 10px; width: 74%; font-size: 24px; }
+  .gh-comment.refractaire header { background: #ffebe9; }
+  .gh-comment.testeur { border-color: #bf8700; box-shadow: inset 6px 0 0 #bf8700; rotate: .9deg; translate: 110px 6px; width: 90%; font-size: 16px; z-index: 1; }
+  .gh-comment.testeur header { background: #fff8c5; }
+  .gh-comment.pilote { border-color: #1a7f37; box-shadow: inset 6px 0 0 #1a7f37; rotate: -.6deg; translate: 20px -16px; width: 84%; font-size: 19px; }
+  .gh-comment.pilote header { background: #dafbe1; }
+  .postit { position: relative; }
+  .postit::before { content: ""; position: absolute; top: -12px; left: 50%; width: 90px; height: 26px; margin-left: -45px; background: rgba(255, 255, 255, .55); border: 1px solid rgba(20, 36, 107, .08); rotate: -4deg; }
+  .postit .who { display: flex; align-items: center; gap: 12px; }
+  .postit .who img { width: 56px; height: 56px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(20, 36, 107, .25); }
+  .postit:nth-child(2) .who { flex-direction: row-reverse; justify-content: flex-end; }
+  .postits { grid-template-columns: 1fr 1.25fr .9fr; align-items: start; gap: 0; margin-top: 10px; }
+  .postit { display: flex; flex-direction: column; gap: 16px; padding: 26px 24px 20px; background: var(--paper); font-family: "Patrick Hand", cursive; line-height: 1.3; color: #2b2b3a; box-shadow: 0 10px 14px -8px rgba(20, 36, 107, .35); }
+  .postit .who { font-size: 18px; color: var(--mgh-text-muted); }
+  .postit:nth-child(1) { rotate: 3deg; translate: 0 20px; font-size: 34px; }
+  .postit:nth-child(2) { rotate: -3.5deg; translate: -14px 170px; font-size: 30px; z-index: 1; }
+  .postit:nth-child(3) { rotate: 1.5deg; translate: -22px 60px; padding: 20px 18px 16px; font-size: 26px; }
+  .quote { font-size: 30px; line-height: 1.3; font-style: italic; }
+  .quote small { display: block; margin-top: 8px; font-size: 16px; font-style: normal; color: var(--mgh-text-muted); }
+
   .hint { font-size: 18px; color: var(--mgh-text-muted); }
+  .hint kbd { display: inline-block; min-width: 1.6em; padding: 2px 8px; margin: 0 2px; border: 1px solid var(--mgh-text-muted); border-bottom-width: 3px; border-radius: 6px; background: #fff; color: var(--mgh-ink); font: inherit; font-weight: 700; text-align: center; }
 
   /* Cartes : barre jaune = bonne pratique, barre rouge = piège, neutre = information. */
   .card { background: var(--mgh-tint); border: 1.5px solid var(--mgh-line); border-radius: 18px; padding: 20px 24px; font-size: 20px; line-height: 1.45; }
@@ -115,16 +171,51 @@
   /* Un mot qui n'est pas celui de l'équipe. */
   .chip.off { border-color: var(--mgh-red); color: var(--mgh-red); text-decoration: line-through; }
 
-  /* Les tiroirs de la présentation : une commode bleue, chaque tiroir s'ouvre au clic et dit ce qu'il te laisse. */
-  .drawers { list-style: none; display: flex; flex-direction: column; gap: 12px; width: 960px; padding: 14px; border-radius: 18px; background: var(--mgh-navy); }
-  .drawer { display: grid; grid-template-columns: 52px 210px 1fr 30px; align-items: center; gap: 16px; padding: 18px 24px; border-radius: 12px; background: #fff; font-size: 21px; transition: transform .35s ease, box-shadow .35s ease; }
-  .drawers .step { opacity: 1; transform: none; }
-  .drawer:is(.shown, .open) { transform: translateX(56px); box-shadow: -10px 10px 0 rgba(15, 28, 84, .35); }
-  .drawer .num { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--mgh-yellow); font-size: 20px; font-weight: 700; }
-  .drawer .name { font-weight: 700; }
-  .drawer .gain { color: var(--mgh-text-muted); opacity: 0; transition: opacity .3s ease .15s; }
-  .drawer:is(.shown, .open) .gain { opacity: 1; }
-  .drawer .knob { justify-self: end; width: 22px; height: 22px; border-radius: 50%; background: var(--mgh-yellow); border: 3px solid var(--mgh-ink); }
+  /* Trois étapes : le collègue progresse de gauche à droite, une ligne relie les numéros. */
+  .path { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 8px; }
+  .path li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .path img { height: 330px; }
+  .path .num { position: relative; z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--mgh-yellow); font-size: 26px; font-weight: 700; }
+  .path li:not(:last-child)::after { content: ""; position: absolute; left: 50%; right: -50%; bottom: 62px; height: 4px; background: var(--mgh-yellow); }
+  .path.small { margin-top: 0; }
+  .path.small img { height: 150px; }
+  .path.small .num { width: 34px; height: 34px; font-size: 18px; }
+  .path.small .name { font-size: 20px; }
+  .path.small li { gap: 8px; }
+  .path.small li:not(:last-child)::after { bottom: 36px; height: 3px; }
+  .path.plain li::after { display: none; }
+  .path.plain .name { font-size: 24px; color: var(--mgh-ink); }
+  /* Trame de la slide 7 : chaque étape marque un endroit différent (sur lui, autour de lui, en lui) ; un fil pointillé les relie. */
+  .path.trame { align-items: start; position: relative; }
+  .path.trame li { gap: 2px; z-index: 1; }
+  .path.trame .sub { font-size: 16px; color: var(--mgh-text-muted); }
+  .path.trame li::after { display: none; }
+  .path.trame .scene { position: relative; display: block; width: 190px; height: 190px; }
+  .path.trame .who { position: absolute; left: 50%; bottom: 0; height: 170px; width: auto; translate: -50% 0; z-index: 1; }
+  .path.trame li:nth-child(1) .scene { rotate: -2deg; }
+  .path.trame li:nth-child(2) { margin-top: 20px; }
+  .path.trame li:nth-child(2) .scene { rotate: 1.5deg; }
+  .path.trame li:nth-child(3) { margin-top: -6px; }
+  .path.trame li:nth-child(3) .scene { rotate: -1deg; }
+  .path.trame .gadget { position: absolute; height: 60px; z-index: 2; }
+  .path.trame .g1 { left: -4px; top: 70px; rotate: -14deg; z-index: 0; }
+  .path.trame .g2 { right: -4px; top: 0; rotate: 12deg; }
+  .path.trame .g3 { right: -6px; top: 8px; rotate: 10deg; height: 52px; z-index: 0; }
+  .path.trame .decor { position: absolute; left: -34px; top: -8px; width: 100px; rotate: -4deg; z-index: 0; }
+  .path.trame .decor.panel { left: auto; right: -30px; top: 6px; width: 84px; rotate: 6deg; z-index: 0; }
+  .slide.hero:has(.trame).active { grid-template-columns: 340px 1fr; }
+  .hero:has(.trame) .mascot { width: 340px; height: 425px; }
+  .path.trame .scene { width: 235px; height: 235px; }
+  .path.trame .who { height: 215px; }
+  .path.trame .gadget { height: 72px; }
+  .path.trame .g1 { top: 90px; }
+  .path.trame .g3 { height: 64px; }
+  .path.trame .decor { width: 125px; left: -42px; }
+  .path.trame .decor.panel { width: 104px; right: -34px; }
+  .path.trame .sub { font-size: 18px; }
+  /* Dernière étape : le collègue rayonne. */
+  .path li:nth-child(3) img { filter: drop-shadow(0 0 18px #ffcb00) drop-shadow(0 0 6px #ffcb00); }
+  .path .name { font-size: 30px; font-weight: 700; }
 
   .seq { display: flex; flex-direction: column; gap: 10px; font-size: 20px; }
   .seq div + div::before { content: "↓"; display: block; color: var(--mgh-text-muted); font-size: 24px; margin-bottom: 4px; }
@@ -190,6 +281,11 @@
   .hero .mascot { width: 448px; height: 560px; }
   .with-mascot .stack { gap: 16px; }
   .hero .stack { gap: 24px; }
+  /* Un exemple de message : étiquette, mauvaise version petite et barrée, bonne version en bulle décalée. */
+  .intro-example { gap: 10px; }
+  .example-tag { align-self: flex-start; margin-top: 10px; padding: 2px 14px; border: 2px dashed var(--mgh-navy); border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mgh-navy); rotate: -3deg; }
+  .bubble-bad { align-self: flex-start; max-width: 340px; padding: 8px 16px; border-radius: 16px 16px 16px 4px; background: #e9ebf3; color: var(--mgh-text-muted); font-family: var(--mono); font-size: 16px; text-decoration: line-through; text-decoration-color: var(--mgh-red); rotate: -1.5deg; }
+  .bubble-good { align-self: flex-end; max-width: 620px; margin-top: 4px; padding: 14px 20px; border-radius: 18px 18px 4px 18px; background: #fff; border: 3px solid var(--mgh-navy); color: var(--mgh-ink); font-size: 19px; line-height: 1.5; rotate: .8deg; box-shadow: 8px 8px 0 var(--mgh-yellow); }
   .say { font-family: var(--mono); font-size: 17px; line-height: 1.5; margin-top: 6px; }
 
   /* Les cinq niveaux de la mascotte, côte à côte, avec ce que chacun permet de faire. */
@@ -211,7 +307,7 @@
 
   .prompt-stack { display: grid; grid-template-columns: 520px 1fr; gap: 32px; align-items: center; }
   /* Fichiers et arborescences : du texte brut, lu tel quel. */
-  .files { font-family: var(--mono); font-size: 17px; line-height: 1.6; white-space: pre; text-align: left; background: var(--mgh-tint); border-radius: 12px; padding: 12px 20px; }
+  .files { font-family: var(--mono); font-size: 17px; line-height: 1.2; white-space: pre; text-align: left; background: var(--mgh-tint); border-radius: 12px; padding: 12px 20px; }
   .files .hint-text { color: var(--mgh-text-muted); }
   /* La fenêtre de contexte comme un bureau qui se remplit ; le repère marque où la qualité commence à baisser. */
   .context-meter { position: relative; height: 28px; border-radius: 14px; margin: 26px 0 4px; background: linear-gradient(to right, var(--mgh-yellow) 0 25%, rgba(255, 45, 45, .45) 25% 80%, var(--mgh-line) 80%); }
@@ -299,7 +395,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     #inventory *, #inventory .slots li { animation: none !important; transition: none; }
-    .drawer, .drawer .gain, .tuning .knob, .tuning .track::before, .tuning .to { transition: none; }
+    .tuning .knob, .tuning .track::before, .tuning .to { transition: none; }
     #inventory.full .sparkle { opacity: 1; }
     .slide.active { animation: none; }
     .step { transition: none; transform: none; }
@@ -328,24 +424,79 @@
 
   <!-- Ouverture -->
   <section class="slide title" aria-label="Titre">
-    <p class="eyebrow">Démarrer avec l'IA</p>
-    <h1>L'IA, ton nouveau <span class="good-text">collègue</span></h1>
-    <p class="lead">Tu t'en sers déjà. Pas encore à pleine puissance.</p>
-    <p class="hint">→ pour avancer · ← pour reculer · F pour le plein écran · N pour les notes</p>
+    <p class="eyebrow">L'IA, ton nouveau collègue</p>
+    <h1>Prompt to <span class="good-text">market</span></h1>
+    <p class="lead">Comprendre l'IA pour mieux la maîtriser</p>
+    <img class="team" src="assets/mascot/10-team-hello.svg" alt="" aria-hidden="true">
+    <p class="hint"><kbd>N</kbd> pour les notes · <kbd>F</kbd> pour le plein écran</p>
   </section>
 
-  <!-- L'écart : la salle le constate elle-même, à main levée. -->
-  <section class="slide statement" aria-label="Qui a utilisé une IA ?">
-    <p class="big">Qui a utilisé une IA cette semaine ?</p>
-    <p class="big step">… pour autre chose que <span class="warn-text">poser une question</span> ?</p>
+  <!-- État des lieux : où en est-on vraiment, et ce qu'on entend autour. -->
+  <section class="slide draft" aria-label="Ce qu'on entend autour">
+    <h2>L'IA, racontée sur LinkedIn…</h2>
+    <div class="grid cols-3 posts">
+      <article class="post">
+        <div class="author"><img class="avatar" src="assets/avatars/julien.svg" alt=""><span><span class="name">Julien Marchand</span><span class="meta">Fondateur &amp; AI Builder · Growth hacker</span><span class="meta">il y a 2 h · 🌐</span></span></div>
+        <p class="text">J'ai une ferme d'agents qui travaillent pour moi jour et nuit. 🚀</p>
+        <div class="reactions"><span>👍 ❤️ 2 481</span><span>317 commentaires</span></div>
+      </article>
+      <article class="post">
+        <div class="author"><img class="avatar" src="assets/avatars/sophie.svg" alt=""><span><span class="name">Sophie Lemaire</span><span class="meta">Head of Everything · Speaker</span><span class="meta">il y a 5 h · 🌐</span></span></div>
+        <p class="text">Le matin, je fais mon daily en visio avec mes agents IA.</p>
+        <div class="reactions"><span>👍 ❤️ 1 126</span><span>204 commentaires</span></div>
+      </article>
+      <article class="post">
+        <div class="author"><img class="avatar" src="assets/avatars/karim.svg" alt=""><span><span class="name">Karim Benali</span><span class="meta">CEO · Serial entrepreneur</span><span class="meta">il y a 1 h · 🌐</span></span></div>
+        <p class="text">J'ai licencié tous mes salariés ;-)</p>
+        <div class="reactions"><span>👍 ❤️ 3 902</span><span>1 058 commentaires</span></div>
+      </article>
+    </div>
     <aside class="notes">
-      <p>Tu as sans doute utilisé une IA cette semaine : ChatGPT, Claude, peu importe. Mais probablement pour poser une question et lire la réponse. C'est le cas de presque tout le monde.</p>
-      <p>Voilà l'écart. Tu as entre les mains un outil capable de mener un projet avec toi, et tu t'en sers comme d'un moteur de recherche qui parle bien.</p>
+      <p>Autour de nous, surtout sur LinkedIn, on entend des histoires spectaculaires. Il y a du vrai et du moins vrai.</p>
+      <p>Résultat : entre ce discours et sa propre pratique, on ne sait pas où se situer. C'est de là qu'on part.</p>
+    </aside>
+  </section>
+
+  <section class="slide draft" aria-label="État des lieux : les Product Managers">
+    <h2>Côté Product Managers</h2>
+    <div class="grid cols-3 postits">
+      <article class="postit" style="--paper:#fff3a3"><p>On me dit que je peux aller plus vite avec l'IA, mais je ne sais pas par où commencer.</p><span class="who"><img src="assets/avatars/camille.svg" alt="">Camille, PM</span></article>
+      <article class="postit" style="--paper:#ffd1e0"><p>Je lui ai demandé un résumé d'entretiens, il a tout mélangé. Je ne sais pas quoi lui dire.</p><span class="who"><img src="assets/avatars/nicolas.svg" alt="">Nicolas, PM</span></article>
+      <article class="postit" style="--paper:#c9f0d8"><p>Je n'ai pas le temps de me former. Je fais comment, pour mon prochain brief ?</p><span class="who"><img src="assets/avatars/lea.svg" alt="">Léa, PM</span></article>
+    </div>
+    <aside class="notes">
+      <p>Côté produit, c'est souvent la même phrase : on entend qu'on peut aller plus vite, sans savoir par où commencer.</p>
+    </aside>
+  </section>
+
+  <section class="slide draft" aria-label="État des lieux : les développeurs">
+    <h2>Côté développeurs</h2>
+    <div class="stack gh">
+      <article class="gh-comment refractaire">
+        <header><span class="avatar" style="--c:#cf222e" aria-hidden="true">TR</span><strong>thomas-roux</strong> a demandé des modifications</header>
+        <p>Le temps que j’explique ce que je veux à la machine, j’ai déjà fini de coder la feature proprement.</p>
+        <footer>👎 2<span class="gh-status">Changes requested</span></footer>
+      </article>
+      <article class="gh-comment testeur">
+        <header><span class="avatar" style="--c:#bf8700" aria-hidden="true">CP</span><strong>claire-petit</strong> a commenté sur <span class="gh-ref">#482</span></header>
+        <p>Faudrait vraiment que je prenne le temps d'apprendre à faire de bons prompts, mais sous la pression du sprint, je reviens à mes vieilles habitudes.</p>
+        <footer>🤔 3 · 👀 1</footer>
+      </article>
+      <article class="gh-comment pilote">
+        <header><span class="avatar" style="--c:#1a7f37" aria-hidden="true">AM</span><strong>alex-morel</strong> a fusionné <span class="gh-ref">#486</span></header>
+        <p>Je n'ai pas ouvert mon IDE depuis trois mois. Je décris, il code, je relis la PR.</p>
+        <ul><li>✓ 14 PR cette semaine</li><li>✓ Tests au vert</li><li>✓ Déployé</li></ul>
+        <footer>🚀 12 · 🎉 8<span class="gh-status merged">Merged</span></footer>
+      </article>
+    </div>
+    <aside class="notes">
+      <p>Côté développeurs, on trouve de tout dans la même équipe : les réfractaires, ceux qui testent, et ceux qui ne touchent presque plus leur IDE.</p>
+      <p>Trois attitudes face au même outil : l'écart se creuse vite.</p>
     </aside>
   </section>
 
   <section class="slide statement" aria-label="La promesse">
-    <p class="big">À la fin, tu sauras <span class="good-text">lancer un projet</span> qui exploite vraiment l'IA, sur <span class="good-text">ton sujet de discovery</span>.</p>
+    <p class="big">Alors, faut-il utiliser l'IA ? Si oui, <span class="good-text">comment</span> ?</p>
     <aside class="notes">
       <p>À la fin de cette présentation, tu sauras lancer un projet qui exploite vraiment l'IA, sur l'un de tes propres sujets de discovery.</p>
       <p>Pourquoi maintenant ? Côté dev, beaucoup ont déjà pris le virage. Côté produit, on en est encore souvent à la question-réponse.</p>
@@ -356,17 +507,12 @@
   <!-- Le nouveau collègue -->
   <section class="slide with-mascot" aria-label="Ton nouveau collègue">
     <img class="mascot" src="assets/mascot/00-hello.svg" alt="Le collègue IA, sans équipement, nous fait coucou de la main.">
-    <div class="stack">
+    <div class="stack intro-example">
       <h2>Vois l'IA comme ton nouveau collègue</h2>
       <p class="lead">Il vient de rejoindre ton équipe. Il est brillant. <strong>On lui parle comme à un humain.</strong></p>
-      <div class="card warn step">
-        <h3>Pas comme à un système</h3>
-        <p class="say">irritants gestion stocks entretiens</p>
-      </div>
-      <div class="card good step">
-        <h3>Comme à un humain</h3>
-        <p class="say">Je prépare une discovery sur la gestion des stocks. Voici un document qui explique le contexte, et des verbatims d'entretiens. Regroupe-les par irritant, cite le verbatim qui appuie chaque groupe, et dis-moi ce qui manque pour conclure. Si un point n'est pas clair, demande-moi.</p>
-      </div>
+      <span class="example-tag">Exemple</span>
+      <p class="bubble-bad">irritants gestion stocks entretiens</p>
+      <p class="bubble-good">Je prépare une discovery sur la gestion des stocks. Voici un document qui explique le contexte, et des verbatims d'entretiens. Regroupe-les par irritant, cite le verbatim qui appuie chaque groupe, et dis-moi ce qui manque pour conclure. Si un point n'est pas clair, demande-moi.</p>
     </div>
     <aside class="notes">
       <p>Vois l'IA comme un nouveau collaborateur qui vient de rejoindre ton équipe. Comme tout nouvel arrivant, il lui faudra un peu de temps avant de servir pleinement l'entreprise.</p>
@@ -379,28 +525,17 @@
     <img class="mascot" src="assets/mascot/00-pensive.svg" alt="Le collègue IA, sans équipement, la main sous le menton, se demande par où commencer.">
     <div class="stack">
       <p class="big">Brillant, mais il arrive <span class="warn-text">les mains vides</span>.</p>
-      <p class="big">Il faut <span class="good-text">l'équiper</span>, <span class="good-text">l'onboarder</span>, et connaître <span class="good-text">ses traits de personnalité</span> pour en tirer le meilleur.</p>
+      <p class="lead">Pour en tirer le meilleur, il faut :</p>
+      <ol class="path small plain trame">
+        <li><span class="scene"><img class="gadget g1" src="assets/mascot/items/remote.svg" alt=""><img class="gadget g3" src="assets/mascot/items/recipe.svg" alt=""><img class="who" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce."></span><span class="name">L'équiper</span><span class="sub">Lui donner les bons outils</span></li>
+        <li><span class="scene"><img class="decor" src="assets/decor/project-board.svg" alt=""><img class="who" src="assets/mascot/07-onboard.svg" alt="Le collègue en tenue de l'entreprise regarde la pile de documents du projet."></span><span class="name">L'onboarder</span><span class="sub">Sur ton projet</span></li>
+        <li><span class="scene"><img class="who" src="assets/mascot/08-write.svg" alt="Le collègue en tenue de l'entreprise écrit sur une feuille, crayon en main, concentré."><img class="decor panel" src="assets/decor/tuning-panel.svg" alt=""></span><span class="name">L'éduquer</span><span class="sub">Pour qu'il te ressemble</span></li>
+      </ol>
     </div>
     <aside class="notes">
       <p>Il est brillant, mais il arrive les mains vides et il ne connaît rien de nous.</p>
       <p>Il faut l'équiper, puis l'onboarder. L'équipement lui sert dans tous les projets de l'entreprise ; l'onboarding lui fait connaître ton projet.</p>
-      <p>Et comme tout collègue, il a ses traits de personnalité. Pour en tirer le meilleur, il faut les connaître : chacun vient avec sa parade.</p>
-    </aside>
-  </section>
-
-  <section class="slide" aria-label="Une présentation à tiroirs">
-    <h2>Une présentation à tiroirs</h2>
-    <p class="lead">Chaque tiroir te laisse quelque chose. <strong>Tu peux t'arrêter après chacun.</strong></p>
-    <ol class="drawers">
-      <li class="drawer step"><span class="num">1</span><span class="name">L'équiper</span><span class="gain">Tu as les bons outils, et tu sais ce que chacun permet.</span><span class="knob"></span></li>
-      <li class="drawer step"><span class="num">2</span><span class="name">L'onboarder</span><span class="gain">Tu travailles avec lui, cycle après cycle.</span><span class="knob"></span></li>
-      <li class="drawer step"><span class="num">3</span><span class="name">Ses traits</span><span class="gain">Tu corriges ses travers une fois pour toutes.</span><span class="knob"></span></li>
-    </ol>
-    <aside class="notes">
-      <p>C'est une présentation à tiroirs. Chaque tiroir te laisse quelque chose, et tu peux t'arrêter après n'importe lequel.</p>
-      <p>Premier tiroir, l'équiper : tu repars avec les bons outils, et tu sais ce que chacun permet.</p>
-      <p>Deuxième tiroir, l'onboarder : tu sais travailler avec lui sur ta discovery, cycle après cycle. C'est là que la promesse est tenue.</p>
-      <p>Troisième tiroir, ses traits : tu vas plus loin, tu corriges ses travers une fois pour toutes, et tu le règles à ta façon.</p>
+      <p>Et comme tout collègue, il a ses travers. Pour en tirer le meilleur, il faut l'éduquer : changer son comportement, chaque travers avec sa parade. L'équiper, c'est ses outils ; l'onboarder, c'est ton projet ; l'éduquer, c'est son comportement.</p>
     </aside>
   </section>
 
@@ -628,7 +763,7 @@
       <p class="big">Onboarde-le <span class="good-text">en te mettant au travail</span> avec lui.</p>
     </div>
     <aside class="notes">
-      <p>Premier tiroir refermé. Le voilà équipé : il connaît l'environnement de l'entreprise, ses règles et son vocabulaire. Si tu t'arrêtes ici, tu as les bons outils, et tu sais ce que chacun permet : tu peux démarrer n'importe quel projet avec lui.</p>
+      <p>Première étape terminée. Le voilà équipé : il connaît l'environnement de l'entreprise, ses règles et son vocabulaire. Si tu t'arrêtes ici, tu as les bons outils, et tu sais ce que chacun permet : tu peux démarrer n'importe quel projet avec lui.</p>
       <p>Mais il ne connaît pas encore le tien. Il faut l'onboarder, et le plus simple, c'est de se mettre au travail avec lui.</p>
     </aside>
   </section>
@@ -864,12 +999,12 @@
     </div>
     <aside class="notes">
       <p>Voilà le cycle complet. Une session, un objectif, une PR que tu relis et que tu merges, puis une session neuve. Le brief, puis les synthèses, puis le PRD : ta discovery grandit dans le dépôt, une PR à la fois, et chaque étape a été relue.</p>
-      <p>Deuxième tiroir refermé. Si tu t'arrêtes ici, tu sais travailler avec lui sur ta discovery, cycle après cycle.</p>
+      <p>Deuxième étape terminée. Si tu t'arrêtes ici, tu sais travailler avec lui sur ta discovery, cycle après cycle.</p>
       <p>Pour aller plus loin : cycle après cycle, tu vas croiser ses travers. C'est la troisième partie.</p>
     </aside>
   </section>
 
-  <!-- 3. Ses traits : les problèmes que tu vas croiser, corrigés à la cause dans AGENTS.md. Un travers par slide, la parade au clic. -->
+  <!-- 3. L'éduquer : les problèmes que tu vas croiser, corrigés à la cause dans AGENTS.md. Un travers par slide, la parade au clic. -->
   <section class="slide statement" data-section="3" aria-label="Ses travers">
     <p class="big">Cycle après cycle, <span class="warn-text">ses travers reviennent</span>.</p>
     <p class="big">Corrige-les <span class="good-text">une fois pour toutes</span>.</p>
@@ -1103,16 +1238,15 @@ Objectif : outiller la réception ?
   </section>
 
   <!-- Clôture -->
-  <section class="slide" aria-label="Tes trois tiroirs">
-    <h2>Tes trois tiroirs</h2>
-    <p class="lead">Ce que tu as construit avec lui.</p>
-    <ol class="drawers">
-      <li class="drawer open"><span class="num">1</span><span class="name">L'équiper</span><span class="gain">Tu as les bons outils, et tu sais ce que chacun permet.</span><span class="knob"></span></li>
-      <li class="drawer open"><span class="num">2</span><span class="name">L'onboarder</span><span class="gain">Tu travailles avec lui, cycle après cycle.</span><span class="knob"></span></li>
-      <li class="drawer open"><span class="num">3</span><span class="name">Ses traits</span><span class="gain">Tu corriges ses travers une fois pour toutes.</span><span class="knob"></span></li>
+  <section class="slide" aria-label="Tes trois étapes">
+    <h2>Tes trois étapes</h2>
+    <ol class="path">
+      <li><img src="assets/mascot/00-hello.svg" alt="Le collègue, sans équipement, nous fait coucou de la main."><span class="num">1</span><span class="name">L'équiper</span></li>
+      <li><img src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce."><span class="num">2</span><span class="name">L'onboarder</span></li>
+      <li><img src="assets/mascot/09-own-words.svg" alt="Le collègue, une main sur la hanche et l'index levé, l'air sûr de lui."><span class="num">3</span><span class="name">L'éduquer</span></li>
     </ol>
     <aside class="notes">
-      <p>Les trois tiroirs sont ouverts. Tu l'as équipé : tu as les bons outils, et tu sais ce que chacun permet. Tu l'as onboardé : tu travailles avec lui sur ta discovery, cycle après cycle. Et tu connais ses traits : tu les corriges une fois pour toutes.</p>
+      <p>Les trois étapes sont faites. Tu l'as équipé : tu as les bons outils, et tu sais ce que chacun permet. Tu l'as onboardé : tu travailles avec lui sur ta discovery, cycle après cycle. Et tu l'as éduqué : tu as corrigé ses travers une fois pour toutes.</p>
     </aside>
   </section>
 
@@ -1145,7 +1279,7 @@ Objectif : outiller la réception ?
     { label: "Casquette", icon: "cap" },
   ];
   const CYCLE_STEPS = ["Session", "Sujet", "Plan", "Exécution", "PR", "Relecture", "Merge"];
-  const SECTION_LABELS = ["L'équiper", "L'onboarder", "Ses traits"];
+  const SECTION_LABELS = ["L'équiper", "L'onboarder", "L'éduquer"];
 
   const stage = document.getElementById("stage");
   const tracker = document.getElementById("tracker");

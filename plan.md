@@ -2,13 +2,13 @@
 
 > Premier jet déduit d'un retour d'expérience oral. À raffiner.
 > Les trois parties et la clôture ont une première version dans `slides.html`. Les anciennes slides « À reprendre » sont retirées : leur contenu est repris ci-dessous, ou abandonné (voir « Écarté »).
-> Repères : en haut à gauche, le fil d'Ariane des trois parties (L'équiper, L'onboarder, Ses traits) montre où on en est.
+> Repères : en haut à gauche, le fil d'Ariane des trois parties (L'équiper, L'onboarder, L'éduquer) montre où on en est.
 > Style : le minimum de texte sur la slide, puisque l'orateur parle. Ce qu'il dit va dans les notes de la slide (`<aside class="notes">`), que le public peut afficher avec la touche N en relisant la présentation.
 
 ## Fil rouge
 
 **L'IA est ton nouveau collègue : brillant, mais il arrive les mains vides.**
-On lui parle comme à un humain, pas comme à un système informatique. On l'équipe, puis on l'onboarde sur ton projet. Il garde ses traits de personnalité : chacun a sa parade.
+On lui parle comme à un humain, pas comme à un système informatique. On l'équipe, puis on l'onboarde sur ton projet. On l'éduque : chaque travers a sa parade.
 
 **Une présentation à tiroirs** : chaque partie suffit à repartir avec quelque chose.
 
@@ -16,7 +16,7 @@ On lui parle comme à un humain, pas comme à un système informatique. On l'éq
 |---|---|
 | 1. L'équiper | les bons outils, et ce que chacun permet |
 | 2. L'onboarder | le cycle d'itération : tu travailles avec lui, une session et une PR à la fois, sur ta discovery. La promesse est tenue ici. |
-| 3. Ses traits | ses travers corrigés une fois pour toutes, dans AGENTS.md |
+| 3. L'éduquer | ses travers corrigés une fois pour toutes, dans AGENTS.md |
 
 Version courte : les tiroirs 1 et 2.
 
@@ -38,8 +38,8 @@ Pas de méthode propre à un projet (PARA, ADR, YAGNI, Party Mode…) : on garde
 - Mains levées : qui a utilisé une IA cette semaine ? Pour autre chose que poser une question ? La salle constate l'écart elle-même.
 - La promesse, seule sur sa slide, puis pourquoi maintenant : les devs ont pris le virage, le produit en est encore à la question-réponse.
 - Le collègue dit bonjour : un nouveau collaborateur qui rejoint ton équipe (il servira l'entreprise une fois équipé), il est brillant, on lui parle comme à un humain (exemple avant/après d'une demande).
-- Le collègue pensif : il arrive les mains vides, il faut l'équiper, l'onboarder et connaître ses traits de personnalité pour en tirer le meilleur.
-- Les trois tiroirs, qui s'ouvrent un par un : ce que chacun te laisse. Tu peux t'arrêter après chaque tiroir.
+- Le collègue pensif : il arrive les mains vides, il faut l'équiper, l'onboarder et l'éduquer pour en tirer le meilleur.
+- Les trois étapes en frise, une par une : équiper, onboarder, éduquer. Tu peux t'arrêter après chaque étape.
 
 ## 1. L'équiper
 
@@ -78,7 +78,7 @@ Pas de slide rouge dans cette partie : c'est le chemin nominal, avec ses bons ge
 - **Puis, une session neuve** : la fenêtre de contexte comme un bureau de taille fixe, la compaction, le coût en tokens, le repère d'environ 25 % (une recommandation, pas une règle). Le dépôt se souvient : la session neuve relit ce qui est mergé.
 - **Cycle après cycle** : l'anneau complet ; brief, synthèses, PRD, la discovery grandit une PR à la fois. Tu peux t'arrêter là.
 
-## 3. Ses traits : les problèmes que tu vas croiser
+## 3. L'éduquer : les problèmes que tu vas croiser
 
 Message : cycle après cycle, ses travers reviennent. Tu les corriges à la cause, une fois pour toutes, dans AGENTS.md. Ici, on va plus loin : tu le règles à ta façon.
 
@@ -98,7 +98,7 @@ Une slide par travers : la mascotte dans la situation, l'étiquette rouge « Tra
 
 ## Clôture
 
-- Les trois tiroirs, ouverts : ce que tu as construit.
+- Les trois étapes en frise : ce que tu as construit.
 - Toute l'équipe de collègues dit bonjour : il est prêt, présente-lui ton projet. Deux réflexes : ce n'est pas un moteur de recherche (demande-lui comment faire plutôt que de chercher à sa place) ; partage tes pratiques en équipe, la courbe d'apprentissage est longue seul.
 
 ## Écarté
