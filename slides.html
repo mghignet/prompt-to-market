@@ -169,6 +169,12 @@
   .chips-label { font-size: 16px; font-weight: 600; color: var(--mgh-text-muted); margin-right: 4px; }
   .chip { font-size: 16px; font-weight: 600; padding: 4px 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--mgh-navy); color: var(--mgh-navy); }
   /* Un mot qui n'est pas celui de l'équipe. */
+  /* Exemples : étiquette en pointillés et pastilles plus grosses, légèrement penchées, pour qu'on les voie comme des exemples. */
+  .chips.example { gap: 12px 14px; margin-top: 14px; }
+  .chips.example .chips-label { padding: 2px 14px; border: 2px dashed var(--mgh-navy); border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mgh-navy); rotate: -3deg; margin-right: 6px; }
+  .chips.example .chip { font-size: 22px; padding: 6px 20px; border-width: 2px; box-shadow: 4px 4px 0 var(--mgh-yellow); }
+  .chips.example .chip:nth-of-type(odd) { rotate: -1.5deg; }
+  .chips.example .chip:nth-of-type(even) { rotate: 1.2deg; translate: 0 3px; }
   .chip.off { border-color: var(--mgh-red); color: var(--mgh-red); text-decoration: line-through; }
 
   /* Trois étapes : le collègue progresse de gauche à droite, une ligne relie les numéros. */
@@ -257,18 +263,59 @@
 
   /* Chaque problème a sa slide, sans titre : la mascotte embêtée en grand au centre, le problème en dessous, la slide teintée de rouge. */
   .slide.problem-slide { justify-content: center; align-items: center; text-align: center; gap: 12px; }
-  .problem-slide .mascot { width: 280px; height: 350px; }
+  .problem-slide .mascot { width: 280px; height: 350px; translate: -140px 0; }
   .problem-slide .mascot.head-only { width: 300px; height: 195px; }
   .problem-slide .mascot.small { width: 176px; height: 220px; }
-  .problem-statement { font-size: 40px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; max-width: 1000px; }
   .problem-label { display: block; width: fit-content; padding: 2px 12px; border-radius: 999px; background: var(--mgh-red); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .problem-statement { font-size: 40px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; max-width: 1000px; }
+  /* Récap des problèmes : ce qu'on a déjà, puis « mais… » à la main. */
+  .acquired { position: absolute; left: 700px; top: 132px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 18px; font-weight: 600; }
+  .acq { display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px 3px 8px; border: 2px solid var(--mgh-navy); border-radius: 999px; background: #fff; color: var(--mgh-ink); }
+  .acq:nth-of-type(odd) { rotate: -1.5deg; }
+  .acq:nth-of-type(even) { rotate: 1.2deg; translate: 14px 0; }
+  .acq img { width: 28px; height: 28px; }
+  .acquired .plus { margin-left: 22px; color: var(--mgh-text-muted); font-size: 20px; line-height: 1; }
+  .acquired .but { font-family: "Patrick Hand", cursive; font-size: 38px; font-weight: 400; line-height: 1.1; color: var(--mgh-red); rotate: -4deg; margin-top: 6px; }
   .problem-slide::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 55% 45%, rgba(255, 45, 45, .16), rgba(255, 45, 45, .05) 45%, transparent 75%); }
   /* Deux réponses à la même demande, qui ne se ressemblent pas. */
   .outputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 760px; margin-top: 6px; text-align: left; }
+  /* Même demande, deux conversations : lundi un résultat structuré, jeudi un paragraphe creux. */
+  .chats { display: flex; gap: 40px; align-items: flex-start; margin-top: 6px; text-align: left; }
+  .chat { display: flex; flex-direction: column; gap: 8px; width: 400px; font-size: 16px; line-height: 1.4; }
+  .chat.monday { rotate: -2deg; translate: 0 6px; }
+  .chat.thursday { rotate: 1.8deg; translate: 0 -4px; }
+  .chat-day { align-self: flex-start; padding: 2px 14px; border-radius: 999px; background: var(--mgh-yellow); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .chat.thursday .chat-day { background: var(--mgh-red); color: #fff; }
+  .chat p { padding: 8px 14px; border-radius: 16px; }
+  .chat-ask { align-self: flex-end; background: var(--mgh-navy); color: #fff; border-bottom-right-radius: 4px !important; font-size: 15px; }
+  .chat-reply { align-self: flex-start; background: #fff; border: 2px solid var(--mgh-navy); border-bottom-left-radius: 4px !important; box-shadow: 4px 4px 0 var(--mgh-yellow); }
+  .chat.thursday .chat-reply { border-color: var(--mgh-red); box-shadow: 4px 4px 0 rgba(255, 45, 45, .35); color: var(--mgh-text-muted); }
   .output { background: var(--mgh-tint); border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.45; }
   .output h4 { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mgh-text-muted); margin-bottom: 6px; }
   .output p + p { margin-top: 6px; }
   /* Ce que le niveau débloque : étiquette jaune, en miroir de l'étiquette « Problème ». */
+  /* Usages : une liste légère, visible dès l'arrivée de la slide, à la place de la carte « Tu peux ». */
+  /* Où ranger la mémoire : l'option simple petite et discrète, la meilleure plus grosse, avec une note à la main. */
+  .storage { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
+  .storage-label { flex-basis: 100%; }
+  .storage-option { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .storage-arrow { padding-bottom: 8px; }
+  .storage-label { font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mgh-text-muted); }
+  .storage-local { padding: 4px 14px; border: 2px dashed var(--mgh-text-muted); border-radius: 999px; font-size: 18px; color: var(--mgh-text-muted); rotate: -2deg; }
+  .storage-arrow { font-size: 28px; color: var(--mgh-navy); }
+  .storage-github { display: inline-flex; align-items: center; gap: 10px; padding: 6px 20px 6px 12px; border: 2px solid var(--mgh-navy); border-radius: 999px; background: #fff; box-shadow: 4px 4px 0 var(--mgh-yellow); font-size: 26px; font-weight: 700; color: var(--mgh-ink); rotate: 1.5deg; }
+  .storage-github img { width: 32px; height: 32px; }
+  .storage-note { font-family: "Patrick Hand", cursive; font-size: 22px; color: var(--mgh-navy); rotate: -3deg; }
+  .storage-option:first-of-type .storage-note { color: var(--mgh-text-muted); }
+  .usages { margin-top: 14px; }
+  .usages-label { display: block; width: fit-content; margin-bottom: 10px; padding: 3px 16px; border-radius: 6px; background: var(--mgh-navy); color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; rotate: -3deg; box-shadow: 4px 4px 0 var(--mgh-yellow); }
+  .usages ul { list-style: none; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 25px; font-weight: 600; line-height: 1.25; }
+  .usages li { position: relative; display: block; padding-left: 38px; }
+  .usages li span { padding: 0 10px 0 4px; background: linear-gradient(transparent 50%, rgba(255, 203, 0, .55) 50%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .usages li::before { content: "✓"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--mgh-yellow); border: 2px solid var(--mgh-ink); font-size: 16px; font-weight: 700; }
+  .usages li:nth-child(odd) { rotate: -1deg; }
+  .usages li:nth-child(even) { rotate: .8deg; margin-left: 18px; }
+  .usages.scene { display: grid; grid-template-columns: 1fr 190px; gap: 16px; align-items: center; }
   .unlock { font-size: 22px; }
   /* Variante illustrée : sans fond ni contour, la mascotte à droite du texte. */
   .unlock.scene { background: none; border: none; display: grid; grid-template-columns: 1fr 190px; gap: 16px; align-items: center; padding-top: 0; padding-bottom: 0; }
@@ -277,6 +324,15 @@
   .unlock-label { display: block; width: fit-content; margin-bottom: 8px; padding: 2px 12px; border-radius: 999px; background: var(--mgh-yellow); color: var(--mgh-ink); font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   /* Le LLM n'est qu'une tête : on garde le haut de l'image pour ne pas laisser un grand vide. */
   .mascot.head-only { height: 250px; object-fit: cover; object-position: top; }
+  /* Changement de partie : fond jaune plein, tout centré. */
+  .slide.chapter.active { display: flex; align-items: center; justify-content: center; text-align: center; gap: 10px; padding-top: 70px; background: var(--mgh-yellow); color: var(--mgh-ink); }
+  .chapter-halo { display: grid; place-items: center; }
+  .chapter-halo .mascot { width: 240px; height: 300px; }
+  .chapter-eyebrow { margin-top: 6px; font-size: 20px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mgh-navy); }
+  .chapter-title { font-size: 52px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; max-width: 900px; }
+  .chapter-accent { color: var(--mgh-navy); background: linear-gradient(transparent 58%, #fff 58%); padding: 0 6px; }
+  .chapter-lead { font-size: 26px; font-weight: 400; color: var(--mgh-navy); }
+  #stage:has(.chapter.active) #counter { color: var(--mgh-ink); }
   .slide.hero.active { grid-template-columns: 448px 1fr; }
   .hero .mascot { width: 448px; height: 560px; }
   .with-mascot .stack { gap: 16px; }
@@ -285,7 +341,8 @@
   .intro-example { gap: 10px; }
   .example-tag { align-self: flex-start; margin-top: 10px; padding: 2px 14px; border: 2px dashed var(--mgh-navy); border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mgh-navy); rotate: -3deg; }
   .bubble-bad { align-self: flex-start; max-width: 340px; padding: 8px 16px; border-radius: 16px 16px 16px 4px; background: #e9ebf3; color: var(--mgh-text-muted); font-family: var(--mono); font-size: 16px; text-decoration: line-through; text-decoration-color: var(--mgh-red); rotate: -1.5deg; }
-  .bubble-good { align-self: flex-end; max-width: 620px; margin-top: 4px; padding: 14px 20px; border-radius: 18px 18px 4px 18px; background: #fff; border: 3px solid var(--mgh-navy); color: var(--mgh-ink); font-size: 19px; line-height: 1.5; rotate: .8deg; box-shadow: 8px 8px 0 var(--mgh-yellow); }
+  .bubble-good { position: relative; align-self: flex-end; max-width: 620px; margin-top: 14px; padding: 14px 20px; border-radius: 18px 18px 4px 18px; background: #fff; border: 3px solid var(--mgh-navy); color: var(--mgh-ink); font-size: 19px; font-style: italic; line-height: 1.5; rotate: .8deg; box-shadow: 8px 8px 0 var(--mgh-yellow); }
+  .bubble-good::before { content: "“"; position: absolute; left: 14px; top: -26px; font-size: 76px; line-height: 1; font-weight: 700; color: var(--mgh-yellow); text-shadow: 2px 2px 0 var(--mgh-navy); }
   .say { font-family: var(--mono); font-size: 17px; line-height: 1.5; margin-top: 6px; }
 
   /* Les cinq niveaux de la mascotte, côte à côte, avec ce que chacun permet de faire. */
@@ -294,8 +351,10 @@
   .gear li { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 6px; justify-items: center; text-align: center; }
   /* Les SVG ont des marges blanches : l'image déborde sur les colonnes voisines sans toucher leur dessin. */
   .gear img { width: 125%; aspect-ratio: 4 / 5; }
-  .gear .term { font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .gear .term { font-size: 19px; font-weight: 700; line-height: 1.2; color: var(--mgh-ink); background: linear-gradient(transparent 62%, rgba(255, 203, 0, .7) 62%); padding: 0 6px; }
   .gear-unlock { font-size: 16px; line-height: 1.4; color: var(--mgh-text-muted); }
+  .gear li:nth-child(odd) { rotate: -1.5deg; }
+  .gear li:nth-child(even) { rotate: 1.2deg; translate: 0 14px; }
 
   /* Notes de l'orateur : cachées par défaut, la touche N les affiche à droite de la slide. */
   .slide aside.notes { display: none; }
@@ -509,10 +568,10 @@
     <img class="mascot" src="assets/mascot/00-hello.svg" alt="Le collègue IA, sans équipement, nous fait coucou de la main.">
     <div class="stack intro-example">
       <h2>Vois l'IA comme ton nouveau collègue</h2>
-      <p class="lead">Il vient de rejoindre ton équipe. Il est brillant. <strong>On lui parle comme à un humain.</strong></p>
+      <p class="lead">Il vient de rejoindre ton équipe. Il est <span class="good-text"><strong>brillant</strong></span>.<br />On lui parle comme à un humain.</p>
       <span class="example-tag">Exemple</span>
-      <p class="bubble-bad">irritants gestion stocks entretiens</p>
-      <p class="bubble-good">Je prépare une discovery sur la gestion des stocks. Voici un document qui explique le contexte, et des verbatims d'entretiens. Regroupe-les par irritant, cite le verbatim qui appuie chaque groupe, et dis-moi ce qui manque pour conclure. Si un point n'est pas clair, demande-moi.</p>
+      <p class="bubble-bad">Préparer réunion</p>
+      <p class="bubble-good">Je prépare la réunion d'équipe de lundi. Voici le compte rendu de la dernière et la liste des sujets en cours. Propose-moi un ordre du jour de 30 minutes, dis-moi ce qui doit être tranché en séance, et ce qui manque pour bien la préparer. Si un point n'est pas clair, demande-moi.</p>
     </div>
     <aside class="notes">
       <p>Vois l'IA comme un nouveau collaborateur qui vient de rejoindre ton équipe. Comme tout nouvel arrivant, il lui faudra un peu de temps avant de servir pleinement l'entreprise.</p>
@@ -524,7 +583,7 @@
   <section class="slide with-mascot hero" aria-label="Il faut l'équiper">
     <img class="mascot" src="assets/mascot/00-pensive.svg" alt="Le collègue IA, sans équipement, la main sous le menton, se demande par où commencer.">
     <div class="stack">
-      <p class="big">Brillant, mais il arrive <span class="warn-text">les mains vides</span>.</p>
+      <p class="big"><span class="good-text">Brillant</span>, mais il arrive <span class="warn-text">les mains vides</span>.</p>
       <p class="lead">Pour en tirer le meilleur, il faut :</p>
       <ol class="path small plain trame">
         <li><span class="scene"><img class="gadget g1" src="assets/mascot/items/remote.svg" alt=""><img class="gadget g3" src="assets/mascot/items/recipe.svg" alt=""><img class="who" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce."></span><span class="name">L'équiper</span><span class="sub">Lui donner les bons outils</span></li>
@@ -540,12 +599,23 @@
   </section>
 
   <!-- L'équiper : un niveau par slide, puis son problème sur une slide à part, qui amène le niveau suivant. data-gear = nombre d'objets acquis. -->
+  <section class="slide chapter" data-section="1" aria-label="Étape 1 : l'équiper">
+    <span class="chapter-halo"><img class="mascot" src="assets/mascot/00-hello.svg" alt="Le collègue, sans équipement, nous fait coucou de la main."></span>
+    <p class="chapter-eyebrow">Étape 1</p>
+    <p class="chapter-title">Commençons par <span class="chapter-accent">l'équiper</span>.</p>
+    <p class="chapter-lead">Lui donner les bons outils.</p>
+    <aside class="notes">
+      <p>Première étape : l'équiper. Il arrive les mains vides, on lui donne les bons outils, un par un.</p>
+    </aside>
+  </section>
+
   <section class="slide with-mascot" data-section="1" data-gear="1" aria-label="Le LLM">
     <img class="mascot head-only" src="assets/mascot/01-llm.svg" alt="Une tête seule qui parle, avec une bulle.">
     <div class="stack">
       <h2>À la base, il n'a qu'une tête</h2>
-      <p class="lead">Il ne sait que réfléchir, même pas mémoriser. C'est <strong>le LLM</strong> : l'usage le plus basique, ChatGPT ou Gemini sur le web.</p>
-      <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Poser des questions, reformuler un texte, trouver des idées.</div>
+      <span class="chips example"><span class="chips-label">Exemples</span><span class="chip">chatgpt.com</span><span class="chip">gemini.google.com</span></span>
+      <p class="lead">Il ne sait que réfléchir et répondre, même pas mémoriser. C'est <strong>le LLM</strong> : l'usage le plus basique.</p>
+      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Poser des questions</span></li><li><span>Reformuler un texte</span></li><li><span>Trouver des idées</span></li></ul></div>
     </div>
     <aside class="notes">
       <p>Si tu utilises l'IA pour poser des questions, tu es ici : à la base, il n'a qu'une tête.</p>
@@ -560,8 +630,8 @@
     <div class="stack">
       <h2>Une petite évolution : le RAG</h2>
       <p class="lead">Il lit tes documents avant de répondre.</p>
-      <span class="chips"><span class="chips-label">Exemple de RAG</span><span class="chip">Gemini Notebook</span></span>
-      <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Interroger tes documents : synthétiser tes entretiens, retrouver une décision.</div>
+      <span class="chips example"><span class="chips-label">Exemple de RAG</span><span class="chip">Gemini Notebook</span></span>
+      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Interroger tes documents</span></li><li><span>Synthétiser tes entretiens</span></li><li><span>Retrouver une décision</span></li></ul></div>
     </div>
     <aside class="notes">
       <p>Une petite évolution : le RAG, comme Gemini Notebook. On lui donne tes documents ; il y cherche les passages utiles avant de répondre.</p>
@@ -571,7 +641,7 @@
 
   <section class="slide problem-slide" data-section="1" data-gear="1" aria-label="Problème : il n'agit pas">
     <img class="mascot head-only" src="assets/mascot/01-rag-problem.svg" alt="La tête seule à côté de ses documents, l'air gêné, une goutte de sueur sur la tempe.">
-    <span class="problem-label">Problème</span>
+    <p class="acquired"><span class="acq"><img src="assets/mascot/items/bubble.svg" alt="">Une tête</span><span class="plus">+</span><span class="acq">Tes documents</span><span class="but">mais…</span></p>
     <p class="problem-statement">Ça reste une tête : il n'agit toujours pas.</p>
     <aside class="notes">
       <p>Mais ça reste une tête, pas un corps : on peut lui parler, pas le faire agir.</p>
@@ -588,11 +658,10 @@
       <div class="swap">
         <div class="swap-intro">
           <p class="lead">Ce corps, c'est <strong>le harnais</strong> : il lit, écrit, lance des commandes, regarde le résultat, et recommence.</p>
-          <span class="chips"><span class="chips-label">Exemples de harnais</span><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">GitHub Copilot</span></span>
+          <span class="chips example"><span class="chips-label">Exemples</span><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">GitHub Copilot</span></span>
         </div>
         <div class="tools step">
-          <span class="unlock-label">Tu peux</span>
-          <p class="lead">Le faire agir dans <strong>tout ce à quoi tu as accès</strong>. Si tu l'autorises.</p>
+          <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Agir dans <strong>tout ce à quoi tu as accès</strong></span></li></ul></div>
           <div class="tool-groups">
             <div>
               <span class="chips-label">Tes outils</span>
@@ -622,8 +691,8 @@
 
   <section class="slide problem-slide" data-section="1" data-gear="2" aria-label="Problème : il oublie tout">
     <img class="mascot" src="assets/mascot/02-harness-problem.svg" alt="Le collègue, bouche bée, une bulle de pensée vide au-dessus de la tête.">
-    <span class="problem-label">Problème</span>
-    <p class="problem-statement">À chaque session, il faut tout lui redire. Et le reste de l'équipe ne peut pas lui parler.</p>
+    <p class="acquired"><span class="acq"><img src="assets/mascot/items/bubble.svg" alt="">Une tête</span><span class="plus">+</span><span class="acq"><img src="assets/mascot/items/remote.svg" alt="">Un corps</span><span class="but">mais…</span></p>
+    <p class="problem-statement">À chaque session, il faut tout lui redire.</p>
     <aside class="notes">
       <p>Mais à chaque fois que je relance une session, je dois lui redire quoi faire. Et mon collègue, sur son propre ordinateur, aimerait parler à mon collègue IA, lui aussi.</p>
     </aside>
@@ -632,16 +701,18 @@
   <section class="slide with-mascot" data-section="1" data-gear="3" aria-label="La mémoire">
     <img class="mascot" src="assets/mascot/03-storage.svg" alt="Le collègue enfonce une disquette Git dans son crâne.">
     <div class="stack">
-      <h2>Complète sa tête avec une mémoire</h2>
-      <p class="lead">Il sait maintenant réfléchir <strong>et retenir</strong> : on enregistre des fichiers, qu'il saura relire.</p>
-      <div class="grid cols-2">
-        <div class="card"><strong>Bien</strong> : sur ton ordinateur, pour travailler seul.</div>
-        <div class="card good"><strong>Mieux</strong> : sur GitHub, plus sûr et partagé avec l'équipe.</div>
+      <h2>Donne-lui une mémoire</h2>
+      <p class="lead">Il note dans des fichiers, et les <span class="good-text"><strong>relit</strong></span> à chaque session.</p>
+      <div class="storage">
+        <span class="storage-label">Où les ranger</span>
+        <div class="storage-option"><span class="storage-note">Pour toi seulement</span><span class="storage-local">Sur ton ordinateur</span></div>
+        <span class="storage-arrow" aria-hidden="true">→</span>
+        <div class="storage-option"><span class="storage-note">Partagé avec l'équipe</span><span class="storage-github"><img src="assets/logos/github.svg" alt="">GitHub</span></div>
       </div>
-      <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Faire du vibe coding : tu décris, il construit, session après session.</div>
+      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Faire du vibe coding</span></li><li><span>Décrire, il construit</span></li><li><span>Reprendre session après session</span></li></ul></div>
     </div>
     <aside class="notes">
-      <p>Complétons sa tête avec une mémoire. Il sait maintenant réfléchir et retenir.</p>
+      <p>Donnons-lui une mémoire : il note dans des fichiers, et il les relit à chaque session. Il sait maintenant réfléchir et retenir.</p>
       <p>Comment ? On enregistre des fichiers, qu'il saura relire à chaque session. Sur ton propre ordinateur, si tu veux travailler seul. Ou mieux, sur un dépôt de code comme GitHub : c'est plus sûr, versionné, et tu le partages avec ton équipe.</p>
       <p>Ici, on lui donne le support ; ce qu'on y écrit sur ton projet, c'est l'onboarding.</p>
       <p>Tu peux maintenant faire du vibe coding : tu décris ce que tu veux, il construit, et il reprend là où il s'était arrêté.</p>
@@ -650,18 +721,18 @@
 
   <section class="slide problem-slide" data-section="1" data-gear="3" aria-label="Problème : il improvise">
     <img class="mascot small" src="assets/mascot/03-storage-problem.svg" alt="La disquette enfoncée, le collègue a l'air embarrassé, une goutte de sueur sur la tempe.">
-    <span class="problem-label">Problème</span>
+    <p class="acquired"><span class="acq"><img src="assets/mascot/items/bubble.svg" alt="">Une tête</span><span class="plus">+</span><span class="acq"><img src="assets/mascot/items/remote.svg" alt="">Un corps</span><span class="plus">+</span><span class="acq"><img src="assets/mascot/items/floppy.svg" alt="">Une mémoire</span><span class="but">mais…</span></p>
     <p class="problem-statement">Il improvise : même demande, résultat différent.</p>
-    <p class="say">Fais le compte rendu de la réunion.</p>
-    <div class="outputs">
-      <div class="output">
-        <h4>Lundi</h4>
-        <p><strong>Décision</strong> : lancement repoussé au 12 mars.</p>
-        <p><strong>Actions</strong> : Julie, les maquettes pour vendredi. Karim, le chiffrage pour mardi.</p>
+    <div class="chats">
+      <div class="chat monday">
+        <span class="chat-day">Lundi</span>
+        <p class="chat-ask">Fais le compte rendu de la réunion.</p>
+        <p class="chat-reply"><strong>Décision</strong> : lancement repoussé au 12 mars.<br><strong>Actions</strong> : Julie, les maquettes pour vendredi. Karim, le chiffrage pour mardi.</p>
       </div>
-      <div class="output">
-        <h4>Jeudi</h4>
-        <p>La réunion a permis des échanges riches autour du lancement. Plusieurs pistes ont été évoquées, et l'équipe reviendra sur le sujet prochainement.</p>
+      <div class="chat thursday">
+        <span class="chat-day">Jeudi</span>
+        <p class="chat-ask">Fais le compte rendu de la réunion.</p>
+        <p class="chat-reply">La réunion a permis des échanges riches autour du lancement. Plusieurs pistes ont été évoquées, et l'équipe reviendra sur le sujet prochainement.</p>
       </div>
     </div>
     <aside class="notes">
@@ -675,15 +746,8 @@
     <div class="stack">
       <h2>Donne-lui un guide : les skills</h2>
       <p class="lead">Une recette écrite pour une tâche précise.</p>
-      <span class="chips"><span class="chips-label">Exemples de skills</span><span class="chip">Synthétiser des entretiens</span><span class="chip">Rédiger une user story</span><span class="chip">Écrire un compte rendu</span></span>
-      <div class="card good step unlock scene">
-        <div>
-          <span class="unlock-label">Tu peux</span>
-          Obtenir le même travail, bien fait, à chaque fois.
-          <p class="scene-analogy">Comme dans ta cuisine : sans recette, il prend la première poêle venue et de l'huile. Avec la tienne, il fait tes crêpes, au beurre salé.</p>
-        </div>
-        <img src="assets/mascot/04-skills-cook.svg" alt="Le collègue tient ta fiche de recette d'une main et fait sauter une crêpe avec sa poêle de l'autre, ravi.">
-      </div>
+      <span class="chips example"><span class="chips-label">Exemples</span><span class="chip">Synthétiser des entretiens</span><span class="chip">Rédiger une user story</span><span class="chip">Écrire un compte rendu</span></span>
+      <div class="usages scene"><div><span class="usages-label">Usages</span><ul><li><span>Même travail, à chaque fois</span></li><li><span>Bien fait, au même format</span></li></ul></div><img src="assets/mascot/04-skills-cook.svg" alt="Le collègue tient ta fiche de recette d'une main et fait sauter une crêpe avec sa poêle de l'autre, ravi."></div>
     </div>
     <aside class="notes">
       <p>Donnons-lui un guide. La forme la plus simple, ce sont des recettes : les skills.</p>
@@ -695,20 +759,20 @@
 
   <section class="slide problem-slide" data-section="1" data-gear="4" aria-label="Problème : trop de recettes">
     <img class="mascot" src="assets/mascot/04-skills-overwhelmed.svg" alt="Le collègue se tient la tête à deux mains au milieu de recettes qui volent autour de lui.">
-    <span class="problem-label">Problème</span>
-    <p class="problem-statement">Des recettes partout : il ne sait plus où donner de la tête.</p>
+    <p class="acquired"><span class="acq"><img src="assets/mascot/items/bubble.svg" alt="">Une tête</span><span class="plus">+</span><span class="acq"><img src="assets/mascot/items/remote.svg" alt="">Un corps</span><span class="plus">+</span><span class="acq"><img src="assets/mascot/items/floppy.svg" alt="">Une mémoire</span><span class="plus">+</span><span class="acq"><img src="assets/mascot/items/recipe.svg" alt="">Des skills</span><span class="but">mais…</span></p>
+    <p class="problem-statement">Je ne vais quand même pas écrire des recettes pour tout</p>
     <aside class="notes">
       <p>Ok, mais c'est pénible à gérer, toutes ces recettes. Il y en a partout, et lui ne sait plus où donner de la tête.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="4" aria-label="Le framework de skills">
+  <section class="slide with-mascot" data-section="1" data-gear="5" aria-label="Le framework de skills">
     <img class="mascot" src="assets/mascot/05-framework.svg" alt="Le collègue lit un gros manuel ouvert, la fiche glissée dedans comme marque-page.">
     <div class="stack">
-      <h2>Une petite évolution : le framework de skills</h2>
+      <h2>Les frameworks de skills</h2>
       <p class="lead">Les recettes rangées en une méthode, avec des étapes et des rôles.</p>
-      <span class="chips"><span class="chips-label">Exemples de frameworks</span><span class="chip">BMAD</span><span class="chip">Spec Kit</span><span class="chip">GSD</span></span>
-      <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Dérouler toute une démarche, de l'idée à la livraison.</div>
+      <span class="chips example"><span class="chips-label">Exemples</span><span class="chip">BMAD</span><span class="chip">Spec Kit</span><span class="chip">GSD</span></span>
+      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Dérouler une démarche</span></li><li><span>De l'idée à la livraison</span></li></ul></div>
     </div>
     <aside class="notes">
       <p>Une petite évolution du guide : un vrai manuel, le framework.</p>
@@ -718,21 +782,21 @@
     </aside>
   </section>
 
-  <section class="slide problem-slide" data-section="1" data-gear="4" aria-label="Problème : il ne connaît pas l'entreprise">
+  <section class="slide problem-slide" data-section="1" data-gear="5" aria-label="Problème : il ne connaît pas l'entreprise">
     <img class="mascot" src="assets/mascot/05-framework-problem.svg" alt="Le collègue lève les yeux de son manuel, perplexe, un point d'interrogation au-dessus de la tête.">
-    <span class="problem-label">Problème</span>
+    <p class="acquired"><span class="acq"><img src="assets/mascot/items/bubble.svg" alt="">Une tête</span><span class="plus">+</span><span class="acq"><img src="assets/mascot/items/remote.svg" alt="">Un corps</span><span class="plus">+</span><span class="acq"><img src="assets/mascot/items/floppy.svg" alt="">Une mémoire</span><span class="plus">+</span><span class="acq"><img src="assets/mascot/items/manual.svg" alt="">Des skills bien organisés</span><span class="but">mais…</span></p>
     <p class="problem-statement">Il ne connaît rien de notre boîte.</p>
     <aside class="notes">
       <p>Cool, ton manuel. Mais il ne connaît rien de notre boîte !</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="5" aria-label="Le SDLC d'entreprise">
+  <section class="slide with-mascot" data-section="1" data-gear="6" aria-label="Le SDLC d'entreprise">
     <img class="mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
     <div class="stack">
       <h2>Rends-le corporate avec la surcouche de ton entreprise</h2>
       <p class="lead">C'est le SDLC d'entreprise : il surcharge le framework avec <strong>ses conventions, son vocabulaire, ses skills</strong>.</p>
-      <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Livrer un travail que l'équipe reconnaît comme le sien.</div>
+      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Utiliser le thème de l'entreprise sur tes slides</span></li><li><span>Respecter les conventions de sécurité</span></li></ul></div>
     </div>
     <aside class="notes">
       <p>Hop : rends-le corporate avec la surcouche de ton entreprise. C'est le SDLC d'entreprise, qui surcharge le framework.</p>
@@ -741,27 +805,26 @@
     </aside>
   </section>
 
-  <section class="slide" data-section="1" data-gear="5" aria-label="L'équiper, couche par couche">
+  <section class="slide" data-section="1" data-gear="6" aria-label="L'équiper, couche par couche">
     <h2>L'équiper, couche par couche</h2>
+    <p class="lead">Tu peux démarrer <strong>n'importe quel projet</strong>.</p>
     <ol class="gear">
-      <li><img src="assets/mascot/01-llm.svg" alt="Une tête seule qui parle, avec une bulle."><span class="term">LLM</span><span class="gear-unlock">Poser des questions</span></li>
-      <li><img src="assets/mascot/02-harness.svg" alt="Le collègue a un corps et appuie sur le bouton de sa télécommande."><span class="term">Harnais</span><span class="gear-unlock">Agir dans tes outils</span></li>
-      <li><img src="assets/mascot/03-storage.svg" alt="Le collègue enfonce une disquette Git dans son crâne."><span class="term">Mémoire</span><span class="gear-unlock">Vibe coder</span></li>
-      <li><img src="assets/mascot/05-framework.svg" alt="Le collègue lit un gros manuel, la fiche glissée dedans comme marque-page."><span class="term">Guide</span><span class="gear-unlock">Travailler avec méthode</span></li>
-      <li><img src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise lève le pouce."><span class="term">SDLC d'entreprise</span><span class="gear-unlock">Livrer comme l'équipe</span></li>
+      <li><img src="assets/mascot/01-llm.svg" alt="Une tête seule qui parle, avec une bulle."><span class="term">LLM</span><span class="gear-unlock"><span>Poser des questions</span></span></li>
+      <li><img src="assets/mascot/02-harness.svg" alt="Le collègue a un corps et appuie sur le bouton de sa télécommande."><span class="term">Corps (Harnais)</span><span class="gear-unlock"><span>Agir dans tes outils</span></span></li>
+      <li><img src="assets/mascot/03-storage.svg" alt="Le collègue enfonce une disquette Git dans son crâne."><span class="term">Mémoire</span><span class="gear-unlock"><span>Prototyper, Vibe coder</span></span></li>
+      <li><img src="assets/mascot/05-framework.svg" alt="Le collègue lit un gros manuel, la fiche glissée dedans comme marque-page."><span class="term">Skills</span><span class="gear-unlock"><span>Travailler avec méthode</span></span></li>
+      <li><img src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise lève le pouce."><span class="term">SDLC d'entreprise</span><span class="gear-unlock"><span>Livrer comme l'équipe</span></span></li>
     </ol>
     <aside class="notes">
       <p>Récapitulons : chaque couche répond à la limite de la précédente, et te permet d'en faire plus. Poser des questions, puis agir dans tes outils, vibe coder, travailler avec méthode, et enfin livrer comme l'équipe.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot hero" data-section="1" data-gear="5" aria-label="Il faut l'onboarder">
-    <img class="mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
-    <div class="stack">
-      <p class="big">Tu peux démarrer <span class="good-text">n'importe quel projet</span>.</p>
-      <p class="big">Il ne connaît pas encore <span class="warn-text">le tien</span>.</p>
-      <p class="big">Onboarde-le <span class="good-text">en te mettant au travail</span> avec lui.</p>
-    </div>
+  <section class="slide chapter" data-section="2" aria-label="Il faut l'onboarder">
+    <span class="chapter-halo"><img class="mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce."></span>
+    <p class="chapter-eyebrow">Étape 2</p>
+    <p class="chapter-title">Il ne connaît pas encore <span class="chapter-accent">ton projet</span>.</p>
+    <p class="chapter-lead">Onboarde-le : mets-toi au travail avec lui.</p>
     <aside class="notes">
       <p>Première étape terminée. Le voilà équipé : il connaît l'environnement de l'entreprise, ses règles et son vocabulaire. Si tu t'arrêtes ici, tu as les bons outils, et tu sais ce que chacun permet : tu peux démarrer n'importe quel projet avec lui.</p>
       <p>Mais il ne connaît pas encore le tien. Il faut l'onboarder, et le plus simple, c'est de se mettre au travail avec lui.</p>
@@ -825,9 +888,9 @@
     <div class="stack">
       <h2>Parle-lui de ton sujet</h2>
       <p class="lead">Le plus précisément possible : il ne sait rien de ton métier tant que <strong>tu ne le lui donnes pas</strong>, ou ne lui dis pas où chercher.</p>
-      <span class="chips"><span class="chips-label">Par exemple</span><span class="chip">Document de contexte</span><span class="chip">Verbatims d'entretiens</span><span class="chip">Comptes rendus</span><span class="chip">Liens Miro et Drive</span></span>
+      <span class="chips example"><span class="chips-label">Par exemple</span><span class="chip">Document de contexte</span><span class="chip">Verbatims d'entretiens</span><span class="chip">Comptes rendus</span><span class="chip">Liens Miro et Drive</span></span>
       <div class="card"><strong>Parle-lui en vocal</strong> : tu en dis plus, plus vite.</div>
-      <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Lui demander « Par quoi on commence ? » : il connaît déjà le sujet.</div>
+      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>« Par quoi on commence ? »</span></li><li><span>Il connaît déjà le sujet</span></li></ul></div>
     </div>
     <aside class="notes">
       <p>Deuxième étape : je lui parle de mon sujet. C'est là que se fait l'onboarding. Le modèle sait réfléchir, mais il ne sait rien de ton métier : ni tes utilisateurs, ni tes contraintes, ni ce qui a déjà été décidé. Tant que tu ne le lui donnes pas, ou que tu ne lui dis pas où le trouver, il comble avec des généralités.</p>
@@ -848,7 +911,7 @@
 ## Obsolète
 - Cadrage de mars : remplacé par l'atelier d'octobre</div>
       <p class="hint">Sinon, un document périmé empoisonne ses réponses : c'est le <em>context poisoning</em>.</p>
-      <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Lui confier toutes tes sources, et lui dire : « Retourne voir, ça a changé. »</div>
+      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Lui confier toutes tes sources</span></li><li><span>« Retourne voir, ça a changé »</span></li></ul></div>
     </div>
     <aside class="notes">
       <p>Un piège, à cette étape : tu lui donnes tout, l'ancien comme le nouveau. Le cadrage de mars et l'atelier d'octobre se contredisent, et lui les met au même niveau. Ses réponses mélangent les deux.</p>
@@ -881,7 +944,7 @@
     <div class="stack">
       <h2>Il exécute le plan</h2>
       <p class="lead">Il écrit dans des fichiers du dépôt, <strong>avec les skills de ton framework</strong>.</p>
-      <span class="chips"><span class="chips-label">Par exemple</span><span class="chip">Écrire un brief</span><span class="chip">Synthétiser des entretiens</span><span class="chip">Rédiger un PRD</span></span>
+      <span class="chips example"><span class="chips-label">Par exemple</span><span class="chip">Écrire un brief</span><span class="chip">Synthétiser des entretiens</span><span class="chip">Rédiger un PRD</span></span>
       <div class="card good"><strong>Appelle le skill par son nom</strong> : sinon, il improvise.</div>
       <p class="hint">Il écrit dans des fichiers, pas dans la conversation : c'est ce qui restera.</p>
     </div>
@@ -940,7 +1003,7 @@
       <h2>Satisfait ? Merge</h2>
       <p class="lead">Tu acceptes la PR : <strong>la modification entre dans le dépôt</strong>.</p>
       <div class="card good">Le brief est là pour toute l'équipe, et pour sa prochaine session.</div>
-      <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Reprendre trois semaines plus tard : « Où en est-on ? »</div>
+      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Reprendre trois semaines plus tard</span></li><li><span>« Où en est-on ? »</span></li></ul></div>
     </div>
     <aside class="notes">
       <p>Septième étape : je suis satisfait, je merge. Merger, c'est accepter la PR : la modification entre dans le dépôt.</p>
@@ -960,7 +1023,7 @@
       <div class="card warn step"><h3>Il s'emmêle</h3>Le bureau déborde : il résume à sa façon, c'est <strong>la compaction</strong>. Des détails se perdent, il comble en inventant.</div>
       <div class="card warn step"><h3>Ça coûte</h3>Il relit tout le bureau à chaque réponse : <strong>chaque mot relu se paie</strong>, en tokens.</div>
     </div>
-    <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Repartir frais : la session neuve relit ce qui est mergé, et rien de plus.</div>
+    <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Repartir frais</span></li><li><span>Il relit ce qui est mergé, rien de plus</span></li></ul></div>
     <aside class="notes">
       <p>Le brief est mergé. Pour la suite, je n'enchaîne pas dans la même session : j'en ouvre une neuve. Pourquoi ?</p>
       <p>Imagine son bureau. Tout ce qu'il a sous les yeux doit y tenir : le prompt, les fichiers qu'il a lus, toute votre conversation. C'est la fenêtre de contexte, et sa taille est fixe.</p>
@@ -1005,9 +1068,11 @@
   </section>
 
   <!-- 3. L'éduquer : les problèmes que tu vas croiser, corrigés à la cause dans AGENTS.md. Un travers par slide, la parade au clic. -->
-  <section class="slide statement" data-section="3" aria-label="Ses travers">
-    <p class="big">Cycle après cycle, <span class="warn-text">ses travers reviennent</span>.</p>
-    <p class="big">Corrige-les <span class="good-text">une fois pour toutes</span>.</p>
+  <section class="slide chapter" data-section="3" aria-label="Étape 3 : l'éduquer">
+    <span class="chapter-halo"><img class="mascot" src="assets/mascot/07-onboard-messy.svg" alt="Le collègue en tenue de l'entreprise a l'air embarrassé, une goutte de sueur sur la tempe."></span>
+    <p class="chapter-eyebrow">Étape 3</p>
+    <p class="chapter-title">Cycle après cycle, <span class="chapter-accent">ses travers reviennent</span>.</p>
+    <p class="chapter-lead">Corrige-les une fois pour toutes.</p>
     <aside class="notes">
       <p>Le cycle tourne. Mais cycle après cycle, tu vas croiser ses travers : comme tout collègue, il a ses défauts par défaut.</p>
       <p>Dans cette partie, on les passe en revue, et surtout, on voit comment les corriger une fois pour toutes, au lieu de les corriger à chaque session.</p>
@@ -1053,7 +1118,7 @@
         </div>
       </div>
     </div>
-    <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Relire de moins en moins : chaque erreur ne se corrige qu'une fois.</div>
+    <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Relire de moins en moins</span></li><li><span>Chaque erreur corrigée une seule fois</span></li></ul></div>
     <aside class="notes">
       <p>C'est un stagiaire brillant, mais amnésique : ce que tu lui dis dans la conversation disparaît avec la session. Si tu corriges le symptôme, il obéit, et la session suivante refait la même erreur.</p>
       <p>Corrige la cause : demande-lui de corriger, et d'écrire la règle dans AGENTS.md. C'est un fichier de règles qu'il relit au début de chaque session, avant même que tu lui parles. Tu n'as pas besoin de l'écrire toi-même : « retiens-le » suffit, il s'en charge.</p>
@@ -1180,7 +1245,7 @@ Objectif : outiller la réception ?
         <div class="card good step"><h3>Il suit les liens</h3>Il ouvre le glossaire quand il écrit, les sources quand il cherche.</div>
       </div>
     </div>
-    <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Passer le relais aux devs : un lien vers ta discovery dans le AGENTS.md de leur projet.</div>
+    <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Passer le relais aux devs</span></li><li><span>Un lien vers ta discovery dans leur AGENTS.md</span></li></ul></div>
     <aside class="notes">
       <p>Tout n'a pas à être dans AGENTS.md. Il le relit au début de chaque session : chaque ligne occupe une place sur son bureau, et se paie, à chaque fois.</p>
       <p>Alors on le garde court : l'objectif, et des liens. Le rangement, le glossaire, les sources vivent dans leurs propres fichiers. Il les ouvre quand il en a besoin : le glossaire quand il écrit, les sources quand il cherche.</p>
@@ -1195,7 +1260,7 @@ Objectif : outiller la réception ?
       <h2>Fais-toi aider par d'autres collègues</h2>
       <p class="lead">Seul, il relit son travail avec les yeux de l'auteur, et <strong>son bureau déborde</strong>.</p>
       <div class="card good step"><h3>Chacun sa part</h3>Douze entretiens ? Trois sous-agents en lisent quatre chacun, et ne lui rapportent que leur synthèse.</div>
-      <div class="card good step unlock"><span class="unlock-label">Tu peux</span>Le faire relire par un regard neuf : un collègue qui n'a pas assisté à la réunion.</div>
+      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Le faire relire par un regard neuf</span></li><li><span>Un collègue absent de la réunion</span></li></ul></div>
     </div>
     <aside class="notes">
       <p>Deux derniers problèmes. Seul, il relit son propre travail avec les yeux de l'auteur : il ne voit plus ses erreurs. Et sur une grosse tâche, son bureau déborde.</p>
@@ -1275,6 +1340,7 @@ Objectif : outiller la réception ?
     { label: "Bulle de parole", icon: "bubble" },
     { label: "Télécommande", icon: "remote" },
     { label: "Disquette", icon: "floppy" },
+    { label: "Recette", icon: "recipe" },
     { label: "Guide", icon: "manual" },
     { label: "Casquette", icon: "cap" },
   ];
