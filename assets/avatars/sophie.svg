@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>Sophie : doudoune sans manche et micro-casque</title><rect width="100" height="100" fill="#ffe0cc"/><g stroke="#1F2544" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 70 Q10 100 12 100 L88 100 Q90 100 70 70Z" fill="#e8dcc8"/>
+<path d="M18 100 Q16 72 50 68 Q84 72 82 100Z" fill="#3b4a7a"/>
+<path d="M30 74 Q28 100 28 100 L72 100 Q72 100 70 74 L50 70Z" fill="#1d6f5f"/>
+<path d="M30 84 H70 M30 93 H70" fill="none"/><path d="M50 70 V100" fill="none"/>
+<rect x="43" y="56" width="14" height="12" rx="4" fill="#F4C7A1"/>
+<path d="M26 40 Q22 14 50 14 Q78 14 74 40 L76 72 Q64 66 62 56 L38 56 Q36 66 24 72Z" fill="#a0561f"/>
+<ellipse cx="50" cy="42" rx="18" ry="20" fill="#F4C7A1"/>
+<path d="M32 34 Q50 20 68 34 Q58 28 50 30 Q40 28 32 34Z" fill="#a0561f"/>
+<circle cx="43" cy="42" r="2.2" fill="#1F2544"/><circle cx="57" cy="42" r="2.2" fill="#1F2544"/>
+<path d="M43 52 Q50 57 57 52" fill="none"/>
+<path d="M30 42 Q30 22 50 22 Q70 22 70 42" fill="none" stroke-width="4"/><rect x="26" y="38" width="7" height="12" rx="3" fill="#1F2544"/><path d="M30 50 Q36 58 44 56" fill="none"/></g></svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 120" role="img"><title>Curseurs de réglage et fichier de règles</title>
+<g stroke="#1F2544" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="6" y="6" width="98" height="108" rx="12" fill="#fff"/>
+<path d="M20 30H90" fill="none" stroke="#E6E9F5" stroke-width="6"/><path d="M20 30H70" fill="none" stroke="#FFCB00" stroke-width="6"/><circle cx="70" cy="30" r="7" fill="#FFCB00"/>
+<path d="M20 58H90" fill="none" stroke="#E6E9F5" stroke-width="6"/><path d="M20 58H38" fill="none" stroke="#FFCB00" stroke-width="6"/><circle cx="38" cy="58" r="7" fill="#FFCB00"/>
+<path d="M20 86H90" fill="none" stroke="#E6E9F5" stroke-width="6"/><path d="M20 86H82" fill="none" stroke="#FFCB00" stroke-width="6"/><circle cx="82" cy="86" r="7" fill="#FFCB00"/>
+</g></svg>
