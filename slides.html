@@ -83,9 +83,6 @@
   .title { justify-content: center; gap: 28px; padding: 60px 560px 40px 72px; }
   .title::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 460px; background: var(--mgh-yellow) url("assets/mgh-symbole-mono-marine.svg") center / 230px no-repeat; }
   .title .team { width: 300px; height: auto; }
-  /* Slides en cours de relecture : badge et liseré, à retirer une fois validées. */
-  .slide.draft { outline: 4px dashed var(--mgh-yellow); outline-offset: -12px; }
-  .slide.draft::before { content: "Nouveau · à valider"; position: absolute; top: 24px; right: 40px; padding: 4px 14px; border-radius: 999px; background: var(--mgh-yellow); color: var(--mgh-ink); font-size: 15px; font-weight: 700; }
   /* Faux posts LinkedIn : noms et avatars inventés. */
   .post { display: flex; flex-direction: column; background: #fff; border: 1.5px solid var(--mgh-line); border-radius: 12px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(20, 36, 107, .08); font-size: 20px; line-height: 1.4; }
   .post .author { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -402,13 +399,81 @@
   .ring-path { fill: none; stroke: var(--mgh-navy); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
   .ring-loop { fill: none; stroke: var(--mgh-yellow); stroke-width: 8; stroke-linecap: round; }
   .ring-arrow { fill: var(--mgh-navy); }
-  .ring-mascot { position: absolute; left: 50%; top: 50%; width: 152px; height: 190px; transform: translate(-50%, -50%); }
+  /* Objets glissés derrière les étapes de la boucle : ils dépassent, penchés, sans aligner de bloc. */
+  .ring-icon { position: absolute; left: var(--x); top: var(--y); height: 62px; transform: translate(-50%, -50%) rotate(var(--r)); }
+  .ring-icon.pending { filter: grayscale(1); opacity: .55; }
+  /* Slides du cycle : une boucle réduite et plus haute que large à gauche (étapes passées pleines, étape en cours en jaune, suite estompée), le contenu à droite. */
+  .slide.ring-slide.active { display: grid; grid-template-columns: 560px 1fr; gap: 40px; align-items: center; padding-top: 80px; padding-bottom: 50px; }
+  .ring.ring-compact { width: 560px; height: 540px; margin: 0; scale: .9; }
+  .ring-compact .ring-steps li { font-size: 16px; }
+  .ring-steps li.current { background: var(--mgh-yellow); border-color: var(--mgh-ink); box-shadow: 4px 4px 0 var(--mgh-navy); transform: translate(-50%, -50%) scale(1.15); z-index: 2; }
+  .ring-steps li.done { color: #a3a8c0; border-color: #d3d7e8; }
+  .ring-steps li.done .n { background: #f1f3fb; color: #a3a8c0; }
+  .ring-arrow.done, .ring-icon.done { opacity: .25; }
+  .ring-side { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .ring-side.figure { flex-direction: row; align-items: center; gap: 16px; }
+  .side-text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 360px; }
+  .side-mascot { width: 140px; height: 175px; flex: none; }
+  /* La pièce d'une session : le décor en perspective, le collègue posé au milieu du sol. */
+  .session-room { position: relative; width: 500px; }
+  .session-room .room { display: block; width: 100%; }
+  .session-room .who { position: absolute; left: 47%; bottom: 3%; height: 62%; translate: -50% 0; }
+  /* La pièce se remplit au même clic que la fin de la phrase. */
+  .session-room .loaded { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+  .ring-side:has(.lead .step.shown) .session-room .loaded { opacity: 1; }
+  /* Une fenêtre d'agent IA, penchée, pour voir concrètement le prompt et sa réponse. */
+  .agent-window { width: 100%; border: 2px solid var(--mgh-ink); border-radius: 14px; background: #fff; overflow: hidden; rotate: -1.2deg; box-shadow: 8px 8px 0 var(--mgh-yellow); font-size: 14px; line-height: 1.45; }
+  .aw-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1.5px solid var(--mgh-line); background: var(--mgh-tint); font-size: 13px; font-weight: 600; color: var(--mgh-text-muted); }
+  .aw-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d3d7e8; }
+  .aw-bar span { margin-left: 8px; }
+  .aw-body { display: grid; grid-template-columns: 118px 1fr; }
+  .aw-side { display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; border-right: 1.5px solid var(--mgh-line); background: #fafbff; }
+  .aw-label { margin-top: 6px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mgh-text-muted); }
+  .aw-label:first-child { margin-top: 0; }
+  .aw-item { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .aw-item.current { background: var(--mgh-tint); }
+  .aw-item img { width: 14px; height: 14px; }
+  .aw-item.session::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #1F9D6E; }
+  .aw-item.new { color: var(--mgh-text-muted); font-weight: 500; }
+  .aw-chat { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+  .aw-files { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .aw-files span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1.5px solid var(--mgh-navy); border-radius: 8px; font-size: 12px; font-weight: 600; }
+  .aw-files img { width: 13px; height: 13px; }
+  .aw-ask { align-self: flex-end; max-width: 92%; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: var(--mgh-tint); border: 1.5px solid var(--mgh-navy); }
+  .aw-reply { align-self: flex-start; max-width: 88%; padding: 9px 13px; border-radius: 14px 14px 14px 4px; background: #fff; border: 1.5px solid var(--mgh-line); }
+  .aw-input { display: flex; align-items: center; justify-content: space-between; margin: 0 12px 12px 130px; padding: 7px 8px 7px 14px; border: 1.5px solid var(--mgh-line); border-radius: 12px; color: var(--mgh-text-muted); }
+  .aw-send { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--mgh-navy); color: #fff; font-weight: 700; }
+  .coffee { width: 250px; height: 240px; margin: 20px 0 0 40px; rotate: -4deg; }
+  .side-title { font-size: 36px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+  .side-note { font-family: "Patrick Hand", cursive; font-size: 26px; color: var(--mgh-navy); rotate: -2.5deg; }
+  .side-note.warn { color: var(--mgh-red); }
+  .ring-points { list-style: none; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 24px; font-weight: 600; line-height: 1.3; }
+  .ring-points li span { padding: 0 8px; background: linear-gradient(transparent 50%, rgba(255, 203, 0, .55) 50%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .ring-points li:nth-child(odd) { rotate: -1deg; }
+  .ring-points li:nth-child(even) { rotate: .8deg; margin-left: 14px; }
+  .ring-side .files { font-size: 15px; rotate: 1.2deg; }
+  .ring-side .exchange { width: 100%; font-size: 17px; }
+  .ring-side .exchange .ask:first-child { rotate: 1deg; }
+  .ring-side .exchange .reply { rotate: -1.2deg; }
+  .ring-side .exchange .ask:last-child { rotate: .8deg; }
+  .ring-side .pr { width: 100%; font-size: 15px; rotate: 1.2deg; }
+  .ring-side .bubble-good { margin-top: 0; max-width: none; }
+  .flow-pills { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; }
+  .flow-pills span { padding: 6px 18px; border: 2px solid var(--mgh-navy); border-radius: 999px; background: #fff; }
+  .flow-pills span:nth-of-type(odd) { rotate: -2deg; }
+  .flow-pills span:nth-of-type(even) { rotate: 1.5deg; }
+  .flow-pills .you { background: var(--mgh-yellow); }
+  .flow-pills i { font-style: normal; color: var(--mgh-navy); }
+  .side-cards { display: flex; flex-direction: column; gap: 12px; font-size: 19px; line-height: 1.35; }
+  .side-cards p { padding: 10px 16px; border: 2px solid var(--mgh-red); border-radius: 12px; background: #fff; box-shadow: 4px 4px 0 rgba(255, 45, 45, .3); }
+  .side-cards p:nth-child(1) { rotate: -1.2deg; }
+  .side-cards p:nth-child(2) { rotate: 1deg; margin-left: 20px; }
+  .ring-side .context-meter { width: 480px; }
   .ring-steps { list-style: none; padding: 0; }
   .ring-steps li, .ring-loop-label { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); white-space: nowrap; }
   .ring-steps li { display: flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 2px solid var(--mgh-navy); background: #fff; font-size: 17px; font-weight: 600; }
   .ring-steps .n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--mgh-yellow); font-size: 14px; font-weight: 700; }
-  .ring.complete .ring-steps li { background: var(--mgh-navy); color: #fff; }
-  .ring-loop-label { padding: 3px 12px; border-radius: 999px; background: var(--mgh-yellow); font-size: 15px; font-weight: 700; }
+  .ring-loop-label { padding: 3px 12px; border-radius: 999px; background: var(--mgh-yellow); font-size: 15px; font-weight: 700; transform: translate(-50%, -50%) rotate(var(--r)); }
 
   /* Une pull request, dessinée simplement : le fichier modifié, ton commentaire, sa réponse. */
   .pr { border: 1.5px solid var(--mgh-line); border-radius: 12px; overflow: hidden; background: #fff; font-size: 16px; }
@@ -491,7 +556,7 @@
   </section>
 
   <!-- État des lieux : où en est-on vraiment, et ce qu'on entend autour. -->
-  <section class="slide draft" aria-label="Ce qu'on entend autour">
+  <section class="slide" aria-label="Ce qu'on entend autour">
     <h2>L'IA, racontée sur LinkedIn…</h2>
     <div class="grid cols-3 posts">
       <article class="post">
@@ -516,7 +581,7 @@
     </aside>
   </section>
 
-  <section class="slide draft" aria-label="État des lieux : les Product Managers">
+  <section class="slide" aria-label="État des lieux : les Product Managers">
     <h2>Côté Product Managers</h2>
     <div class="grid cols-3 postits">
       <article class="postit" style="--paper:#fff3a3"><p>On me dit que je peux aller plus vite avec l'IA, mais je ne sais pas par où commencer.</p><span class="who"><img src="assets/avatars/camille.svg" alt="">Camille, PM</span></article>
@@ -528,7 +593,7 @@
     </aside>
   </section>
 
-  <section class="slide draft" aria-label="État des lieux : les développeurs">
+  <section class="slide" aria-label="État des lieux : les développeurs">
     <h2>Côté développeurs</h2>
     <div class="stack gh">
       <article class="gh-comment refractaire">
@@ -832,138 +897,122 @@
   </section>
 
   <!-- 2. L'onboarder : le cycle d'itération. data-cycle = étape en cours dans la mini-carte du cycle ; « loop » = la flèche de retour. -->
-  <section class="slide" data-section="2" aria-label="Le cycle d'itération">
-    <h2>Le cycle d'itération</h2>
-    <p class="lead">Une session, un objectif, une PR. <strong>Puis on recommence.</strong></p>
-    <div class="ring">
-      <svg viewBox="0 0 1000 400" aria-hidden="true">
-        <ellipse class="ring-path" cx="500" cy="200" rx="300" ry="175"/>
-        <path class="ring-loop" d="M265 91A300 175 0 0 1 500 25"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(630 42) rotate(16)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(792 161) rotate(69)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(735 309) rotate(144)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(500 375) rotate(180)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(265 309) rotate(-144)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(208 161) rotate(-69)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(370 42) rotate(-16)"/>
-      </svg>
-      <img class="ring-mascot" src="assets/mascot/08-session.svg" alt="Le collègue en tenue de l'entreprise nous fait coucou de la main.">
-      <ol class="ring-steps">
-        <li style="--x:500px;--y:25px"><span class="n">1</span>Ouvre une session</li>
-        <li style="--x:735px;--y:91px"><span class="n">2</span>Parle-lui de ton sujet</li>
-        <li style="--x:792px;--y:239px"><span class="n">3</span>Revois son plan</li>
-        <li style="--x:630px;--y:358px"><span class="n">4</span>Il exécute le plan</li>
-        <li style="--x:370px;--y:358px"><span class="n">5</span>Commit et PR</li>
-        <li style="--x:208px;--y:239px"><span class="n">6</span>Relis et commente</li>
-        <li style="--x:265px;--y:91px"><span class="n">7</span>Merge</li>
-      </ol>
-      <span class="ring-loop-label" style="--x:250px;--y:36px">↺ Session neuve</span>
+  <section class="slide ring-slide" data-section="2" data-ring="overview" aria-label="Le cycle d'itération">
+    <div class="ring-side figure">
+      <div class="side-text">
+        <p class="side-title">Le cycle d'itération</p>
+        <p class="lead">Une session, un objectif, une PR. <strong>Puis on recommence.</strong></p>
+      </div>
+      <img class="side-mascot" src="assets/mascot/08-session.svg" alt="Le collègue en tenue de l'entreprise nous fait coucou de la main.">
     </div>
     <aside class="notes">
       <p>Il est équipé. Pour l'onboarder, on ne lui fait pas un cours : on se met au travail avec lui. Et ce travail suit toujours le même cycle.</p>
       <p>J'ouvre une session. Je lui parle de mon sujet. Il me propose un plan, je le revois avec lui. Il exécute le plan. Je lui demande de commiter et d'ouvrir une PR. Je la relis et je la commente, il prend en compte mes commentaires, autant de fois qu'il faut. Je merge. Et pour le sujet suivant, j'ouvre une session neuve.</p>
-      <p>On va faire le tour une fois, sur un exemple : écrire le brief de la discovery sur la gestion des stocks. En haut à droite, une petite carte te dira où on en est.</p>
+      <p>On va faire le tour une fois, sur un exemple : préparer la réunion d'équipe de lundi. En haut à droite, une petite carte te dira où on en est.</p>
       <p>C'est exactement comme ça que travaillent les devs. C'est ce qui rend le travail relisible, partageable, et ce qui permet de reprendre là où on s'était arrêté.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="2" data-cycle="1" aria-label="Ouvre une session">
-    <img class="mascot" src="assets/mascot/08-session.svg" alt="Le collègue en tenue de l'entreprise nous fait coucou de la main : une session neuve commence.">
-    <div class="stack">
-      <h2>Ouvre une session</h2>
-      <p class="lead">Une conversation avec lui, dans ton harnais. <strong>Il arrive frais</strong> : il ne sait que ce qui est écrit dans le dépôt.</p>
-      <div class="card good"><strong>Un objectif par session</strong> : écrire le brief, synthétiser les entretiens, rédiger le PRD…</div>
-      <p class="hint">La toute première fois : un dépôt par projet, et la surcouche de l'entreprise s'y installe.</p>
+  <section class="slide ring-slide" data-section="2" data-ring="1" aria-label="Ouvre une session">
+    <div class="ring-side">
+      <p class="side-title">Un nouveau collègue à chaque session</p>
+      <p class="lead">Une session, c'est une pièce vide.<br /><span class="step">Il y recharge <strong>ce que tu as mis</strong>.</span></p>
+      <div class="session-room">
+        <img class="room" src="assets/decor/session-room-empty.svg" alt="Une pièce vide vue en perspective, avec une porte.">
+        <img class="who" src="assets/mascot/00-pensive.svg" alt="Le collègue, sans équipement, la main sous le menton, se demande où il est.">
+        <div class="loaded">
+          <img class="room" src="assets/decor/session-room.svg" alt="La même pièce : aux murs AGENTS.md, le dernier compte rendu, des post-its, une carte ; au sol le carton du dépôt.">
+          <img class="who" src="assets/mascot/07-onboard-mixed.svg" alt="Le collègue, équipé, au milieu de la pièce, un point d'interrogation au-dessus de la tête.">
+        </div>
+      </div>
     </div>
     <aside class="notes">
       <p>Première étape : j'ouvre une session. C'est une conversation avec lui, dans le harnais : Claude Code, Codex, Copilot.</p>
       <p>À chaque session, il arrive frais. Il ne se souvient pas de la conversation d'hier : il ne sait que ce qui est écrit dans le dépôt, et l'équipement de la partie 1.</p>
-      <p>Une session a un seul objectif. Aujourd'hui : écrire le brief de la discovery. Pas « avancer sur la discovery » : un objectif qu'on peut relire et valider.</p>
+      <p>Imagine : à chaque session, c'est un nouveau collègue qui entre dans une pièce vide. Il n'a rien sur lui, il ne se souvient de rien : la session d'hier n'existe pas pour lui. C'est ce qu'on veut dire quand on dit que l'IA est stateless.</p>
+      <p>Puis il recharge tout ce qu'il a à disposition : son équipement, et ce que tu as collé aux murs, le AGENTS.md, le dernier compte rendu, les sujets en cours. Comme dans un escape game, il ne voit que ce qui est dans la pièce. C'est comme ça qu'il arrive à l'état où on l'a laissé.</p>
+      <p>Une session a un seul objectif. Aujourd'hui : préparer l'ordre du jour de lundi. Pas « s'occuper des réunions » : un objectif qu'on peut relire et valider.</p>
       <p>La toute première fois, on crée le dépôt du projet, et la toute première modification y installe la surcouche de l'entreprise, comme on installe un logiciel avant de s'en servir.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="2" data-cycle="2" aria-label="Parle-lui de ton sujet">
-    <img class="mascot" src="assets/mascot/07-onboard.svg" alt="Le collègue en tenue de l'entreprise regarde avec attention la pile de documents que tu lui donnes.">
-    <div class="stack">
-      <h2>Parle-lui de ton sujet</h2>
-      <p class="lead">Le plus précisément possible : il ne sait rien de ton métier tant que <strong>tu ne le lui donnes pas</strong>, ou ne lui dis pas où chercher.</p>
-      <span class="chips example"><span class="chips-label">Par exemple</span><span class="chip">Document de contexte</span><span class="chip">Verbatims d'entretiens</span><span class="chip">Comptes rendus</span><span class="chip">Liens Miro et Drive</span></span>
-      <div class="card"><strong>Parle-lui en vocal</strong> : tu en dis plus, plus vite.</div>
-      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>« Par quoi on commence ? »</span></li><li><span>Il connaît déjà le sujet</span></li></ul></div>
+  <section class="slide ring-slide" data-section="2" data-ring="2" aria-label="Parle-lui de ton sujet">
+    <div class="ring-side">
+      <p class="side-title">Donne-lui le contexte</p>
+      <p class="lead">Parle-lui clairement, <strong>comme à un collègue</strong>.</p>
+      <div class="agent-window">
+        <div class="aw-bar"><i></i><i></i><i></i><span>Ton agent IA</span></div>
+        <div class="aw-body">
+          <div class="aw-side">
+            <span class="aw-label">Projet</span><span class="aw-item">Gestion des stocks</span>
+            <span class="aw-label">Sessions</span><span class="aw-item current session">Réu lundi</span><span class="aw-item new">+ Nouvelle</span>
+            <span class="aw-label">Connecteurs</span><span class="aw-item"><img src="assets/logos/miro.svg" alt="">Miro</span><span class="aw-item"><img src="assets/logos/googledrive.svg" alt="">Drive</span>
+          </div>
+          <div class="aw-chat">
+            <div class="aw-files"><span>📄 cr-3-mars.pdf</span><span><img src="assets/logos/googledrive.svg" alt="">Sujets en cours</span></div>
+            <p class="aw-ask">Je prépare la réunion d'équipe de lundi. Je te joins le compte rendu de la dernière et la liste des sujets en cours. Propose-moi un ordre du jour de 30 minutes, et dis-moi ce qui doit être tranché en séance.</p>
+            <p class="aw-reply">J'ai tout lu. Le compte rendu dit que le lancement est repoussé au 12 mars, la liste des sujets dit qu'il est maintenu : lequel fait foi ?</p>
+          </div>
+        </div>
+        <div class="aw-input">Réponds-lui…<span class="aw-send">↑</span></div>
+      </div>
     </div>
     <aside class="notes">
       <p>Deuxième étape : je lui parle de mon sujet. C'est là que se fait l'onboarding. Le modèle sait réfléchir, mais il ne sait rien de ton métier : ni tes utilisateurs, ni tes contraintes, ni ce qui a déjà été décidé. Tant que tu ne le lui donnes pas, ou que tu ne lui dis pas où le trouver, il comble avec des généralités.</p>
-      <p>Donne-lui le plus possible : le document de contexte, les verbatims, les comptes rendus, et les liens vers tes sources, le Miro de l'atelier, le dossier Drive. Grâce à son harnais, il sait aller les lire.</p>
+      <p>Donne-lui le plus possible : le compte rendu de la dernière réunion, la liste des sujets en cours, et les liens vers tes sources, le tableau sur Drive, le Miro de la rétro. Grâce à son harnais, il sait aller les lire.</p>
       <p>Astuce : parle-lui en vocal. À l'oral, tu donnes naturellement le contexte, les nuances, ce qui t'inquiète. Tu en dis bien plus qu'en tapant, et plus vite.</p>
       <p>Les premières fois, ça prend du temps. Ce coût d'onboarding est réel, mais il se rentabilise : une fois écrit dans le dépôt, tu n'auras plus à le redire.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="2" data-cycle="2" aria-label="Ce qui fait foi">
-    <img class="mascot" src="assets/mascot/07-onboard-mixed.svg" alt="Le collègue en tenue de l'entreprise lève les yeux, perplexe, un point d'interrogation au-dessus de la tête.">
-    <div class="stack">
-      <h2>Dis-lui ce qui fait foi</h2>
-      <p class="lead">Le cadrage de mars dit A, l'atelier d'octobre dit B : <strong>sans consigne, il cite les deux</strong>.</p>
+  <section class="slide ring-slide" data-section="2" data-ring="2" aria-label="Ce qui fait foi">
+    <div class="ring-side">
+      <p class="side-title">Dis-lui ce qui fait foi</p>
+      <p class="lead">Sinon, un document périmé <strong>empoisonne ses réponses</strong> : c'est le <em>context poisoning</em>.</p>
       <div class="files">## Fait foi
-- Atelier d'octobre (Miro) : périmètre retenu
+- CR du 3 mars : lancement repoussé au 12 mars
 
 ## Obsolète
-- Cadrage de mars : remplacé par l'atelier d'octobre</div>
-      <p class="hint">Sinon, un document périmé empoisonne ses réponses : c'est le <em>context poisoning</em>.</p>
-      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Lui confier toutes tes sources</span></li><li><span>« Retourne voir, ça a changé »</span></li></ul></div>
+- Sujets de février : remplacés par le CR</div>
     </div>
     <aside class="notes">
-      <p>Un piège, à cette étape : tu lui donnes tout, l'ancien comme le nouveau. Le cadrage de mars et l'atelier d'octobre se contredisent, et lui les met au même niveau. Ses réponses mélangent les deux.</p>
+      <p>Un piège, à cette étape : tu lui donnes tout, l'ancien comme le nouveau. La liste des sujets de février et le compte rendu du 3 mars se contredisent sur le lancement, et lui les met au même niveau. Ses réponses mélangent les deux.</p>
       <p>C'est ce qu'on appelle le context poisoning : un document périmé empoisonne ses réponses.</p>
       <p>La parade : dis-lui ce qui fait foi. Pour chaque source, quelle est la référence, et ce qui est obsolète. Ça tient dans un fichier, avec les liens vers chaque source.</p>
-      <p>Tu peux alors lui confier toutes tes sources sans crainte. Et comme il a les liens, tu peux lui dire : retourne voir le Miro, ça a changé.</p>
+      <p>Tu peux alors lui confier toutes tes sources sans crainte. Et comme il a les liens, tu peux lui dire : retourne voir la liste des sujets, ça a changé.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="2" data-cycle="3" aria-label="Revois son plan">
-    <img class="mascot" src="assets/mascot/08-propose.svg" alt="Le collègue en tenue de l'entreprise te tend une feuille, l'air confiant : son plan.">
-    <div class="stack">
-      <h2>Demande-lui un plan, et revois-le</h2>
-      <div class="exchange">
-        <p class="ask">Avant d'écrire, propose-moi un plan.</p>
-        <p class="reply">1. Créer brief.md : problème, cible, hypothèses.<br>2. Citer les sources utilisées.<br>3. Lister les questions ouvertes.</p>
-        <p class="ask step">Ajoute ce qui est hors périmètre, et ne touche pas aux synthèses.</p>
-      </div>
-      <div class="card good step">C'est le moment le moins cher pour corriger : <strong>rien n'est encore écrit</strong>.</div>
+  <section class="slide ring-slide" data-section="2" data-ring="3" aria-label="Revois son plan">
+    <div class="ring-side">
+      <p class="side-title">Un plan avant d'écrire</p>
+      <p class="lead">Le moment le moins cher pour corriger : <strong>rien n'est encore écrit</strong>.</p>
     </div>
     <aside class="notes">
       <p>Troisième étape : avant d'écrire quoi que ce soit, il me propose un plan. Quels fichiers il va créer ou modifier, et ce qu'il va y mettre. La plupart des harnais ont un mode « plan » pour ça.</p>
-      <p>Je le revois avec lui. Ici, il a oublié le hors périmètre, et j'ai peur qu'il retouche les synthèses d'entretiens : je le lui dis.</p>
+      <p>Je le revois avec lui. Ici, je veux que le lancement passe en premier, et j'ai peur qu'il retouche le compte rendu de la dernière réunion : je le lui dis.</p>
       <p>C'est le moment le moins cher pour corriger : rien n'est encore écrit. Une phrase maintenant t'évite de relire et de faire reprendre trois pages plus tard.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="2" data-cycle="4" aria-label="Il exécute le plan">
-    <img class="mascot" src="assets/mascot/08-write.svg" alt="Le collègue en tenue de l'entreprise écrit sur une feuille, crayon en main, concentré.">
-    <div class="stack">
-      <h2>Il exécute le plan</h2>
-      <p class="lead">Il écrit dans des fichiers du dépôt, <strong>avec les skills de ton framework</strong>.</p>
-      <span class="chips example"><span class="chips-label">Par exemple</span><span class="chip">Écrire un brief</span><span class="chip">Synthétiser des entretiens</span><span class="chip">Rédiger un PRD</span></span>
-      <div class="card good"><strong>Appelle le skill par son nom</strong> : sinon, il improvise.</div>
-      <p class="hint">Il écrit dans des fichiers, pas dans la conversation : c'est ce qui restera.</p>
+  <section class="slide ring-slide" data-section="2" data-ring="4" aria-label="Il exécute le plan">
+    <div class="ring-side">
+      <p class="side-title">Il bosse à ta place</p>
+      <p class="lead">Pendant ce temps, <strong>va prendre un café</strong>.</p>
+      <img class="coffee" src="assets/decor/coffee.svg" alt="Une tasse de café fumante, qui sourit.">
     </div>
     <aside class="notes">
-      <p>Quatrième étape : il exécute le plan. Selon l'objectif de la session, il écrit le brief, synthétise des entretiens, rédige un PRD.</p>
-      <p>Il s'appuie sur l'équipement de la partie 1 : les skills du framework et de la surcouche de l'entreprise. Appelle le skill par son nom, « utilise le skill d'écriture de brief » : sinon, il improvise sans s'en servir.</p>
-      <p>Et il écrit dans des fichiers du dépôt, pas dans la conversation. La conversation disparaîtra avec la session ; les fichiers restent.</p>
+      <p>Quatrième étape : il exécute le plan. Il écrit dans des fichiers du dépôt, pas dans la conversation : la conversation disparaîtra avec la session, les fichiers restent.</p>
+      <p>Et toi, pendant ce temps ? Tu peux aller prendre un café. C'est lui qui travaille : tu reviens quand il a fini.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="2" data-cycle="5" aria-label="Commit et PR">
-    <h2>Demande-lui de commiter et d'ouvrir une PR</h2>
-    <p class="lead">Une phrase suffit : <strong>«&nbsp;Commite et ouvre une PR.&nbsp;»</strong></p>
-    <div class="flow">
-      <div class="step"><div class="card"><h3>Commit</h3>Une sauvegarde datée de son travail, dans le dépôt.</div></div>
-      <div class="step"><span class="arrow">→</span><div class="card"><h3>Pull request</h3>Une proposition de modification, sur GitHub.</div></div>
-      <div class="step"><span class="arrow">→</span><div class="card good"><h3>Toi</h3>Tu la relis avant de l'accepter.</div></div>
+  <section class="slide ring-slide" data-section="2" data-ring="5" aria-label="Commit et PR">
+    <div class="ring-side">
+      <p class="side-title">Il a fini ?</p>
+      <p class="lead">Le café était bon ? ☕️<br />Commite et ouvre une PR.</p>
+      <p class="side-note warn">Ce qui n'est pas commité est perdu</p>
     </div>
-    <div class="card warn step"><strong>Ce qui n'est pas commité est perdu</strong> : la session oublie, le dépôt se souvient.</div>
     <aside class="notes">
       <p>Cinquième étape : je lui demande de commiter et d'ouvrir une PR. Une phrase suffit, il s'occupe de la mécanique.</p>
       <p>Commiter, c'est enregistrer une sauvegarde datée de son travail dans le dépôt. Ouvrir une PR, une pull request, c'est proposer cette modification : elle n'entre pas dans le projet tant que tu ne l'as pas acceptée. Ici, j'utilise GitHub.</p>
@@ -971,98 +1020,59 @@
     </aside>
   </section>
 
-  <section class="slide" data-section="2" data-cycle="6" aria-label="Relis et commente">
-    <h2>Relis-la et commente-la sur GitHub</h2>
-    <p class="lead">Comme le travail d'un collègue externe : <strong>tu ne supposes pas que c'est juste</strong>.</p>
-    <div class="grid cols-2">
-      <div class="pr">
-        <div class="pr-head"><img src="assets/logos/github.svg" alt="GitHub">Ajoute le brief de la discovery<span class="pr-state">Ouverte</span></div>
-        <div class="pr-file">brief.md</div>
-        <div class="pr-diff"><div class="add">+ ## Cible</div><div class="add">+ Les magasiniers des magasins intégrés et franchisés.</div></div>
-        <div class="pr-comment you"><span class="who">Toi</span>Les franchisés sont hors périmètre.</div>
-        <div class="pr-comment step"><span class="who">Lui</span>Pris en compte dans le commit suivant.</div>
-      </div>
-      <ol class="review-steps">
-        <li class="card step"><strong>Tu commentes</strong>, ligne par ligne, sur GitHub.</li>
-        <li class="card step">Dans ta session : <strong>«&nbsp;Prends en compte les commentaires de la PR.&nbsp;»</strong></li>
-        <li class="card step">Il corrige : <strong>un nouveau commit</strong>.</li>
-        <li class="loop-note step">↺ Nouvelle relecture, jusqu'à satisfaction.</li>
-      </ol>
+  <section class="slide ring-slide" data-section="2" data-ring="6" aria-label="Relis et commente">
+    <div class="ring-side">
+      <p class="side-title">Relis-la PR comme un collègue externe</p>
+      <div class="pr"><div class="pr-head"><img src="assets/logos/github.svg" alt="GitHub">Ajoute l'ordre du jour de lundi<span class="pr-state">Ouverte</span></div><div class="pr-file">ordre-du-jour.md</div><div class="pr-diff"><div class="add">+ ## 1. Lancement (10 min), à trancher</div><div class="add">+ Présenté par Karim.</div></div><div class="pr-comment you"><span class="who">Toi</span>C'est Julie qui présente le lancement.</div><div class="pr-comment"><span class="who">Lui</span>Pris en compte dans le commit suivant.</div></div>
+      <p class="side-note ">↺ nouvelle relecture, jusqu'à satisfaction</p>
     </div>
     <aside class="notes">
       <p>Sixième étape : je vais sur GitHub, et je relis la PR comme le travail d'un collègue externe. Je ne suppose pas que c'est juste.</p>
-      <p>Je commente directement sur les lignes concernées. Ici, il a mis les magasins franchisés dans la cible, alors qu'ils sont hors périmètre.</p>
+      <p>Je commente directement sur les lignes concernées. Ici, il a mis Karim pour présenter le lancement, alors que c'est Julie qui le porte.</p>
       <p>Puis je retourne dans ma session et je lui dis : prends en compte les commentaires de la PR. Il les lit lui-même, il corrige, et il ajoute un nouveau commit à la PR.</p>
       <p>Je relis à nouveau, autant de fois qu'il faut, jusqu'à être satisfait.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="2" data-cycle="7" aria-label="Merge">
-    <img class="mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
-    <div class="stack">
-      <h2>Satisfait ? Merge</h2>
-      <p class="lead">Tu acceptes la PR : <strong>la modification entre dans le dépôt</strong>.</p>
-      <div class="card good">Le brief est là pour toute l'équipe, et pour sa prochaine session.</div>
-      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Reprendre trois semaines plus tard</span></li><li><span>« Où en est-on ? »</span></li></ul></div>
+  <section class="slide ring-slide" data-section="2" data-ring="7" aria-label="Merge">
+    <div class="ring-side">
+      <p class="side-title">Satisfait ? Merge</p>
+      <p class="lead">La modification entre dans le dépôt : <strong>ta version devient la nouvelle version pour tout le monde</strong>.</p>
     </div>
     <aside class="notes">
       <p>Septième étape : je suis satisfait, je merge. Merger, c'est accepter la PR : la modification entre dans le dépôt.</p>
-      <p>Le brief est maintenant là pour toute l'équipe, et pour sa prochaine session : il le relira.</p>
+      <p>L'ordre du jour est maintenant là pour toute l'équipe, et pour sa prochaine session : il le relira.</p>
       <p>Tu peux reprendre le projet trois semaines plus tard, dans une session neuve, et lui demander : où en est-on ? Qu'est-ce qui reste ouvert ?</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="2" data-cycle="loop" aria-label="Puis, une session neuve">
-    <h2>Puis, une session neuve</h2>
-    <p class="lead">Pourquoi ne pas continuer ? Son bureau a une taille fixe : <strong>la fenêtre de contexte</strong>.</p>
-    <div>
-      <div class="context-meter"><span class="meter-mark">repère : ~25 %</span></div>
-      <div class="meter-legend"><span>Session neuve : le dépôt et les fichiers utiles</span><span>Plein : il résume à sa façon</span></div>
+  <section class="slide ring-slide" data-section="2" data-ring="1" aria-label="Puis, une session neuve">
+    <div class="ring-side">
+      <p class="side-title">Puis, une session neuve</p>
+      <p class="lead">Mais au fait, pourquoi ?</p>
+      <div><div class="context-meter"><span class="meter-mark">repère : ~25 %</span></div><div class="meter-legend"><span>Session neuve</span><span>Plein</span></div></div>
+      <div class="side-cards"><p><strong>Compaction du contexte</strong> : il résume et perd des détails</p><p><strong>Ça coûte</strong> : chaque mot relu se paie, en tokens</p></div>
     </div>
-    <div class="grid cols-2">
-      <div class="card warn step"><h3>Il s'emmêle</h3>Le bureau déborde : il résume à sa façon, c'est <strong>la compaction</strong>. Des détails se perdent, il comble en inventant.</div>
-      <div class="card warn step"><h3>Ça coûte</h3>Il relit tout le bureau à chaque réponse : <strong>chaque mot relu se paie</strong>, en tokens.</div>
-    </div>
-    <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Repartir frais</span></li><li><span>Il relit ce qui est mergé, rien de plus</span></li></ul></div>
     <aside class="notes">
-      <p>Le brief est mergé. Pour la suite, je n'enchaîne pas dans la même session : j'en ouvre une neuve. Pourquoi ?</p>
+      <p>L'ordre du jour est mergé. Pour la suite, je n'enchaîne pas dans la même session : j'en ouvre une neuve. Pourquoi ?</p>
       <p>Imagine son bureau. Tout ce qu'il a sous les yeux doit y tenir : le prompt, les fichiers qu'il a lus, toute votre conversation. C'est la fenêtre de contexte, et sa taille est fixe.</p>
       <p>Quand le bureau déborde, il fait de la place : il résume à sa façon ce qui s'est dit. C'est la compaction. Il choisit ce qu'il garde, des détails importants disparaissent, et il comble les trous en inventant. Bien avant de déborder, la qualité baisse déjà : un repère souvent cité est de ne pas dépasser un quart environ. C'est une recommandation, pas une règle.</p>
       <p>Et ça coûte : à chaque réponse, il relit tout le bureau. Chaque mot relu se paie, en tokens. Une session longue coûte de plus en plus cher à chaque échange.</p>
-      <p>Comme tout est dans le dépôt, la session neuve ne perd rien : elle relit le brief mergé, sur un bureau propre. Le contexte vit dans les fichiers, pas dans la conversation.</p>
+      <p>Comme tout est dans le dépôt, la session neuve ne perd rien : elle relit l'ordre du jour mergé, sur un bureau propre. Le contexte vit dans les fichiers, pas dans la conversation.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="2" aria-label="Cycle après cycle">
-    <h2>Cycle après cycle</h2>
-    <p class="lead">Brief, synthèses, PRD : <strong>ta discovery grandit, une PR à la fois</strong>.</p>
-    <div class="ring complete">
-      <svg viewBox="0 0 1000 400" aria-hidden="true">
-        <ellipse class="ring-path" cx="500" cy="200" rx="300" ry="175"/>
-        <path class="ring-loop" d="M265 91A300 175 0 0 1 500 25"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(630 42) rotate(16)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(792 161) rotate(69)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(735 309) rotate(144)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(500 375) rotate(180)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(265 309) rotate(-144)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(208 161) rotate(-69)"/>
-        <path class="ring-arrow" d="M-9 -8L9 0L-9 8Z" transform="translate(370 42) rotate(-16)"/>
-      </svg>
-      <img class="ring-mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
-      <ol class="ring-steps">
-        <li style="--x:500px;--y:25px"><span class="n">1</span>Ouvre une session</li>
-        <li style="--x:735px;--y:91px"><span class="n">2</span>Parle-lui de ton sujet</li>
-        <li style="--x:792px;--y:239px"><span class="n">3</span>Revois son plan</li>
-        <li style="--x:630px;--y:358px"><span class="n">4</span>Il exécute le plan</li>
-        <li style="--x:370px;--y:358px"><span class="n">5</span>Commit et PR</li>
-        <li style="--x:208px;--y:239px"><span class="n">6</span>Relis et commente</li>
-        <li style="--x:265px;--y:91px"><span class="n">7</span>Merge</li>
-      </ol>
-      <span class="ring-loop-label" style="--x:250px;--y:36px">↺ Session neuve</span>
+  <section class="slide ring-slide" data-section="2" data-ring="loop" aria-label="Cycle après cycle">
+    <div class="ring-side figure">
+      <div class="side-text">
+        <p class="side-title">Cycle après cycle</p>
+        <p class="lead">Ton projet grandit, une PR à la fois.</p>
+      </div>
+      <img class="side-mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
     </div>
     <aside class="notes">
-      <p>Voilà le cycle complet. Une session, un objectif, une PR que tu relis et que tu merges, puis une session neuve. Le brief, puis les synthèses, puis le PRD : ta discovery grandit dans le dépôt, une PR à la fois, et chaque étape a été relue.</p>
-      <p>Deuxième étape terminée. Si tu t'arrêtes ici, tu sais travailler avec lui sur ta discovery, cycle après cycle.</p>
+      <p>Voilà le cycle complet. Une session, un objectif, une PR que tu relis et que tu merges, puis une session neuve. L'ordre du jour, puis le compte rendu, puis le suivi des actions : ton projet grandit dans le dépôt, une PR à la fois, et chaque étape a été relue.</p>
+      <p>Deuxième étape terminée. Si tu t'arrêtes ici, tu sais travailler avec lui sur ton projet, cycle après cycle.</p>
       <p>Pour aller plus loin : cycle après cycle, tu vas croiser ses travers. C'est la troisième partie.</p>
     </aside>
   </section>
@@ -1357,6 +1367,54 @@ Objectif : outiller la réception ?
   const progress = document.getElementById("progress");
   const notesText = document.getElementById("notes-text");
   const slides = [...document.querySelectorAll(".slide")];
+
+  // Les slides du cycle montrent la même boucle : étapes passées, en cours, à venir. « overview » : aucune étape marquée ; « loop » : toutes faites, retour en jaune.
+  const COMPACT_RING = { width: 560, height: 540, cx: 280, cy: 270, rx: 170, ry: 235, angles: [-90, -28, 10, 52, 128, 170, 208], arrowAngles: [-47, -9, 31, 90, 149, 189, 227] };
+  const ringStepNames = ["Ouvre une session", "Parle-lui de ton sujet", "Revois son plan", "Il exécute le plan", "Commit et PR", "Relis et commente", "Merge"];
+  const ringIcons = [
+    { src: "assets/mascot/items/bubble.svg", step: 2, x: 503, y: 118, rotation: "10deg" },
+    { src: "assets/mascot/items/remote.svg", step: 4, x: 452, y: 413, rotation: "24deg" },
+    { src: "assets/mascot/items/floppy.svg", step: 5, x: 85, y: 433, rotation: "49deg", pending: true },
+    { src: "assets/mascot/items/floppy.svg", step: 7, x: 60, y: 173, rotation: "53deg" },
+  ];
+
+  function buildCompactRing(current) {
+    const { width, height, cx, cy, rx, ry, angles, arrowAngles } = COMPACT_RING;
+    const pointAt = (degrees) => [cx + rx * Math.cos((degrees * Math.PI) / 180), cy + ry * Math.sin((degrees * Math.PI) / 180)];
+    const isLooping = current === "loop";
+    const isOverview = current === "overview";
+    const stateOf = (step) => (isOverview || isLooping ? "" : step < current ? "done" : step === current ? "current" : "todo");
+    const arrows = arrowAngles.map((middle, i) => {
+      const [x, y] = pointAt(middle);
+      const radians = (middle * Math.PI) / 180;
+      const direction = (Math.atan2(ry * Math.cos(radians), -rx * Math.sin(radians)) * 180) / Math.PI;
+      const state = !isOverview && !isLooping && i + 2 < current ? "done" : "";
+      return `<path class="ring-arrow ${state}" d="M-9 -8L9 0L-9 8Z" transform="translate(${x} ${y}) rotate(${direction})"/>`;
+    }).join("");
+    const [loopFromX, loopFromY] = pointAt(angles[6]);
+    const [loopToX, loopToY] = pointAt(angles[0] + 360);
+    const steps = angles.map((angle, i) => {
+      const [x, y] = pointAt(angle);
+      return `<li class="${stateOf(i + 1)}" style="--x:${x}px;--y:${y}px"><span class="n">${i + 1}</span>${ringStepNames[i]}</li>`;
+    }).join("");
+    const icons = ringIcons.map(({ src, step, x, y, rotation, pending }) => {
+      const state = stateOf(step) === "done" ? "done" : "";
+      return `<img class="ring-icon ${pending ? "pending" : ""} ${state}" style="--x:${x}px;--y:${y}px;--r:${rotation}" src="${src}" alt="">`;
+    }).join("");
+    const ring = document.createElement("div");
+    ring.className = "ring ring-compact";
+    ring.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">
+      <ellipse class="ring-path" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>
+      <path class="ring-loop" d="M${loopFromX} ${loopFromY}A${rx} ${ry} 0 0 1 ${loopToX} ${loopToY}"/>${arrows}</svg>${icons}
+      <ol class="ring-steps">${steps}</ol>
+      <span class="ring-loop-label" style="--x:74px;--y:79px;--r:10deg">↺ Session neuve</span>`;
+    return ring;
+  }
+
+  document.querySelectorAll("[data-ring]").forEach((slide) => {
+    const current = Number.isNaN(Number(slide.dataset.ring)) ? slide.dataset.ring : Number(slide.dataset.ring);
+    slide.prepend(buildCompactRing(current));
+  });
 
   SECTION_LABELS.forEach((label, i) => {
     const item = document.createElement("li");

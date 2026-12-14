@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" role="img">
+<title>La pièce d'une session : murs et sol, avec ce que tu y as mis</title>
+<g stroke="#1F2544" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- La pièce, en perspective cavalière -->
+  <polygon points="20,110 160,20 160,330 20,420" fill="#E9ECF8"/>
+  <polygon points="20,420 160,330 580,330 440,420" fill="#DDE2F2"/>
+  <rect x="160" y="20" width="420" height="310" fill="#F6F7FD"/>
+  <g stroke="#C9CFE6" stroke-width="1.5">
+    <path d="M104 420 L244 330 M188 420 L328 330 M272 420 L412 330 M356 420 L496 330"/>
+  </g>
+
+  <!-- Mur du fond : AGENTS.md, brief, post-its, une carte, une porte -->
+  <g transform="rotate(-3 235 118)">
+    <rect x="190" y="58" width="92" height="118" rx="3" fill="#fff"/>
+    <text x="236" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#1F2544" stroke="none">AGENTS.md</text>
+    <path d="M202 96 H270 M202 110 H262 M202 124 H268 M202 138 H250 M202 152 H264" stroke="#9AA3B5" stroke-width="2.5"/>
+  </g>
+  <g transform="rotate(4 340 140)">
+    <rect x="300" y="92" width="80" height="98" rx="3" fill="#fff"/>
+    <text x="340" y="114" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#1F2544" stroke="none">cr-3-mars.md</text>
+    <path d="M311 130 H368 M311 143 H360 M311 156 H366 M311 169 H350" stroke="#9AA3B5" stroke-width="2.5"/>
+  </g>
+  <g transform="rotate(-6 422 82)"><rect x="400" y="60" width="44" height="44" fill="#FFF3A3"/><path d="M408 74 H436 M408 84 H428" stroke-width="2"/></g>
+  <g transform="rotate(5 480 96)"><rect x="458" y="74" width="44" height="44" fill="#FFD1E0"/><path d="M466 88 H494 M466 98 H486" stroke-width="2"/></g>
+  <g transform="rotate(3 530 70)"><rect x="510" y="50" width="40" height="40" fill="#C9F0D8"/><path d="M517 63 H543 M517 72 H535" stroke-width="2"/></g>
+  <g transform="rotate(-2 440 205)">
+    <rect x="396" y="168" width="92" height="72" rx="3" fill="#fff"/>
+    <path d="M408 226 Q426 196 446 214 T476 184" fill="none" stroke="#1F2544" stroke-width="2.5" stroke-dasharray="3 6"/>
+    <path d="M470 178 L482 190 M482 178 L470 190" stroke="#FF2D2D" stroke-width="3.5"/>
+  </g>
+  <!-- Le fil rouge de l'escape game -->
+  <path d="M236 64 Q300 118 340 98 Q400 150 440 172 Q470 120 480 78" fill="none" stroke="#FF2D2D" stroke-width="2"/>
+  <circle cx="236" cy="64" r="5" fill="#FF2D2D"/><circle cx="340" cy="98" r="5" fill="#FF2D2D"/><circle cx="440" cy="172" r="5" fill="#FF2D2D"/><circle cx="480" cy="78" r="5" fill="#FF2D2D"/>
+  <rect x="506" y="214" width="58" height="116" rx="3" fill="#fff"/>
+  <circle cx="552" cy="276" r="4" fill="#1F2544"/>
+  <rect x="514" y="228" width="42" height="20" rx="3" fill="#FFCB00"/>
+  <text x="535" y="243" text-anchor="middle" font-family="Sora, sans-serif" font-size="14" font-weight="700" fill="#1F2544" stroke="none">?</text>
+
+  <!-- Mur de gauche : ce qui fait foi -->
+  <g transform="translate(44 190) skewY(-32.74)">
+    <rect x="0" y="0" width="82" height="92" rx="3" fill="#fff"/>
+    <text x="41" y="20" text-anchor="middle" font-family="Sora, sans-serif" font-size="11" font-weight="700" fill="#1F2544" stroke="none">Fait foi</text>
+    <path d="M12 34 H70 M12 46 H62" stroke="#1F9D6E" stroke-width="3"/>
+    <text x="41" y="68" text-anchor="middle" font-family="Sora, sans-serif" font-size="11" font-weight="700" fill="#A3A8C0" stroke="none">Obsolète</text>
+    <path d="M12 80 H66" stroke="#A3A8C0" stroke-width="3"/>
+  </g>
+
+  <!-- Au sol : le carton du dépôt -->
+  <polygon points="58,352 86,334 166,334 138,352" fill="#E7C089"/>
+  <rect x="78" y="320" width="22" height="28" fill="#fff" transform="rotate(-8 89 334)"/>
+  <rect x="98" y="316" width="22" height="30" fill="#fff" transform="rotate(6 109 331)"/>
+  <rect x="58" y="352" width="80" height="54" fill="#F2D3A2"/>
+  <polygon points="138,352 166,334 166,388 138,406" fill="#D9AF73"/>
+  <text x="98" y="384" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#1F2544" stroke="none">dépôt</text>
+</g>
+</svg>
