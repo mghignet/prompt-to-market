@@ -1,5 +1,9 @@
 # Instructions pour les agents
 
+## Guidelines des slides
+
+Avant de créer ou modifier une slide, lis [`GUIDELINES.md`](GUIDELINES.md) : rôle de la slide, affichage, design.
+
 ## Memlog
 
 [`.memlog.md`](.memlog.md) garde les idées et décisions prises en session, pour les retrouver d'une session à l'autre.

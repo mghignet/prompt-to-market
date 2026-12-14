@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>Léa : queue de cheval, tasse de café</title><rect width="100" height="100" fill="#c9f0d8"/><g stroke="#1F2544" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 100 Q14 68 50 66 Q86 68 88 100Z" fill="#047857"/>
+<rect x="43" y="54" width="14" height="12" rx="4" fill="#F4C7A1"/>
+<path d="M28 40 Q24 16 50 16 Q76 16 72 40 Q62 28 50 30 Q38 28 28 40Z" fill="#1f1a17"/><path d="M70 28 Q92 30 86 62 Q80 44 70 40Z" fill="#1f1a17"/><circle cx="74" cy="26" r="4" fill="#ffcb00"/>
+<ellipse cx="50" cy="42" rx="18" ry="20" fill="#F4C7A1"/>
+<path d="M32 34 Q50 20 68 34 Q58 28 50 30 Q40 28 32 34Z" fill="#1f1a17"/>
+<circle cx="43" cy="43" r="2.2" fill="#1F2544"/><circle cx="57" cy="43" r="2.2" fill="#1F2544"/><path d="M43 52 Q50 56 57 52" fill="none"/>
+<rect x="56" y="76" width="26" height="22" rx="4" fill="#fff"/><path d="M82 82 Q92 84 82 94" fill="none"/><path d="M62 70 Q60 64 64 60 M70 70 Q68 64 72 60" fill="none"/></g></svg>

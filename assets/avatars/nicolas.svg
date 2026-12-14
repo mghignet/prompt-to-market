@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>Nicolas : bonnet, barbe de trois jours, bras croisés</title><rect width="100" height="100" fill="#ffd1e0"/><g stroke="#1F2544" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 100 Q12 66 50 64 Q88 66 90 100Z" fill="#374151"/>
+<path d="M12 92 Q50 78 88 92" fill="none" stroke-width="9"/><path d="M12 92 Q50 78 88 92" fill="none" stroke="#6b7280" stroke-width="3"/><ellipse cx="22" cy="87" rx="9" ry="6" fill="#F4C7A1"/><ellipse cx="78" cy="87" rx="9" ry="6" fill="#F4C7A1"/>
+<rect x="43" y="54" width="14" height="12" rx="4" fill="#F4C7A1"/>
+<ellipse cx="50" cy="42" rx="19" ry="21" fill="#F4C7A1"/>
+<path d="M31 44 Q36 62 50 62 Q64 62 69 44 Q62 54 50 54 Q38 54 31 44Z" fill="#8b6a52"/>
+<path d="M30 36 Q30 14 50 14 Q70 14 70 36Z" fill="#0a66c2"/><rect x="29" y="32" width="42" height="8" rx="4" fill="#084c91"/>
+<circle cx="42" cy="44" r="2.2" fill="#1F2544"/><circle cx="58" cy="44" r="2.2" fill="#1F2544"/><path d="M44 52 H56" fill="none"/></g></svg>
