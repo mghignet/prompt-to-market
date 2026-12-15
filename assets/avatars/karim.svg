@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>Karim : barbe et bras croisés</title><rect width="100" height="100" fill="#d9f2dc"/><g stroke="#1F2544" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M8 100 Q10 66 50 64 Q90 66 92 100Z" fill="#14246b"/>
-<path d="M40 64 L50 74 L60 64" fill="#e8ecff"/>
-<path d="M14 94 Q50 80 86 94 L86 100 L14 100Z" fill="#1d3190"/>
-<path d="M12 92 Q50 78 88 92" fill="none" stroke-width="9"/><path d="M12 92 Q50 78 88 92" fill="none" stroke="#3a4d8f" stroke-width="3"/><path d="M26 94 Q50 82 74 94" fill="none" stroke-width="2"/><ellipse cx="22" cy="87" rx="9" ry="6" fill="#d89a6a"/><ellipse cx="78" cy="87" rx="9" ry="6" fill="#d89a6a"/>
-<rect x="43" y="54" width="14" height="12" rx="4" fill="#d89a6a"/>
-<ellipse cx="50" cy="38" rx="20" ry="22" fill="#d89a6a"/>
-<path d="M31 44 Q34 66 50 66 Q66 66 69 44 Q62 54 50 54 Q38 54 31 44Z" fill="#2b1d17"/>
-<path d="M42 56 Q50 60 58 56" fill="none" stroke="#fff"/>
-<path d="M34 33 Q42 29 46 33 M54 33 Q58 29 66 33" fill="none"/><circle cx="42" cy="39" r="2.2" fill="#1F2544"/><circle cx="58" cy="39" r="2.2" fill="#1F2544"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>Karim : barbe, veste de costume</title>
+<rect width="100" height="100" fill="#EEF1FF"/>
+<g stroke="#1F2544" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+
+<path d="M12 104 Q14 80 50 77 Q86 80 88 104Z" fill="#14246b"/><path d="M41 78 L50 90 L59 78Z" fill="#fff"/><path d="M50 90 L47 104 M50 90 L53 104" fill="none" stroke-width="2"/>
+<rect x="44" y="66" width="12" height="12" rx="3" fill="#C68A5E"/>
+<circle cx="24.5" cy="50" r="5.5" fill="#C68A5E"/><circle cx="75.5" cy="50" r="5.5" fill="#C68A5E"/>
+<ellipse cx="50" cy="48" rx="25" ry="23" fill="#C68A5E"/>
+<path d="M25 44 Q24 21 50 21 Q76 21 75 44 Q68 31 50 31 Q32 31 25 44Z" fill="#2b1d17"/><path d="M25 50 Q27 74 50 74 Q73 74 75 50 Q68 62 50 62 Q32 62 25 50Z" fill="#2b1d17"/>
+<ellipse cx="40" cy="49" rx="5" ry="5.8" fill="#fff" stroke-width="2"/><circle cx="40" cy="49.5" r="2.6" fill="#1F2544" stroke="none"/><circle cx="39.1" cy="48.5" r=".9" fill="#fff" stroke="none"/><ellipse cx="60" cy="49" rx="5" ry="5.8" fill="#fff" stroke-width="2"/><circle cx="60" cy="49.5" r="2.6" fill="#1F2544" stroke="none"/><circle cx="59.1" cy="48.5" r=".9" fill="#fff" stroke="none"/><path d="M34 40 Q40 36 45 40M55 40 Q60 36 66 40" fill="none" stroke-width="2.6"/><path d="M49 53 Q46.5 56.5 50.5 57" fill="none" stroke-width="1.8"/><path d="M44 62 Q50 66 56 62" fill="none" stroke="#fff" stroke-width="2.4"/>
+
+</g></svg>

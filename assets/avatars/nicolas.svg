@@ -1,8 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>Nicolas : bonnet, barbe de trois jours, bras croisés</title><rect width="100" height="100" fill="#ffd1e0"/><g stroke="#1F2544" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M10 100 Q12 66 50 64 Q88 66 90 100Z" fill="#374151"/>
-<path d="M12 92 Q50 78 88 92" fill="none" stroke-width="9"/><path d="M12 92 Q50 78 88 92" fill="none" stroke="#6b7280" stroke-width="3"/><ellipse cx="22" cy="87" rx="9" ry="6" fill="#F4C7A1"/><ellipse cx="78" cy="87" rx="9" ry="6" fill="#F4C7A1"/>
-<rect x="43" y="54" width="14" height="12" rx="4" fill="#F4C7A1"/>
-<ellipse cx="50" cy="42" rx="19" ry="21" fill="#F4C7A1"/>
-<path d="M31 44 Q36 62 50 62 Q64 62 69 44 Q62 54 50 54 Q38 54 31 44Z" fill="#8b6a52"/>
-<path d="M30 36 Q30 14 50 14 Q70 14 70 36Z" fill="#0a66c2"/><rect x="29" y="32" width="42" height="8" rx="4" fill="#084c91"/>
-<circle cx="42" cy="44" r="2.2" fill="#1F2544"/><circle cx="58" cy="44" r="2.2" fill="#1F2544"/><path d="M44 52 H56" fill="none"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>Nicolas : bonnet, barbe de trois jours, sweat à capuche</title>
+<rect width="100" height="100" fill="#EEF1FF"/>
+<g stroke="#1F2544" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+
+<path d="M12 104 Q14 80 50 77 Q86 80 88 104Z" fill="#4b5563"/><path d="M36 80 Q50 92 64 80" fill="none" stroke-width="2.4"/><path d="M45 86 V96 M55 86 V96" fill="none" stroke-width="2"/>
+<rect x="44" y="66" width="12" height="12" rx="3" fill="#F6C9A8"/>
+<circle cx="24.5" cy="50" r="5.5" fill="#F6C9A8"/><circle cx="75.5" cy="50" r="5.5" fill="#F6C9A8"/>
+<ellipse cx="50" cy="48" rx="25" ry="23" fill="#F6C9A8"/>
+<path d="M29 60 Q32 72 50 72 Q68 72 71 60 Q64 66 50 66 Q36 66 29 60Z" fill="#8b6a52" opacity=".45" stroke="none"/><path d="M24 40 Q24 14 50 14 Q76 14 76 40Z" fill="#6B4FD8"/><rect x="22" y="36" width="56" height="9" rx="4.5" fill="#4E36B0"/><circle cx="50" cy="13" r="4" fill="#FFCB00"/>
+<ellipse cx="40" cy="53" rx="5" ry="5.8" fill="#fff" stroke-width="2"/><circle cx="40" cy="53.5" r="2.6" fill="#1F2544" stroke="none"/><circle cx="39.1" cy="52.5" r=".9" fill="#fff" stroke="none"/><ellipse cx="60" cy="53" rx="5" ry="5.8" fill="#fff" stroke-width="2"/><circle cx="60" cy="53.5" r="2.6" fill="#1F2544" stroke="none"/><circle cx="59.1" cy="52.5" r=".9" fill="#fff" stroke="none"/><path d="M34 47 Q40 44 45 47M55 47 Q60 44 66 47" fill="none" stroke-width="2.6"/><path d="M49 53 Q46.5 56.5 50.5 57" fill="none" stroke-width="1.8"/><ellipse cx="31" cy="58" rx="4" ry="2.3" fill="#F2A08E" opacity=".6" stroke="none"/><ellipse cx="69" cy="58" rx="4" ry="2.3" fill="#F2A08E" opacity=".6" stroke="none"/><path d="M45 62 H55" fill="none" stroke-width="2.4"/>
+
+</g></svg>
