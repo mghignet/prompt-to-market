@@ -564,6 +564,9 @@
   .pr-comment { margin: 10px 14px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; line-height: 1.4; }
   .pr-comment.you { border-color: var(--brand); }
   .pr-comment .who { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .merge-button { position: relative; display: inline-flex; align-items: center; gap: 10px; margin: 8px 24px 12px 0; padding: 12px 20px; border: 2px solid #1a7f37; border-radius: 8px; background: #1f883d; box-shadow: 5px 5px 0 #aceebb; color: #fff; font-size: 20px; font-weight: 600; rotate: -1.5deg; }
+  .merge-button svg { width: 22px; height: 22px; }
+  .merge-button .merge-cursor { position: absolute; right: -17px; bottom: -19px; width: 34px; height: 34px; filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, .2)); }
 
   /* Ses travers s'empilent à gauche ; à droite, seule l'illustration du dernier arrivé est visible. */
   .bias-list { list-style: none; padding: 0; width: 440px; display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
@@ -1166,6 +1169,7 @@
   <section class="slide ring-slide" data-section="2" data-ring="7" aria-label="Merge">
     <div class="ring-side">
       <p class="side-title">Satisfait ? Merge</p>
+      <span class="merge-button"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.75a1.75 1.75 0 1 0-2.5 1.58v5.34a1.75 1.75 0 1 0 1.5 0V9.5h2.25A3.75 3.75 0 0 0 10 5.75v-.42a1.75 1.75 0 1 0-1.5 0v.42A2.25 2.25 0 0 1 6.25 8H4V5.33a1.75 1.75 0 0 0 1-1.58Z"/></svg>Merge pull request<svg class="merge-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v16l4-4 3.5 7 3-1.5-3.5-7H17L4 2Z" fill="#fff" stroke="#0f1c54" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
       <p class="lead">La modification entre dans le dépôt : <strong>ta version devient la nouvelle version pour tout le monde</strong>.</p>
     </div>
     <aside class="notes">
