@@ -16,7 +16,7 @@ On lui parle comme à un humain, pas comme à un système informatique. On l'éq
 |---|---|
 | 1. L'équiper | les bons outils, et ce que chacun permet |
 | 2. L'onboarder | le cycle d'itération : tu travailles avec lui, une session et une PR à la fois, sur ta discovery. La promesse est tenue ici. |
-| 3. L'éduquer | ses travers corrigés une fois pour toutes, dans AGENTS.md |
+| 3. L'éduquer | corriger le résultat et conserver les consignes pour les prochaines sessions |
 
 Version courte : les tiroirs 1 et 2.
 
@@ -80,26 +80,23 @@ Pas de slide rouge dans cette partie : c'est le chemin nominal, avec ses bons ge
 
 ## 3. L'éduquer : les problèmes que tu vas croiser
 
-Message : cycle après cycle, ses travers reviennent. Tu les corriges à la cause, une fois pour toutes, dans AGENTS.md. Ici, on va plus loin : tu le règles à ta façon.
+Message : cycle après cycle, ses travers reviennent. Corrige le résultat et conserve une consigne pour guider les prochaines sessions. Ce n'est pas le modèle qui apprend : l'outil recharge les consignes dans son contexte. Ça réduit les répétitions, sans supprimer la relecture.
 
-Une slide par travers : la mascotte dans la situation, l'étiquette rouge « Travers », un exemple, puis au clic l'étiquette jaune « Parade », la phrase à lui écrire, et le fichier où elle va (ton AGENTS.md ou celui du projet).
+D'abord une seule slide de constats, sans parade intercalée : les quatre travers s'empilent à gauche, un par clic ; à droite, la mascotte et l'exemple du travers en cours remplacent le précédent. Le format concerne la présentation de la réponse ; le périmètre concerne le travail ajouté sans demande. Puis la correction et la prévention, avec les fichiers de consignes. Pas de bloc « Usages » hors de la partie 1. Les autres slides sont fixes, sauf deux avant/après : la session de mardi, et les fichiers chargés avant le prompt.
 
-- **Il est bavard** : « Combien d'entretiens parlent de ressaisie ? », trois paragraphes. Tu lui dis « plus court », il obéit… et recommence à la session suivante.
-- **Corrige la cause, pas le symptôme** : la règle écrite dans AGENTS.md, un fichier relu au début de chaque session. Relire beaucoup au début, de moins en moins ensuite. Si ça dérive : une session de recadrage plutôt que s'acharner.
-- **Ton AGENTS.md, et celui du projet** : la pile du prompt, les deux couches en avant. Le tien te suit dans tous tes projets (ton, format, « contredis-moi ») ; celui du projet est partagé avec l'équipe (organisation, vocabulaire, sources). Selon l'outil, ton fichier à toi porte un autre nom ; `CLAUDE.md` et `copilot-instructions.md` renvoient vers `AGENTS.md`. Tu peux : « Retiens-le, au bon endroit. »
-- **Il en fait trop** → ton AGENTS.md : « Fais ce qui est demandé, rien de plus. Propose le reste. »
-- **Il veut te faire plaisir** (il te donne raison, ou trouve à tout prix un défaut en relecture) → ton AGENTS.md : « Contredis-moi quand j'ai tort. "Rien à signaler" est une réponse acceptable. »
-- **Il range à sa façon** → AGENTS.md du projet : une arborescence (sources, entretiens, décisions et leur pourquoi, questions ouvertes) ; dans chaque synthèse, fait vérifié, interprétation, recommandation. Il peut proposer le rangement, tu valides.
-- **Il invente ses mots** (l'équipe dit « magasinier », il écrit trois mots différents) → un glossaire, un mot par notion.
-- **Tout n'a pas à être dans AGENTS.md** : il le relit à chaque session, alors il reste court et renvoie vers d'autres fichiers (glossaire, organisation, sources). Un lien peut même pointer vers un autre dépôt : ta discovery, pour l'agent des devs.
-- **D'autres collègues, équipés comme lui : les sous-agents.** Seul, il relit son travail avec les yeux de l'auteur, et son bureau déborde. Il confie une part à chacun et ne garde que leur synthèse ; un sous-agent part d'un bureau vide, c'est un regard neuf.
-- **Va plus vite, dépense moins** : le bon modèle pour la tâche (léger pour extraire, plus fort pour raisonner), plusieurs sessions en parallèle (chacune sur sa copie du projet), un workflow adapté à tes habitudes.
-- Récap : les réglages de ton collègue, comme ceux d'un personnage de jeu. Un curseur par travers glisse vers ta façon.
+- **Ses travers, par défaut** : format inadapté (du texte, quand tu attendais un tableau, un schéma, un exemple), périmètre dépassé (un résumé attendu, une PR de cinq fichiers), complaisance et vocabulaire. Des frictions simples, que chacun a vécues. Une illustration et un exemple par travers ; le détail reste dans les notes.
+- **Dit dans la session, oublié à la suivante** : la pièce de session de la partie 2, deux fois. Lundi, tu demandes un schéma, il obéit ; au clic, mardi, session neuve, nouveau collègue : de nouveau un mur de texte. Corriger dans la conversation ne corrige pas son comportement ; il faut corriger à la source. AGENTS.md n'est pas encore nommé.
+- **Solution : AGENTS.md** : un fichier relu par l'agent au début de chaque nouvelle session. La pièce de session, mercredi : AGENTS.md est collé au mur (« Des schémas plutôt que des longs discours »), le nouveau collègue rend un schéma. En notes : ce n'est pas le modèle qui apprend ; « retiens-le dans AGENTS.md », puis relire la consigne.
+- **Avant ton prompt, il a déjà lu** : la fenêtre d'agent d'une session neuve. Au clic, au-dessus du prompt, les fichiers chargés en coulisse, sans leur contenu (détaillé ensuite) : ton AGENTS.md (tes préférences) et celui du projet (règles d'équipe). Le modèle (Claude Opus 5.5) est dans le sélecteur de la barre de saisie : son caractère de base, appris à l'entraînement, pas un fichier. La surcouche de l'entreprise n'y figure plus : c'est de l'outillage, pas une consigne que tu écris.
+- **Ton AGENTS.md : tes préférences** : selon l'outil, AGENTS.md, CLAUDE.md, copilot-instructions.md. Dedans : ton, format, langue, façon de travailler (les parades aux trois premiers travers). Pas dedans : les règles d'un projet (elles déborderaient sur les autres) ni les procédures, qui sont des skills (relues partout, elles le contraindraient trop fort).
+- **AGENTS.md du projet : les règles de l'équipe** : les règles générales propres au projet, accordées avec l'équipe : vocabulaire (parade au dernier travers), organisation, règles de travail (une transcription de réunion met à jour les questions ouvertes, jamais la présentation générale, tenue à la main). Dans le dépôt, versionné, modifié par PR.
+- **Tout n'a pas à être dans AGENTS.md** : relu à chaque session, il reste court et renvoie vers d'autres fichiers selon la tâche (glossaire avant de rédiger, procédure pour une transcription, sources pour un chiffre). Exemple : une session « Synthétise les entretiens » n'ouvre que le glossaire. Un lien peut pointer vers un autre dépôt, pour l'agent des devs.
 
 ## Clôture
 
-- Les trois étapes en frise : ce que tu as construit.
-- Toute l'équipe de collègues dit bonjour : il est prêt, présente-lui ton projet. Deux réflexes : ce n'est pas un moteur de recherche (demande-lui comment faire plutôt que de chercher à sa place) ; partage tes pratiques en équipe, la courbe d'apprentissage est longue seul.
+- **Bravo** : slide à fond jaune, comme les étapes ; le fil d'Ariane montre les trois étapes faites. Le collègue applaudit : « Ton IA est équipée, onboardée et bien éduquée. »
+- **Pour aller plus loin** : six pistes en tuiles, puis « … » : les sous-agents, le bon modèle (intelligence, effort de réflexion), tes propres skills, de nouveaux outils (MCP), des sessions en parallèle, les automatisations (écho à la « ferme d'agents » de LinkedIn).
+- **À toi de jouer** : toute l'équipe de collègues dit bonjour. L'équipe dit « Merci ! » dans une bulle ; dessous, « À toi de jouer. » et « Des questions ? » Les deux réflexes (pas un moteur de recherche, partager en équipe) passent dans les notes.
 
 ## Écarté
 
@@ -111,7 +108,7 @@ Une slide par travers : la mascotte dans la situation, l'étiquette rouge « Tra
 
 ## Points à trancher
 
-- Le deck passe à 46 slides pour 60 minutes ; les slides de problème se passent vite, mais la version courte (tiroirs 1 et 2) reste à minuter.
+- Le deck compte 44 slides pour 60 minutes ; les slides de problème se passent vite, mais la version courte (tiroirs 1 et 2) reste à minuter.
 - La maquette de PR est dessinée en HTML : une vraie capture de GitHub, ou une démo en direct du cycle, parlerait davantage.
 - « Ton AGENTS.md » est une simplification : le nom du fichier personnel dépend de l'outil. À vérifier pour chaque harnais cité avant de le montrer.
 - Les pratiques citées sont-elles toutes à présenter comme recommandées, ou certaines comme « retour d'expérience à nuancer » (taille de contexte, distinction décision / question close) ?

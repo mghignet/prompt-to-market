@@ -101,53 +101,50 @@
   .title { justify-content: center; gap: 28px; padding: 60px 560px 40px 72px; }
   .title::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 460px; background: var(--highlight) url("assets/mgh-symbole-mono-marine.svg") center / 230px no-repeat; }
   .title .team { width: 300px; height: auto; }
-  /* Faux posts LinkedIn : noms et avatars inventés. */
-  .post { display: flex; flex-direction: column; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: 0 2px 8px color-mix(in srgb, var(--brand) 8%, transparent); font-size: 20px; line-height: 1.4; }
+  /* État des lieux : posts LinkedIn, post-it et commentaires GitHub, habillés comme les autres objets du deck
+     (trait encre, ombre jaune décalée, palette marine et jaune). Noms, avatars et contenus inventés. */
+  .post, .postit, .gh-comment { border: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--highlight); }
+  .post { display: flex; flex-direction: column; background: #fff; border-radius: 14px; padding: 18px 20px; font-size: 20px; line-height: 1.4; }
   .post .author { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .post img.avatar { object-fit: cover; }
-  .post .avatar { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--c); color: #fff; font-size: 20px; font-weight: 700; }
+  .post .avatar { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; border: 2.5px solid var(--ink); }
   .post .name { display: block; font-size: 17px; font-weight: 700; line-height: 1.2; }
   .post .meta { display: block; font-size: 13px; color: var(--muted); line-height: 1.3; }
   .post .text { font-size: 22px; margin-bottom: 14px; }
-  .post .reactions { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; }
-  /* Décor GitHub (commentaires) et post-it : noms et contenus inventés. */
-  .gh { gap: 16px; max-width: 1000px; }
-  .gh-comment { border: 1px solid #d0d7de; border-radius: 6px; background: #fff; font-size: 20px; line-height: 1.45; overflow: hidden; }
-  .gh-comment header { display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: #f6f8fa; border-bottom: 1px solid #d0d7de; font-size: 15px; color: #57606a; }
-  .gh-comment header strong { color: #1f2328; }
-  .gh-comment .avatar { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; font-size: 11px; font-weight: 700; }
-  .gh-ref { color: #0969da; font-weight: 600; }
-  .gh-comment p { padding: 10px 16px; line-height: 1.35; }
-  /* Irrégularité voulue : tailles, décalages, rotations et chevauchements différents (propriétés individuelles, pour ne pas gêner l'animation .step). */
-  .posts { grid-template-columns: 1.1fr 1fr 1.25fr; align-items: start; gap: 0; margin-top: 10px; }
-  .posts .post:nth-child(1) { rotate: -3deg; translate: 0 30px; font-size: 24px; padding: 24px 26px; z-index: 1; }
-  .posts .post:nth-child(2) { rotate: 2.2deg; translate: -18px 150px; font-size: 17px; z-index: 2; }
-  .posts .post:nth-child(3) { rotate: -1.2deg; translate: -10px 10px; font-size: 26px; padding: 26px 28px; }
+  .post .reactions { margin-top: auto; padding-top: 10px; border-top: 1.5px solid var(--line); font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; }
+  /* Irrégularité voulue mais dosée : tailles et décalages différents, rotations légères, sans chevauchement. */
+  .posts { grid-template-columns: 1.1fr 1fr 1.25fr; align-items: start; gap: 28px; margin-top: 10px; }
+  .posts .post:nth-child(1) { rotate: -1deg; translate: 0 24px; font-size: 24px; padding: 24px 26px; }
+  .posts .post:nth-child(2) { rotate: .8deg; translate: 0 130px; font-size: 17px; }
+  .posts .post:nth-child(3) { rotate: -.6deg; font-size: 26px; padding: 26px 28px; }
   .posts .post:nth-child(1) .text { font-size: 28px; }
   .posts .post:nth-child(2) .text { font-size: 20px; }
   .posts .post:nth-child(3) .text { font-size: 32px; }
-  .gh { margin-top: -14px; gap: 0; max-width: 1080px; }
-  .gh-comment footer { padding: 2px 16px 10px; line-height: 1.2; font-size: 14px; color: #57606a; display: flex; align-items: center; gap: 8px; }
-  .gh-status { margin-left: auto; padding: 0 10px; border-radius: 999px; background: #cf222e; color: #fff; font-size: 13px; font-weight: 700; }
-  .gh-status.merged { background: #8250df; }
-  .gh-comment ul { list-style: none; padding: 0 16px 6px; display: flex; gap: 18px; font-size: .75em; font-weight: 600; color: #1a7f37; }
-  .gh-comment.refractaire { border-color: #cf222e; box-shadow: inset 6px 0 0 #cf222e; rotate: -1.4deg; translate: -10px 10px; width: 74%; font-size: 24px; }
-  .gh-comment.refractaire header { background: #ffebe9; }
-  .gh-comment.testeur { border-color: #bf8700; box-shadow: inset 6px 0 0 #bf8700; rotate: .9deg; translate: 110px 6px; width: 90%; font-size: 16px; z-index: 1; }
-  .gh-comment.testeur header { background: #fff8c5; }
-  .gh-comment.pilote { border-color: #1a7f37; box-shadow: inset 6px 0 0 #1a7f37; rotate: -.6deg; translate: 20px -16px; width: 84%; font-size: 19px; }
-  .gh-comment.pilote header { background: #dafbe1; }
-  .postit { position: relative; }
-  .postit::before { content: ""; position: absolute; top: -12px; left: 50%; width: 90px; height: 26px; margin-left: -45px; background: rgba(255, 255, 255, .55); border: 1px solid color-mix(in srgb, var(--brand) 8%, transparent); rotate: -4deg; }
-  .postit .who { display: flex; align-items: center; gap: 12px; }
-  .postit .who img { width: 56px; height: 56px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 6px color-mix(in srgb, var(--brand) 25%, transparent); }
+
+  .postits { grid-template-columns: 1fr 1.2fr .95fr; align-items: start; gap: 28px; margin-top: 16px; }
+  .postit { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 26px 24px 20px; background: color-mix(in srgb, var(--highlight) 35%, #fff); border-radius: 4px; font-family: "Patrick Hand", cursive; line-height: 1.3; color: var(--ink); }
+  .postit::before { content: ""; position: absolute; top: -14px; left: 50%; width: 90px; height: 26px; margin-left: -45px; background: rgba(255, 255, 255, .7); border: 1.5px solid var(--ink); rotate: -4deg; }
+  .postit .who { display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--muted); }
+  .postit .who img { width: 56px; height: 56px; border-radius: 50%; border: 2.5px solid var(--ink); background: #fff; }
   .postit:nth-child(2) .who { flex-direction: row-reverse; justify-content: flex-end; }
-  .postits { grid-template-columns: 1fr 1.25fr .9fr; align-items: start; gap: 0; margin-top: 10px; }
-  .postit { display: flex; flex-direction: column; gap: 16px; padding: 26px 24px 20px; background: var(--paper); font-family: "Patrick Hand", cursive; line-height: 1.3; color: #2b2b3a; box-shadow: 0 10px 14px -8px color-mix(in srgb, var(--brand) 35%, transparent); }
-  .postit .who { font-size: 18px; color: var(--muted); }
-  .postit:nth-child(1) { rotate: 3deg; translate: 0 20px; font-size: 34px; }
-  .postit:nth-child(2) { rotate: -3.5deg; translate: -14px 170px; font-size: 30px; z-index: 1; }
-  .postit:nth-child(3) { rotate: 1.5deg; translate: -22px 60px; padding: 20px 18px 16px; font-size: 26px; }
+  .postit:nth-child(1) { rotate: 1deg; translate: 0 10px; font-size: 34px; }
+  .postit:nth-child(2) { rotate: -1deg; translate: 0 130px; font-size: 30px; }
+  .postit:nth-child(3) { rotate: .6deg; translate: 0 40px; padding: 20px 18px 16px; font-size: 26px; }
+
+  /* Le liseré de gauche et la pastille gardent seuls le code couleur de GitHub. */
+  .gh { display: flex; flex-direction: column; gap: 18px; margin-top: -6px; max-width: 1080px; }
+  .gh-comment { --status: var(--brand); border-radius: 10px; background: #fff; font-size: 20px; line-height: 1.4; overflow: hidden; box-shadow: inset 8px 0 0 var(--status), 6px 6px 0 var(--highlight); }
+  .gh-comment header { display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 22px; border-bottom: 1.5px solid var(--line); font-size: 15px; color: var(--muted); }
+  .gh-comment header strong { color: var(--ink); }
+  .gh-comment .avatar { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--status); color: #fff; font-size: 11px; font-weight: 700; }
+  .gh-ref { color: var(--brand); font-weight: 700; }
+  .gh-comment p { padding: 10px 16px 6px 22px; line-height: 1.35; }
+  .gh-comment footer { padding: 2px 16px 10px 22px; line-height: 1.2; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .gh-status { margin-left: auto; padding: 0 10px; border-radius: 999px; background: var(--status); color: #fff; font-size: 13px; font-weight: 700; }
+  .gh-comment ul { list-style: none; padding: 0 16px 6px 22px; display: flex; gap: 18px; font-size: .75em; font-weight: 600; color: var(--status); }
+  .gh-comment.refractaire { --status: #cf222e; rotate: -1deg; width: 74%; font-size: 23px; }
+  .gh-comment.testeur { --status: #bf8700; rotate: .6deg; translate: 110px 0; width: 86%; font-size: 17px; }
+  .gh-comment.pilote { --status: #1a7f37; rotate: -.4deg; translate: 30px 0; width: 82%; font-size: 19px; }
   .quote { font-size: 30px; line-height: 1.3; font-style: italic; }
   .quote small { display: block; margin-top: 8px; font-size: 16px; font-style: normal; color: var(--muted); }
 
@@ -172,13 +169,6 @@
 
   .stack { display: flex; flex-direction: column; gap: 14px; }
 
-  /* Pile de couches du prompt : la première couche du DOM est en bas. */
-  .layers { display: flex; flex-direction: column-reverse; gap: 10px; width: 520px; }
-  .layer { padding: 16px 22px 16px 30px; border-radius: 12px; font-size: 21px; font-weight: 600; background: #fff; border: 1.5px solid var(--line); box-shadow: inset 8px 0 0 var(--highlight); display: flex; justify-content: space-between; align-items: baseline; }
-  .layer small { font-size: 16px; font-weight: 400; color: var(--muted); }
-  .layer.base { background: var(--tint); box-shadow: none; padding-left: 22px; }
-  .layer.top { background: var(--brand); border-color: var(--brand); color: #fff; }
-  .layer.top small { color: var(--on-brand-muted); }
 
   .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
   .chips-label { font-size: 16px; font-weight: 600; color: var(--muted); margin-right: 4px; }
@@ -323,13 +313,10 @@
   .storage-note { font-family: "Patrick Hand", cursive; font-size: 22px; color: var(--brand); rotate: -3deg; }
   .storage-option:first-of-type .storage-note { color: var(--muted); }
   .usages { margin-top: 14px; }
-  .usages-label { display: block; width: fit-content; margin-bottom: 10px; padding: 3px 16px; border-radius: 6px; background: var(--brand); color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; rotate: -3deg; box-shadow: 4px 4px 0 var(--highlight); }
-  .usages ul { list-style: none; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 25px; font-weight: 600; line-height: 1.25; }
+  .usages-label { display: block; width: fit-content; margin-bottom: 10px; padding: 3px 16px; border-radius: 6px; background: var(--brand); color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; box-shadow: 4px 4px 0 var(--highlight); }
+  .usages ul { list-style: none; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 25px; font-weight: 300; line-height: 1.25; color: var(--muted); }
   .usages li { position: relative; display: block; padding-left: 38px; }
-  .usages li span { padding: 0 10px 0 4px; background: linear-gradient(transparent 50%, color-mix(in srgb, var(--highlight) 55%, transparent) 50%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .usages li::before { content: "✓"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--highlight); border: 2px solid var(--ink); font-size: 16px; font-weight: 700; }
-  .usages li:nth-child(odd) { rotate: -1deg; }
-  .usages li:nth-child(even) { rotate: .8deg; margin-left: 18px; }
   .usages.scene { display: grid; grid-template-columns: 1fr 190px; gap: 16px; align-items: center; }
   .unlock { font-size: 22px; }
   /* Variante illustrée : sans fond ni contour, la mascotte à droite du texte. */
@@ -366,10 +353,11 @@
   .gear li { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 6px; justify-items: center; text-align: center; }
   /* Les SVG ont des marges blanches : l'image déborde sur les colonnes voisines sans toucher leur dessin. */
   .gear img { width: 125%; aspect-ratio: 4 / 5; }
-  .gear .term { font-size: 19px; font-weight: 700; line-height: 1.2; color: var(--ink); background: linear-gradient(transparent 62%, color-mix(in srgb, var(--highlight) 70%, transparent) 62%); padding: 0 6px; }
+  .gear .term { font-size: 19px; font-weight: 700; line-height: 1.2; color: var(--ink); background: var(--tint); border-radius: 6px; padding: 1px 10px; }
   .gear-unlock { font-size: 16px; line-height: 1.4; color: var(--muted); }
-  .gear li:nth-child(odd) { rotate: -1.5deg; }
-  .gear li:nth-child(even) { rotate: 1.2deg; translate: 0 14px; }
+  /* Seuls les dessins penchent : les titres et sous-titres restent droits et alignés. */
+  .gear li:nth-child(odd) img { rotate: -1.5deg; }
+  .gear li:nth-child(even) img { rotate: 1.2deg; translate: 0 10px; }
 
   /* Notes de l'orateur : cachées par défaut, la touche N les affiche à droite de la slide. */
   .slide aside.notes { display: none; }
@@ -379,7 +367,6 @@
   #notes-text p + p { margin-top: 12px; }
   #notes-text .empty { color: var(--muted); }
 
-  .prompt-stack { display: grid; grid-template-columns: 520px 1fr; gap: 32px; align-items: center; }
   /* Fichiers et arborescences : du texte brut, lu tel quel. */
   .files { font-family: var(--mono); font-size: 17px; line-height: 1.2; white-space: pre; text-align: left; background: var(--tint); border-radius: 12px; padding: 12px 20px; }
   .files .hint-text { color: var(--muted); }
@@ -388,9 +375,6 @@
   .meter-mark { position: absolute; left: 25%; top: -24px; bottom: -6px; border-left: 2.5px solid var(--ink); padding-left: 8px; font-size: 14px; font-weight: 600; }
   .meter-legend { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); }
 
-  /* Plusieurs collègues dans une même scène, à gauche du texte. */
-  .slide.with-scene.active { display: grid; grid-template-columns: 500px 1fr; gap: 40px; align-items: center; }
-  .scene-art { width: 500px; height: 250px; }
   .review-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .review-steps .card { padding-top: 12px; padding-bottom: 12px; }
   .loop-note { font-size: 19px; font-weight: 700; color: var(--brand); padding-left: 8px; }
@@ -439,6 +423,84 @@
   /* La pièce se remplit au même clic que la fin de la phrase. */
   .session-room .loaded { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
   .ring-side:has(.lead .step.shown) .session-room .loaded { opacity: 1; }
+  /* Partie 3 : deux sessions côte à côte. Ce que tu as dit lundi est resté dans la pièce de lundi. */
+  .session-pair { display: flex; align-items: center; gap: 14px; }
+  .session-day { display: flex; flex-direction: column; gap: 4px; }
+  .session-pair .session-room { width: 470px; }
+  .session-pair .session-room .who { left: 27%; height: 60%; }
+  .session-pair .exchange { position: absolute; top: 8%; left: 44%; right: 6%; font-size: 15px; line-height: 1.35; }
+  .session-pair .exchange p { max-width: 100%; padding: 8px 12px; }
+  .session-pair .reply { display: flex; align-items: center; gap: 10px; }
+  .session-pair .reply:has(.fake-text) { align-self: stretch; }
+  .session-pair .reply .fake-text { flex: 1; gap: 6px; padding: 4px 0; border: 0; box-shadow: none; background: none; rotate: none; }
+  .session-pair .reply .fake-text i { height: 6px; }
+  .session-pair .reply .mini-schema i { width: 22px; height: 22px; }
+  .session-pair .reply .ok { color: var(--brand); font-size: 22px; font-weight: 700; }
+  .session-arrow { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 30px; opacity: 0; transition: opacity .25s ease; }
+  /* La flèche apparaît au même clic que la session de mardi. */
+  .session-pair:has(.step.shown) .session-arrow { opacity: 1; }
+  .session-arrow b { font-size: 44px; line-height: 1; color: var(--brand); }
+  .session-arrow span { padding: 3px 12px; border-radius: 999px; background: var(--highlight); font-size: 15px; font-weight: 700; white-space: nowrap; rotate: -4deg; }
+  /* Ce qu'il lit avant ton prompt : la fenêtre d'agent, avec ce qui est chargé en coulisse. */
+  .load-layout { display: grid; grid-template-columns: 690px 1fr; gap: 40px; align-items: center; }
+  .load-layout .agent-window { font-size: 15px; }
+  .aw-num { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--highlight); border: 2px solid var(--ink); color: var(--ink); font-size: 12px; font-weight: 700; }
+  .aw-loaded { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 2px dashed #b9c0d8; border-radius: 12px; background: #fafbff; }
+  .aw-loaded-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .aw-file { padding: 8px 12px 8px 16px; background: #fff; border: 1.5px solid var(--line); border-radius: 8px; box-shadow: inset 5px 0 0 var(--highlight); }
+  .aw-file b { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; }
+  .aw-file b small { font-family: var(--sans); font-weight: 400; color: var(--muted); }
+  .aw-file > span { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .aw-ask-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+  .aw-ask-row .aw-ask { max-width: 80%; }
+  .aw-model { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; margin-right: 8px; padding: 3px 12px 3px 4px; border-radius: 999px; background: var(--tint); border: 1.5px solid var(--brand); color: var(--ink); font-size: 14px; font-weight: 700; }
+  /* Trois niveaux : le socle (le modèle), tes consignes (au centre de la partie), ta demande. */
+  .load-order { display: flex; flex-direction: column; gap: 14px; }
+  .load-tier { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: 14px; font-size: 19px; font-weight: 700; line-height: 1.25; }
+  .load-tier small { display: block; margin-top: 2px; font-size: 15px; font-weight: 400; color: var(--muted); }
+  .load-tier .aw-num { width: 30px; height: 30px; font-size: 14px; }
+  .load-tier.base { background: var(--line); }
+  .load-tier.instructions { flex-direction: column; gap: 10px; padding: 12px; border: 2px dashed #b9c0d8; background: #fafbff; }
+  .tier-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .tier-file { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 12px 16px 12px 20px; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; box-shadow: inset 6px 0 0 var(--highlight); font-size: 22px; }
+  .load-tier.ask { background: var(--brand); color: #fff; }
+  .load-tier.ask small { color: var(--on-brand-muted); }
+  /* Les fichiers chargés apparaissent au même clic dans la fenêtre et dans la légende. */
+  .load-order .loaded-item { opacity: 0; transition: opacity .25s ease; }
+  .load-layout:has(.aw-loaded.shown) .load-order .loaded-item { opacity: 1; }
+  /* Un fichier de consignes, punaisé comme au mur de la pièce : ce qui va dedans, et ce qui n'y va pas. */
+  .sheet-layout { display: grid; grid-template-columns: 560px 1fr; gap: 56px; align-items: center; margin-top: 8px; }
+  .sheet { position: relative; padding: 24px 28px; background: #fff; border: 2.5px solid var(--ink); border-radius: 6px; rotate: -1.5deg; box-shadow: 8px 8px 0 var(--highlight); font-family: var(--mono); font-size: 18px; line-height: 1.5; }
+  .sheet b { display: block; margin-bottom: 12px; font-size: 20px; text-align: center; }
+  .sheet span { display: block; }
+  .sheet .heading { margin-top: 12px; font-weight: 700; color: var(--brand); }
+  .sheet .heading:first-of-type { margin-top: 0; }
+  .sheet-side { display: flex; flex-direction: column; gap: 18px; }
+  .sheet-side ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 16px; font-size: 22px; font-weight: 600; line-height: 1.3; }
+  .sheet-side small { display: block; margin-top: 2px; font-size: 16px; font-weight: 400; color: var(--muted); }
+  .sheet-side s { color: var(--alert); text-decoration-thickness: 2px; }
+  .sheet-side .agreed li::before { content: "✓"; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: var(--highlight); border: 2px solid var(--ink); font-size: 14px; vertical-align: 2px; }
+  .opened-files li { color: var(--muted); }
+  .opened-files li::before { content: "–"; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; border: 2px solid var(--line); font-size: 14px; vertical-align: 2px; }
+  .opened-files li.opened { color: var(--ink); }
+  .opened-files li.opened::before { content: "✓"; background: var(--highlight); border-color: var(--ink); }
+  .opened-files { font-family: var(--mono); }
+  .opened-files small { font-family: var(--sans); }
+  /* Solution : AGENTS.md, collé au mur de chaque nouvelle pièce. */
+  .solution-slide.active { display: grid; grid-template-columns: 1fr 620px; gap: 40px; align-items: center; }
+  .solution-slide .stack { gap: 20px; }
+  .solution-label { display: block; width: fit-content; padding: 3px 14px; border-radius: 999px; background: var(--highlight); font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; rotate: -3deg; }
+  .solution-slide .session-room { width: 620px; }
+  .solution-slide .session-room .who { left: 52%; height: 58%; }
+  .wall-file { position: absolute; left: 26%; top: 7%; width: 32%; padding: 10px 14px 14px; background: #fff; border: 2.5px solid var(--ink); border-radius: 4px; rotate: -3deg; box-shadow: 5px 5px 0 var(--highlight); font-family: var(--mono); font-size: 14px; line-height: 1.45; }
+  .wall-file::before, .sheet::before { content: ""; position: absolute; top: -9px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--alert); border: 2px solid var(--ink); }
+  .wall-file b { display: block; margin-bottom: 6px; text-align: center; font-size: 15px; }
+  .wall-file mark { padding: 0 2px; background: linear-gradient(transparent 45%, var(--highlight) 45%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .solution-slide .exchange { position: absolute; top: 9%; left: 63%; right: 4%; font-size: 15px; line-height: 1.35; }
+  .solution-slide .exchange p { max-width: 100%; padding: 8px 12px; }
+  .solution-slide .reply { display: flex; align-items: center; gap: 10px; }
+  .solution-slide .reply .mini-schema i { width: 22px; height: 22px; }
+  .solution-slide .reply .ok { color: var(--brand); font-size: 22px; font-weight: 700; }
   /* Une fenêtre d'agent IA, penchée, pour voir concrètement le prompt et sa réponse. */
   .agent-window { width: 100%; border: 2px solid var(--ink); border-radius: 14px; background: #fff; overflow: hidden; rotate: -1.2deg; box-shadow: 8px 8px 0 var(--highlight); font-size: 14px; line-height: 1.45; }
   .aw-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1.5px solid var(--line); background: var(--tint); font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -484,8 +546,6 @@
   .flow-pills i { font-style: normal; color: var(--brand); }
   .side-cards { display: flex; flex-direction: column; gap: 12px; font-size: 19px; line-height: 1.35; }
   .side-cards p { padding: 10px 16px; border: 2px solid var(--alert); border-radius: 12px; background: #fff; box-shadow: 4px 4px 0 color-mix(in srgb, var(--alert) 30%, transparent); }
-  .side-cards p:nth-child(1) { rotate: -1.2deg; }
-  .side-cards p:nth-child(2) { rotate: 1deg; margin-left: 20px; }
   .ring-side .context-meter { width: 480px; }
   .ring-steps { list-style: none; padding: 0; }
   .ring-steps li, .ring-loop-label { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); white-space: nowrap; }
@@ -505,9 +565,51 @@
   .pr-comment.you { border-color: var(--brand); }
   .pr-comment .who { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
 
-  /* Partie 3 : tes deux fichiers de règles, en avant dans la pile. */
-  .layer.highlight { background: var(--highlight); border-color: var(--highlight); box-shadow: none; padding-left: 22px; }
-  .layer.highlight small { color: var(--ink); }
+  /* Ses travers s'empilent à gauche ; à droite, seule l'illustration du dernier arrivé est visible. */
+  .bias-list { list-style: none; padding: 0; width: 440px; display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+  /* Pas de transform sur les li : l'illustration, en absolu, doit se placer par rapport à la slide. */
+  .bias-list li.step { transform: none; }
+  .bias-name { display: inline-flex; align-items: center; gap: 14px; padding: 10px 20px 10px 10px; border: 2px solid var(--line); border-radius: 14px; background: #fff; font-size: 25px; font-weight: 700; color: var(--muted); transition: background .25s, border-color .25s, color .25s; }
+  .bias-name .n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--line); font-size: 17px; }
+  .bias-list li:is(:not(.step), .shown):not(:has(~ li.shown)) .bias-name { background: var(--highlight); border-color: var(--ink); color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+  .bias-list li:is(:not(.step), .shown):not(:has(~ li.shown)) .n { background: #fff; }
+  .bias-scene { position: absolute; left: 590px; right: 72px; top: 150px; bottom: 70px; display: grid; grid-template-columns: 230px 1fr; gap: 24px; align-items: center; opacity: 0; translate: 16px 0; transition: opacity .3s, translate .3s; pointer-events: none; }
+  .bias-list li:is(:not(.step), .shown):not(:has(~ li.shown)) .bias-scene { opacity: 1; translate: 0 0; }
+  .bias-scene > img { width: 230px; height: 300px; object-fit: contain; }
+  .bias-scene .example { display: flex; flex-direction: column; gap: 12px; rotate: -1.5deg; }
+  .bias-scene .exchange { font-size: 19px; }
+  .bias-scene .exchange p { max-width: 100%; }
+  .bias-scene.wide { grid-template-columns: 150px 1fr; }
+  .bias-scene.wide > img { width: 150px; height: 220px; }
+  .bias-scene .side-note { font-size: 25px; }
+  /* 1. Format : un mur de faux texte, face aux formes que tu attendais. */
+  .format-gap { display: grid; grid-template-columns: 190px auto 1fr; gap: 14px; align-items: center; }
+  .format-gap .gap-sign { font-size: 40px; font-weight: 700; color: var(--alert); }
+  .fake-text { display: flex; flex-direction: column; gap: 9px; padding: 18px 16px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--brand) 25%, transparent); rotate: -2deg; }
+  .fake-text i { display: block; width: var(--w); height: 8px; border-radius: 4px; background: #c4cad8; }
+  .fake-text i.gap { margin-top: 8px; }
+  .wanted { display: flex; flex-direction: column; gap: 14px; }
+  .wanted > span { display: flex; align-items: center; gap: 12px; width: fit-content; padding: 8px 14px; background: #fff; border: 2px solid var(--brand); border-radius: 12px; box-shadow: 4px 4px 0 var(--highlight); font-size: 17px; font-weight: 700; white-space: nowrap; }
+  .wanted > span:nth-child(odd) { rotate: 1.5deg; }
+  .wanted > span:nth-child(even) { rotate: -1.5deg; margin-left: 16px; }
+  .mini-table { display: grid; grid-template-columns: repeat(3, 18px); gap: 3px; }
+  .mini-table i { height: 10px; border-radius: 2px; background: var(--tint); border: 1px solid var(--brand); }
+  .mini-table i:nth-child(-n+3) { background: var(--brand); }
+  .mini-schema { display: flex; align-items: center; gap: 3px; color: var(--brand); font-size: 13px; }
+  .mini-schema i { width: 16px; height: 16px; border-radius: 4px; border: 2px solid var(--brand); background: var(--tint); }
+  .mini-example { display: grid; place-items: center; width: 60px; height: 30px; border-radius: 10px; background: var(--highlight); font-style: italic; font-size: 15px; }
+  /* 2. Il en fait trop : la PR de la partie 2, avec plus de fichiers que demandé. */
+  .bias-scene .pr { rotate: 1deg; }
+  .bias-scene .pr-file { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .pr-file.extra { color: var(--alert); background: color-mix(in srgb, var(--alert) 6%, #fff); }
+  .pr-file .off-scope { padding: 1px 8px; border-radius: 999px; background: var(--alert); color: #fff; font-family: var(--sans); font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .expected-file { width: fit-content; padding: 6px 14px; border: 2px solid var(--brand); border-radius: 10px; background: #fff; font-family: var(--mono); font-size: 15px; rotate: -1.5deg; box-shadow: 4px 4px 0 var(--highlight); }
+  /* 3. Complaisance : la correction au stylo rouge, en marge de l'échange. */
+  .red-pen { text-decoration: underline wavy var(--alert); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .bias-scene .side-note.margin-note { font-size: 29px; rotate: -4deg; margin-left: 30px; }
+  .bias-scene .hint { font-size: 19px; }
+  .bias-scene .chips { margin-top: 0; }
+
   /* Un échange façon messagerie : toi à droite, lui à gauche. */
   .exchange { display: flex; flex-direction: column; gap: 10px; font-size: 18px; line-height: 1.45; }
   .exchange p { max-width: 88%; padding: 10px 16px; border-radius: 16px; }
@@ -517,27 +619,36 @@
   .rule { display: block; margin-top: 6px; font-family: var(--mono); font-size: 18px; }
   .where { display: block; width: fit-content; margin-top: 10px; padding: 2px 12px; border-radius: 999px; border: 1.5px solid var(--brand); background: #fff; color: var(--brand); font-size: 15px; font-weight: 700; }
   .unlock .files { margin-top: 6px; background: #fff; }
-  /* Ses réglages, comme ceux d'un personnage de jeu : au clic, chaque curseur glisse de son défaut vers ta façon. */
-  .tuning { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 22px; margin-top: 16px; }
-  .tuning li { display: grid; grid-template-columns: 260px 1fr 260px; align-items: center; gap: 24px; font-size: 22px; }
-  .tuning .step { opacity: 1; transform: none; }
-  .tuning .from { text-align: right; color: var(--muted); }
-  .tuning .to { font-weight: 700; color: var(--muted); transition: color .3s; }
-  .tuning .shown .to { color: var(--ink); }
-  .tuning .track { position: relative; height: 10px; border-radius: 5px; background: var(--line); }
-  .tuning .track::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 8%; border-radius: 5px; background: var(--highlight); transition: width .6s ease; }
-  .tuning .knob { position: absolute; top: 50%; left: 8%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); transition: left .6s ease, background .3s; }
-  .tuning .shown .track::before { width: 92%; }
-  .tuning .shown .knob { left: 92%; background: var(--highlight); }
 
   /* Dernière slide : toute l'équipe dit bonjour, comme lui au début. */
   .slide.finale { justify-content: center; align-items: center; text-align: center; gap: 22px; padding-top: 40px; }
   .finale .team { width: 820px; height: 315px; }
-  .finale .grid { width: 1000px; text-align: left; }
+  .finale h1 { font-size: 64px; }
+  /* Le « Merci » est dit par l'équipe, dans une bulle de BD. */
+  .team-scene { position: relative; }
+  .thanks-bubble { position: absolute; right: -70px; top: -18px; padding: 8px 26px 10px; background: #fff; border: 3px solid var(--ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--highlight); font-family: "Patrick Hand", cursive; font-size: 46px; line-height: 1; color: var(--brand); rotate: 6deg; }
+  .thanks-bubble::after { content: ""; position: absolute; left: 22px; bottom: -17px; width: 24px; height: 24px; background: #fff; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg) skew(12deg, 12deg); }
+  .finale .lead { font-size: 30px; }
+  /* Pour aller plus loin : des pistes en tuiles, chacune avec un petit visuel. */
+  .next-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 6px; }
+  .next-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px 16px; background: var(--tint); border: 1.5px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.35; }
+  .next-card h3 { margin: 4px 0 0; font-size: 21px; }
+  .next-card p { color: var(--muted); }
+  .next-art { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; height: 84px; }
+  .next-art.stacked { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+  .next-scene { height: 84px; }
+  .next-icon { width: 56px; height: 56px; }
+  .mini-pill { padding: 3px 12px; border: 1.5px solid var(--brand); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .mini-pill.session::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #1F9D6E; vertical-align: 1px; }
+  .mini-pill.clock { padding: 6px 14px; font-size: 14px; box-shadow: 4px 4px 0 var(--highlight); rotate: -2deg; }
+  .next-card.more { flex-direction: row; align-items: center; justify-content: center; gap: 12px; background: none; border: 2px dashed #b9c0d8; }
+  .next-card.more i { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); }
+  .effort { display: flex; align-items: center; gap: 4px; }
+  .effort span { padding: 2px 8px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 12px; font-weight: 600; }
+  .effort span.current { background: var(--highlight); border-color: var(--ink); }
 
   @media (prefers-reduced-motion: reduce) {
     #inventory *, #inventory .slots li { animation: none !important; transition: none; }
-    .tuning .knob, .tuning .track::before, .tuning .to { transition: none; }
     #inventory.full .sparkle { opacity: 1; }
     .slide.active { animation: none; }
     .step { transition: none; transform: none; }
@@ -602,9 +713,9 @@
   <section class="slide" aria-label="État des lieux : les Product Managers">
     <h2>Côté Product Managers</h2>
     <div class="grid cols-3 postits">
-      <article class="postit" style="--paper:#fff3a3"><p>On me dit que je peux aller plus vite avec l'IA, mais je ne sais pas par où commencer.</p><span class="who"><img src="assets/avatars/camille.svg" alt="">Camille, PM</span></article>
-      <article class="postit" style="--paper:#ffd1e0"><p>Je lui ai demandé un résumé d'entretiens, il a tout mélangé. Je ne sais pas quoi lui dire.</p><span class="who"><img src="assets/avatars/nicolas.svg" alt="">Nicolas, PM</span></article>
-      <article class="postit" style="--paper:#c9f0d8"><p>Je n'ai pas le temps de me former. Je fais comment, pour mon prochain brief ?</p><span class="who"><img src="assets/avatars/lea.svg" alt="">Léa, PM</span></article>
+      <article class="postit"><p>On me dit que je peux aller plus vite avec l'IA, mais je ne sais pas par où commencer.</p><span class="who"><img src="assets/avatars/camille.svg" alt="">Camille, PM</span></article>
+      <article class="postit"><p>Je lui ai demandé un résumé d'entretiens, il a tout mélangé. Je ne sais pas quoi lui dire.</p><span class="who"><img src="assets/avatars/nicolas.svg" alt="">Nicolas, PM</span></article>
+      <article class="postit"><p>Je n'ai pas le temps de me former. Je fais comment, pour mon prochain brief ?</p><span class="who"><img src="assets/avatars/lea.svg" alt="">Léa, PM</span></article>
     </div>
     <aside class="notes">
       <p>Côté produit, c'est souvent la même phrase : on entend qu'on peut aller plus vite, sans savoir par où commencer.</p>
@@ -615,20 +726,20 @@
     <h2>Côté développeurs</h2>
     <div class="stack gh">
       <article class="gh-comment refractaire">
-        <header><span class="avatar" style="--c:#cf222e" aria-hidden="true">TR</span><strong>thomas-roux</strong> a demandé des modifications</header>
+        <header><span class="avatar" aria-hidden="true">TR</span><strong>thomas-roux</strong> a demandé des modifications</header>
         <p>Le temps que j’explique ce que je veux à la machine, j’ai déjà fini de coder la feature proprement.</p>
         <footer>👎 2<span class="gh-status">Changes requested</span></footer>
       </article>
       <article class="gh-comment testeur">
-        <header><span class="avatar" style="--c:#bf8700" aria-hidden="true">CP</span><strong>claire-petit</strong> a commenté sur <span class="gh-ref">#482</span></header>
+        <header><span class="avatar" aria-hidden="true">CP</span><strong>claire-petit</strong> a commenté sur <span class="gh-ref">#482</span></header>
         <p>Faudrait vraiment que je prenne le temps d'apprendre à faire de bons prompts, mais sous la pression du sprint, je reviens à mes vieilles habitudes.</p>
         <footer>🤔 3 · 👀 1</footer>
       </article>
       <article class="gh-comment pilote">
-        <header><span class="avatar" style="--c:#1a7f37" aria-hidden="true">AM</span><strong>alex-morel</strong> a fusionné <span class="gh-ref">#486</span></header>
+        <header><span class="avatar" aria-hidden="true">AM</span><strong>alex-morel</strong> a fusionné <span class="gh-ref">#486</span></header>
         <p>Je n'ai pas ouvert mon IDE depuis trois mois. Je décris, il code, je relis la PR.</p>
         <ul><li>✓ 14 PR cette semaine</li><li>✓ Tests au vert</li><li>✓ Déployé</li></ul>
-        <footer>🚀 12 · 🎉 8<span class="gh-status merged">Merged</span></footer>
+        <footer>🚀 12 · 🎉 8<span class="gh-status">Merged</span></footer>
       </article>
     </div>
     <aside class="notes">
@@ -1095,266 +1206,320 @@
     </aside>
   </section>
 
-  <!-- 3. L'éduquer : les problèmes que tu vas croiser, corrigés à la cause dans AGENTS.md. Un travers par slide, la parade au clic. -->
+  <!-- 3. L'éduquer : observer les travers, corriger le résultat, puis garder la règle au bon endroit. -->
   <section class="slide chapter" data-section="3" aria-label="Étape 3 : l'éduquer">
     <span class="chapter-halo"><img class="mascot" src="assets/mascot/07-onboard-messy.svg" alt="Le collègue en tenue de l'entreprise a l'air embarrassé, une goutte de sueur sur la tempe."></span>
     <p class="chapter-eyebrow">Étape 3</p>
     <p class="chapter-title">Cycle après cycle, <span class="chapter-accent">ses travers reviennent</span>.</p>
-    <p class="chapter-lead">Corrige-les une fois pour toutes.</p>
+    <p class="chapter-lead">Corrige le résultat. Garde la leçon.</p>
     <aside class="notes">
       <p>Le cycle tourne. Mais cycle après cycle, tu vas croiser ses travers : comme tout collègue, il a ses défauts par défaut.</p>
-      <p>Dans cette partie, on les passe en revue, et surtout, on voit comment les corriger une fois pour toutes, au lieu de les corriger à chaque session.</p>
+      <p>D'abord, on regarde ce que ça donne concrètement. Ensuite, on voit comment corriger le travail, et conserver les consignes pour ne pas repartir de zéro à chaque session.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="3" aria-label="Il est bavard">
-    <img class="mascot" src="assets/mascot/09-chatty.svg" alt="Le collègue parle, l'index levé, à côté d'une immense bulle remplie de lignes qui n'en finit pas.">
-    <div class="stack">
-      <span class="problem-label">Travers</span>
-      <h2>Il est bavard</h2>
-      <div class="exchange">
-        <p class="ask">Combien d'entretiens parlent de ressaisie ?</p>
-        <p class="reply">Excellente question ! La ressaisie des stocks est un sujet central de ta discovery. Après une analyse attentive des douze entretiens, voici une synthèse détaillée, en trois parties…</p>
-      </div>
-      <div class="card warn step">Tu lui dis « plus court ». Il obéit… <strong>et recommence à la session suivante</strong>.</div>
-    </div>
-    <aside class="notes">
-      <p>Premier travers : il est bavard. Tu lui poses une question fermée, il te répond par trois paragraphes. Il commence par te féliciter pour ta question, reformule ce que tu viens de dire, et la réponse arrive à la fin, si elle arrive.</p>
-      <p>Ce n'est pas un défaut de ton projet : c'est son comportement par défaut. Il a été entraîné à être complet et poli.</p>
-      <p>Alors tu lui dis : plus court. Il obéit. Et à la session suivante, il recommence : il est arrivé frais, il a oublié.</p>
-    </aside>
-  </section>
-
-  <section class="slide" data-section="3" aria-label="Corriger la cause">
-    <h2>Corrige la cause, pas le symptôme</h2>
-    <p class="lead">Écris la règle dans <strong>AGENTS.md</strong> : un fichier qu'il relit au début de chaque session.</p>
-    <div class="grid cols-2">
-      <div class="card warn step">
-        <h3>Tu corriges le symptôme</h3>
-        <div class="seq">
-          <div>« Plus court. »</div>
-          <div>Il obéit.</div>
-          <div><strong>Session suivante : trois paragraphes.</strong></div>
+  <section class="slide" data-section="3" aria-label="Ses quatre travers">
+    <h2>Ses travers, par défaut</h2>
+    <ol class="bias-list">
+      <li>
+        <span class="bias-name"><span class="n">1</span>Son format, pas le tien</span>
+        <div class="bias-scene wide">
+          <img src="assets/mascot/09-chatty.svg" alt="Le collègue parle, l'index levé, à côté d'une immense bulle remplie de lignes.">
+          <div class="example">
+            <div class="format-gap">
+              <div><p class="side-note">Il te donne</p><div class="fake-text" aria-label="Un long texte, en paragraphes"><i style="--w:92%"></i><i style="--w:100%"></i><i style="--w:86%"></i><i style="--w:97%"></i><i style="--w:70%"></i><i class="gap" style="--w:96%"></i><i style="--w:100%"></i><i style="--w:88%"></i><i style="--w:94%"></i><i style="--w:62%"></i><i class="gap" style="--w:90%"></i><i style="--w:100%"></i><i style="--w:84%"></i><i style="--w:76%"></i></div></div>
+              <span class="gap-sign" aria-hidden="true">≠</span>
+              <div class="wanted"><p class="side-note">Tu attendais</p><span><span class="mini-table" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>un tableau</span><span><span class="mini-schema" aria-hidden="true"><i></i>→<i></i>→<i></i></span>un schéma</span><span><span class="mini-example" aria-hidden="true">ex.</span>un exemple</span></div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="card good step">
-        <h3>Tu corriges la cause</h3>
-        <div class="seq">
-          <div>« Plus court, et retiens-le. »</div>
-          <div>La règle est écrite dans AGENTS.md.</div>
-          <div><strong>Relue à chaque session : l'erreur ne revient plus.</strong></div>
+      </li>
+      <li class="step">
+        <span class="bias-name"><span class="n">2</span>Il en fait trop</span>
+        <div class="bias-scene wide">
+          <img src="assets/mascot/09-overdo.svg" alt="Le collègue, ravi, porte une pile vacillante de documents et de classeurs.">
+          <div class="example">
+            <p class="side-note">Attendu</p>
+            <span class="expected-file">resume-atelier.md</span>
+            <p class="side-note warn">Fourni</p>
+            <div class="pr"><div class="pr-head"><img src="assets/logos/github.svg" alt="GitHub">Résumé de l'atelier<span class="pr-state">5 fichiers</span></div><div class="pr-file">resume-atelier.md</div><div class="pr-file extra">+ conduite-du-changement.md<span class="off-scope">pas demandé</span></div><div class="pr-file extra">+ matrice-raci.md<span class="off-scope">pas demandé</span></div><div class="pr-file extra">+ scenarios-deploiement.md<span class="off-scope">pas demandé</span></div><div class="pr-file extra">+ planning-12-mois.md<span class="off-scope">pas demandé</span></div></div>
+          </div>
         </div>
-      </div>
-    </div>
-    <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Relire de moins en moins</span></li><li><span>Chaque erreur corrigée une seule fois</span></li></ul></div>
+      </li>
+      <li class="step">
+        <span class="bias-name"><span class="n">3</span>Il veut te faire plaisir</span>
+        <div class="bias-scene">
+          <img src="assets/mascot/09-pleaser.svg" alt="Le collègue lève les deux pouces avec un grand sourire, des petits cœurs autour de lui.">
+          <div class="example">
+            <div class="exchange">
+              <p class="ask">Mon hypothèse tient, non&nbsp;?</p>
+              <p class="reply"><span class="red-pen">Absolument&nbsp;!</span> Les entretiens la confirment.</p>
+            </div>
+            <p class="side-note warn margin-note">↑ (5 entretiens sur 12 la contredisent)</p>
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="bias-name"><span class="n">4</span>Il invente ses mots</span>
+        <div class="bias-scene">
+          <img src="assets/mascot/09-own-words.svg" alt="Le collègue, sûr de lui, prononce un mot gribouillé qu'il vient d'inventer.">
+          <div class="example">
+            <span class="chips"><span class="chips-label">Ton équipe dit</span><span class="chip">magasinier</span></span>
+            <span class="chips"><span class="chips-label">Lui écrit</span><span class="chip off">opérateur logistique</span><span class="chip off">agent d'entrepôt</span><span class="chip off">préparateur</span></span>
+            <p class="hint">Trois mots, et le lecteur croit à trois métiers.</p>
+          </div>
+        </div>
+      </li>
+    </ol>
     <aside class="notes">
-      <p>C'est un stagiaire brillant, mais amnésique : ce que tu lui dis dans la conversation disparaît avec la session. Si tu corriges le symptôme, il obéit, et la session suivante refait la même erreur.</p>
-      <p>Corrige la cause : demande-lui de corriger, et d'écrire la règle dans AGENTS.md. C'est un fichier de règles qu'il relit au début de chaque session, avant même que tu lui parles. Tu n'as pas besoin de l'écrire toi-même : « retiens-le » suffit, il s'en charge.</p>
-      <p>Au début, tu relis beaucoup. Puis de moins en moins : chaque correction ne se fait qu'une fois.</p>
-      <p>Et si ça dérive malgré tout, ne t'acharne pas dans une session qui s'emmêle : ouvre une session de recadrage, qui relit les règles et repart propre.</p>
-    </aside>
-  </section>
-
-  <section class="slide" data-section="3" aria-label="Ton AGENTS.md et celui du projet">
-    <h2>Ton AGENTS.md, et celui du projet</h2>
-    <p class="lead">Deux fichiers de règles, <strong>relus au début de chaque session</strong>.</p>
-    <div class="prompt-stack">
-      <div class="layers">
-        <div class="layer base">Son entraînement <small>le modèle</small></div>
-        <div class="layer">La surcouche de l'entreprise <small>partie 1</small></div>
-        <div class="layer highlight">Ton AGENTS.md <small>toi, partout</small></div>
-        <div class="layer highlight">AGENTS.md du projet <small>l'équipe</small></div>
-        <div class="layer top">Ta demande <small>ce que tu tapes</small></div>
-      </div>
-      <div class="stack">
-        <div class="card step"><h3>Ton AGENTS.md</h3>Toi, dans tous tes projets : le ton, le format, «&nbsp;contredis-moi&nbsp;».</div>
-        <div class="card good step"><h3>AGENTS.md du projet</h3>L'équipe, dans le dépôt : l'organisation, le vocabulaire, les sources.</div>
-        <p class="hint step">Une nouvelle règle ? «&nbsp;Retiens-le, au bon endroit.&nbsp;» Il choisit le fichier.</p>
-      </div>
-    </div>
-    <aside class="notes">
-      <p>Avant de te répondre, il relit une pile : son entraînement, la surcouche de l'entreprise, puis deux fichiers de règles, et enfin ta demande.</p>
-      <p>Ton AGENTS.md à toi te suit dans tous tes projets : comment tu veux qu'il te parle, le ton, le format, la langue. Il reste générique : aucune règle de projet dedans. Selon l'outil, ce fichier personnel porte un autre nom ; l'idée est la même.</p>
-      <p>Le AGENTS.md du projet est dans le dépôt, partagé avec l'équipe et versionné : l'organisation de la discovery, le vocabulaire, les sources.</p>
-      <p>Chaque outil a aussi son nom de fichier de projet : CLAUDE.md pour Claude Code, copilot-instructions.md pour Copilot. On les fait renvoyer vers AGENTS.md, pour n'avoir qu'une seule source de vérité.</p>
-      <p>Une astuce : sépare ce que lit l'humain de ce que lit l'agent. Les consignes pour l'agent n'ont pas à encombrer un document que lit ton équipe.</p>
-      <p>Pour chaque travers qui suit, on verra dans quel fichier va la parade.</p>
-    </aside>
-  </section>
-
-  <section class="slide with-mascot" data-section="3" aria-label="Il en fait trop">
-    <img class="mascot" src="assets/mascot/09-overdo.svg" alt="Le collègue, ravi, porte une pile vacillante de documents et de classeurs qui monte plus haut que sa tête.">
-    <div class="stack">
-      <span class="problem-label">Travers</span>
-      <h2>Il en fait trop</h2>
-      <div class="exchange">
-        <p class="ask">Résume l'atelier d'hier en une page.</p>
-        <p class="reply">Voici le résumé (6 pages), avec un plan de conduite du changement, une matrice RACI et trois scénarios de déploiement.</p>
-      </div>
-      <div class="card good step unlock"><span class="unlock-label">Parade</span><span class="rule">«&nbsp;Fais ce qui est demandé, rien de plus. Propose le reste, sans l'ajouter.&nbsp;»</span><span class="where">→ ton AGENTS.md</span></div>
-    </div>
-    <aside class="notes">
-      <p>Deuxième travers : il en fait trop. Tu demandes un résumé d'une page, tu reçois six pages, avec un plan de conduite du changement et trois scénarios que personne n'a demandés.</p>
-      <p>Il est fier de lui. Mais tout ce qu'il ajoute, il faut le relire, et ce qui n'a pas été demandé finit souvent par induire en erreur.</p>
-      <p>La parade : fais ce qui est demandé, rien de plus. S'il a une bonne idée en plus, il la propose en une ligne, et c'est toi qui décides. C'est ta façon de travailler, dans tous tes projets : elle va dans ton AGENTS.md.</p>
-    </aside>
-  </section>
-
-  <section class="slide with-mascot" data-section="3" aria-label="Il veut te faire plaisir">
-    <img class="mascot" src="assets/mascot/09-pleaser.svg" alt="Le collègue lève les deux pouces avec un grand sourire, des petits cœurs autour de lui.">
-    <div class="stack">
-      <span class="problem-label">Travers</span>
-      <h2>Il veut te faire plaisir</h2>
-      <div class="exchange">
-        <p class="ask">Mon hypothèse tient, non ?</p>
-        <p class="reply">Absolument ! Les entretiens la confirment.</p>
-      </div>
-      <p class="hint"><span class="warn-text">Cinq entretiens sur douze la contredisent.</span> Et en relecture, il trouve toujours un défaut, même quand il n'y en a pas.</p>
-      <div class="card good step unlock"><span class="unlock-label">Parade</span><span class="rule">«&nbsp;Contredis-moi quand j'ai tort. "Rien à signaler" est une réponse acceptable.&nbsp;»</span><span class="where">→ ton AGENTS.md</span></div>
-    </div>
-    <aside class="notes">
-      <p>Troisième travers, le plus dangereux en discovery : il veut te faire plaisir. Il répond ce qu'il pense que tu attends. Tu lui demandes si ton hypothèse tient : il te donne raison, alors que cinq entretiens sur douze la contredisent.</p>
-      <p>Le même travers a une autre face. Demande-lui une relecture : il trouve toujours un défaut, même minuscule, même inexistant, parce qu'une relecture sans remarque lui semble ratée. Exemple vécu : la relecture d'un framework qui devait absolument trouver un problème dans du code qui n'en avait pas.</p>
-      <p>La parade : autorise-le à te contredire, et à ne rien trouver. Les comportements par défaut, y compris ceux d'un framework, se surchargent. Elle aussi va dans ton AGENTS.md.</p>
-    </aside>
-  </section>
-
-  <section class="slide with-mascot" data-section="3" aria-label="Il range à sa façon">
-    <img class="mascot" src="assets/mascot/07-onboard-messy.svg" alt="Le collègue en tenue de l'entreprise a l'air embarrassé, une goutte de sueur sur la tempe.">
-    <div class="stack">
-      <span class="problem-label">Travers</span>
-      <h2>Il range à sa façon</h2>
-      <div class="files">notes-atelier.md   SYNTHESE-FINALE.md
-synthese_v2.md     decisions (1).md</div>
-      <div class="card good step unlock"><span class="unlock-label">Parade</span><div class="files">discovery/
-├─ sources.md         <span class="hint-text">ce qui fait foi</span>
-├─ interviews/        <span class="hint-text">fait, interprétation,</span>
-│                     <span class="hint-text">recommandation</span>
-├─ decisions.md       <span class="hint-text">et leur pourquoi</span>
-└─ open-questions.md</div><span class="where">→ AGENTS.md du projet</span></div>
-    </div>
-    <aside class="notes">
-      <p>Quatrième travers : il range à sa façon. Des noms de fichiers au hasard, trois synthèses dont on ne sait pas laquelle est la bonne, des décisions éparpillées. Lui s'y retrouve à peu près ; toi, non. Et ton équipe encore moins.</p>
-      <p>La parade : dis-lui comment organiser la discovery. Où vont les sources, les entretiens, les décisions et leur pourquoi, les questions ouvertes et closes. Tu peux aussi lui demander de proposer un rangement, puis tu valides : tu obtiens l'organisation que tu veux, pas la sienne.</p>
-      <p>Une règle qui change tout : dans chaque synthèse, lui faire distinguer le fait vérifié, l'interprétation et la recommandation. Sinon, une hypothèse tirée de trois entretiens finit présentée comme une vérité.</p>
-      <p>C'est une règle d'équipe : elle va dans le AGENTS.md du projet. Et bonus : après chaque réunion, donne-lui le compte rendu, il met à jour les décisions et clôt les questions réglées.</p>
-    </aside>
-  </section>
-
-  <section class="slide with-mascot" data-section="3" aria-label="Il invente ses mots">
-    <img class="mascot" src="assets/mascot/09-own-words.svg" alt="Le collègue, une main sur la hanche et l'index levé, l'air sûr de lui, prononce un mot gribouillé qu'il vient d'inventer.">
-    <div class="stack">
-      <span class="problem-label">Travers</span>
-      <h2>Il invente ses mots</h2>
-      <span class="chips"><span class="chips-label">Ton équipe dit</span><span class="chip">magasinier</span></span>
-      <span class="chips"><span class="chips-label">Lui écrit</span><span class="chip off">opérateur logistique</span><span class="chip off">agent d'entrepôt</span><span class="chip off">préparateur</span></span>
-      <p class="hint">Trois mots pour une seule personne : le lecteur croit à trois métiers.</p>
-      <div class="card good step unlock"><span class="unlock-label">Parade</span>Un glossaire, <strong>un mot par notion</strong> : <span class="rule">«&nbsp;Magasinier. Jamais opérateur, agent ni préparateur.&nbsp;»</span><span class="where">→ glossaire.md, lié depuis AGENTS.md</span></div>
-    </div>
-    <aside class="notes">
-      <p>Cinquième travers : il invente ses mots. Ton équipe dit « magasinier ». Lui écrit « opérateur logistique » dans un document, « agent d'entrepôt » dans un autre, « préparateur » dans le troisième. Pour lui, ce sont des synonymes. Pour ton lecteur, ce sont trois métiers.</p>
+      <p>Quatre travers que tu peux observer, un par clic. La liste s'empile à gauche ; à droite, l'exemple du travers dont tu parles. On les distingue par ce qui ne va pas dans le résultat, avant de chercher les parades.</p>
+      <p>Le format : il répond à la bonne question, mais pas de la façon qui te convient. Tu demandes combien d'entretiens parlent de ressaisie, tu reçois trois paragraphes pour retrouver un nombre. Plus largement, il produit surtout du texte, en paragraphes, alors que tu attendais un tableau, un schéma ou un exemple. Le problème est la présentation de la réponse, pas le travail effectué.</p>
+      <p>Le périmètre : il ajoute du travail non demandé. Tu demandes un résumé de l'atelier ; dans la PR, tu trouves le résumé, mais aussi un plan de conduite du changement, une matrice RACI et trois scénarios de déploiement. Même en trois lignes chacun, ces ajouts dépassent la demande. Tout ce qu'il ajoute reste à relire et peut induire en erreur.</p>
+      <p>La complaisance : il répond ce qu'il pense que tu attends. Tu lui demandes si ton hypothèse tient : il te donne raison, alors que cinq entretiens sur douze la contredisent. L'autre face : en relecture, il peut inventer un défaut parce qu'une relecture sans remarque lui semble ratée.</p>
+      <p>Le vocabulaire : ton équipe dit « magasinier ». Lui écrit « opérateur logistique », « agent d'entrepôt », puis « préparateur ». Pour lui, ce sont des synonymes. Pour le lecteur, ce sont trois métiers.</p>
       <p>Exemple vécu : dans une PR, il a introduit de lui-même un « réseau de partenaires certifiés » qui n'existait nulle part dans le projet.</p>
-      <p>La parade : un glossaire. Un mot par notion, et les mots à ne pas utiliser. Mais un glossaire grossit vite : il n'a pas sa place dans AGENTS.md. Il va dans son propre fichier, et AGENTS.md fait un lien vers lui.</p>
+      <p>Ces quatre exemples ont un point commun : corriger seulement le document ne suffit pas à guider la session suivante.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-section="3" aria-label="Dit dans la session, oublié à la suivante">
+    <h2>Dit dans la session, oublié à la suivante</h2>
+    <div class="session-pair">
+      <figure class="session-day">
+        <p class="side-note">Lundi</p>
+        <div class="session-room">
+          <img class="room" src="assets/decor/session-room-empty.svg" alt="La pièce de la session de lundi.">
+          <img class="who" src="assets/mascot/06-sdlc.svg" alt="Le collègue lève le pouce.">
+          <div class="exchange">
+            <p class="ask">Synthétise la réunion.</p>
+            <p class="reply"><span class="fake-text" aria-label="Un long texte, en paragraphes"><i style="--w:100%"></i><i style="--w:94%"></i><i style="--w:98%"></i><i style="--w:72%"></i></span></p>
+            <p class="ask">Plutôt un schéma, s'il te plaît.</p>
+            <p class="reply"><span class="mini-schema" aria-hidden="true"><i></i>→<i></i>→<i></i></span><span class="ok">✓</span></p>
+          </div>
+        </div>
+      </figure>
+      <div class="session-arrow"><b aria-hidden="true">↺</b><span>Session neuve</span></div>
+      <figure class="session-day step">
+        <p class="side-note warn">Mardi</p>
+        <div class="session-room">
+          <img class="room" src="assets/decor/session-room-empty.svg" alt="Une autre pièce, vide : celle de la session de mardi.">
+          <img class="who" src="assets/mascot/09-chatty.svg" alt="Un nouveau collègue parle, à côté d'une immense bulle remplie de lignes.">
+          <div class="exchange">
+            <p class="ask">Synthétise la réunion.</p>
+            <p class="reply"><span class="fake-text" aria-label="Un long texte, en paragraphes"><i style="--w:100%"></i><i style="--w:94%"></i><i style="--w:98%"></i><i style="--w:72%"></i></span></p>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <aside class="notes">
+      <p>Face à ces travers, le premier réflexe, c'est de le corriger dans la conversation. Lundi, il te rend du texte, tu lui dis : plutôt un schéma. Il obéit, le schéma arrive. Problème réglé.</p>
+      <p>Mardi, tu ouvres une session neuve. Souviens-toi de la pièce de la partie 2 : c'est un nouveau collègue qui entre dans une pièce vide. Ce que tu as dit lundi est resté dans la conversation de lundi. Il ne le sait pas, et il te rend de nouveau un mur de texte.</p>
+      <p>Tu as corrigé le résultat, pas son comportement. Tant que la consigne n'est que dans la conversation, tu la répéteras à chaque session.</p>
+      <p>Pour qu'elle tienne, il faut corriger à la source : mettre la consigne là où chaque nouvelle session la retrouvera.</p>
+    </aside>
+  </section>
+
+  <section class="slide solution-slide" data-section="3" aria-label="Solution : AGENTS.md">
+    <div class="stack">
+      <span class="solution-label">Solution</span>
+      <h2>AGENTS.md</h2>
+      <p class="lead">Un fichier que tu écris une fois, <strong>relu par l'agent au début de chaque nouvelle session</strong>.</p>
+    </div>
+    <figure class="session-day">
+      <p class="side-note">Mercredi, session neuve</p>
+      <div class="session-room">
+        <img class="room" src="assets/decor/session-room-empty.svg" alt="La pièce de la session de mercredi.">
+        <div class="wall-file"><b>AGENTS.md</b><mark>Des schémas plutôt que des longs discours.</mark></div>
+        <img class="who" src="assets/mascot/06-sdlc.svg" alt="Le nouveau collègue lève le pouce.">
+        <div class="exchange">
+          <p class="ask">Synthétise la réunion.</p>
+          <p class="reply"><span class="mini-schema" aria-hidden="true"><i></i>→<i></i>→<i></i></span><span class="ok">✓</span></p>
+        </div>
+      </div>
+    </figure>
+    <aside class="notes">
+      <p>La solution : AGENTS.md. C'est un simple fichier texte, dans le projet, où tu écris tes consignes. Au début de chaque nouvelle session, avant même que tu lui parles, l'agent le relit.</p>
+      <p>Souviens-toi de la pièce de la partie 2 : AGENTS.md, c'est la feuille collée au mur. Mercredi, c'est encore un nouveau collègue, il ne se souvient toujours pas de lundi. Mais en entrant, il lit le mur : des schémas plutôt que des longs discours. Et tu n'as plus besoin de le redire.</p>
+      <p>Ce n'est pas le modèle qui apprend : son entraînement ne change pas. La consigne est simplement rechargée dans sa session, à chaque fois.</p>
+      <p>Tu n'as pas besoin d'écrire le fichier toi-même. Quand tu corriges un travers, ajoute : « et retiens-le dans AGENTS.md ». Il rédige la consigne. Relis-la : elle doit être générale, pas tirée d'un seul exemple, comme « toujours répondre par un nombre ».</p>
+      <p>Ça réduit les répétitions, sans garantir qu'il ne fera plus jamais l'erreur. Tu continues à relire.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-section="3" aria-label="Ce qu'il lit avant ton prompt">
+    <h2>Avant ton prompt, il a déjà lu</h2>
+    <div class="load-layout">
+      <div class="agent-window">
+        <div class="aw-bar"><i></i><i></i><i></i><span>Ton agent IA</span></div>
+        <div class="aw-body">
+          <div class="aw-side">
+            <span class="aw-label">Projet</span><span class="aw-item">Gestion des stocks</span>
+            <span class="aw-label">Sessions</span><span class="aw-item">Réu lundi</span><span class="aw-item">Entretiens</span><span class="aw-item current session">Mercredi</span><span class="aw-item new">+ Nouvelle</span>
+          </div>
+          <div class="aw-chat">
+            <div class="aw-loaded step">
+              <span class="aw-loaded-label">Chargé en coulisse, avant ton prompt</span>
+              <div class="aw-file"><b><span class="aw-num">2</span>Ton AGENTS.md <small>tes préférences</small></b></div>
+              <div class="aw-file"><b><span class="aw-num">3</span>AGENTS.md du projet <small>règles d'équipe</small></b></div>
+            </div>
+            <div class="aw-ask-row"><p class="aw-ask">Synthétise la réunion.</p><span class="aw-num">4</span></div>
+          </div>
+        </div>
+        <div class="aw-input">Réponds-lui…<span class="aw-model"><span class="aw-num">1</span>Claude Opus 5.5 ▾</span><span class="aw-send">↑</span></div>
+      </div>
+      <div class="load-order">
+        <div class="load-tier base"><span class="aw-num">1</span><span>Son caractère de base<small>Appris à l'entraînement. Tu choisis le modèle, pas son caractère.</small></span></div>
+        <div class="load-tier instructions loaded-item">
+          <span class="tier-label">Chargé en coulisse</span>
+          <div class="tier-file"><span class="aw-num">2</span><span>Ton AGENTS.md<small>Tes préférences personnelles.</small></span></div>
+          <div class="tier-file"><span class="aw-num">3</span><span>AGENTS.md du projet<small>Les règles de l'équipe et du projet.</small></span></div>
+        </div>
+        <div class="load-tier ask"><span class="aw-num">4</span><span>Ta demande<small>Ce que tu tapes.</small></span></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>Voilà ce qui se passe vraiment quand tu ouvres une session neuve. Toi, tu vois une fenêtre vide et tu tapes ta demande. Mais ta demande n'arrive jamais seule.</p>
+      <p>À la base, il y a le modèle, que tu choisis dans le menu. Son caractère de base, c'est ce qu'il a appris à l'entraînement : être poli, complet, serviable. C'est de là que viennent ses travers. Ce n'est pas un fichier : tu ne le modifies pas, tu le complètes.</p>
+      <p>Avant ton prompt, l'outil charge en coulisse deux fichiers de consignes : ton AGENTS.md, avec tes préférences personnelles, et celui du projet, avec les règles de l'équipe. On les détaille juste après.</p>
+      <p>Puis vient ta demande. Les consignes chargées avant elle complètent son caractère de base, sans que tu aies à les répéter. Ce n'est pas un ordre de priorité universel : chaque outil a ses propres règles.</p>
+      <p>C'est une simplification : l'outil ajoute aussi ses propres instructions et la liste des skills disponibles.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-section="3" aria-label="Ton AGENTS.md personnel">
+    <h2>Ton AGENTS.md : tes préférences</h2>
+    <span class="chips"><span class="chips-label">Selon l'outil</span><span class="chip">AGENTS.md</span><span class="chip">CLAUDE.md</span><span class="chip">copilot-instructions.md</span></span>
+    <div class="sheet-layout">
+      <div class="sheet"><b>Ton AGENTS.md</b><span>- Réponse directe, sans introduction.</span><span>- Des schémas plutôt que des longs discours.</span><span>- Fais ce qui est demandé, rien de plus.</span><span>- Contredis-moi quand j'ai tort.</span><span>- Réponds en français.</span></div>
+      <div class="sheet-side">
+        <p class="side-note warn">Pas ici</p>
+        <ul>
+          <li><s>Le vocabulaire de ta discovery</s><small>Une règle de projet : elle déborderait sur tous les autres.</small></li>
+          <li><s>Ta procédure de compte rendu</s><small>Un skill : chargé seulement quand il sert.</small></li>
+        </ul>
+        <p class="hint">Relu à chaque session, dans chaque projet : tout ce qui est écrit ici le contraint partout.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>Ton AGENTS.md à toi te suit dans tous tes projets. Selon l'outil, il s'appelle AGENTS.md, CLAUDE.md, copilot-instructions.md, et il se range à un endroit différent ; l'idée est la même.</p>
+      <p>On y met tes préférences personnelles : le ton, le format, la langue, ta façon de travailler. C'est là que vont les parades aux premiers travers : une réponse directe, des schémas plutôt que des longs discours, faire ce qui est demandé sans plus, te contredire quand tu as tort, et accepter « rien à signaler » en relecture.</p>
+      <p>Ce qu'on n'y met pas : les règles d'un projet. Le vocabulaire de ta discovery sur les stocks n'a rien à faire dans ton prochain projet. Il va dans le AGENTS.md du projet.</p>
+      <p>On n'y met pas non plus de procédures détaillées, comme ta façon de rédiger un compte rendu. C'est le rôle d'un skill, vu en partie 1 : il est chargé quand la tâche en a besoin. Dans ton fichier personnel, la même procédure serait relue à chaque session, dans chaque projet, et le contraindrait trop fort, même là où elle ne sert à rien.</p>
+      <p>Ces règles orientent son comportement. Elles ne remplacent ni les sources ni ton jugement.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-section="3" aria-label="L'AGENTS.md du projet">
+    <h2>AGENTS.md du projet : les règles de l'équipe</h2>
+    <div class="sheet-layout">
+      <div class="sheet"><b>AGENTS.md du projet</b><span class="heading">## Vocabulaire</span><span>Magasinier. Jamais opérateur,</span><span>agent ni préparateur.</span><span class="heading">## Organisation</span><span>Sources dans sources.md,</span><span>décisions dans decisions.md.</span><span class="heading">## Transcriptions de réunion</span><span>Mets à jour questions-ouvertes.md.</span><span>Jamais presentation.md :</span><span>je la mets à jour à la main.</span></div>
+      <div class="sheet-side">
+        <ul class="agreed">
+          <li>Accordé avec l'équipe<small>Des règles générales, propres au projet.</small></li>
+          <li>Dans le dépôt<small>Partagé et versionné : toute l'équipe en profite.</small></li>
+          <li>Modifié par PR<small>Relu comme le reste.</small></li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>Le AGENTS.md du projet vit dans le dépôt. On y met les règles générales propres au projet, celles sur lesquelles on s'est accordé avec l'équipe.</p>
+      <p>Le vocabulaire : ton équipe dit « magasinier », il écrit « magasinier ». C'est la parade au dernier travers : un mot par notion, et les mots à ne pas utiliser.</p>
+      <p>La manière de s'organiser : où vont les sources, les entretiens, les décisions et leur pourquoi, les questions ouvertes. Tu peux lui demander de proposer une organisation, puis la valider avec l'équipe.</p>
+      <p>Les règles de travail : quand tu lui donnes la transcription d'une réunion, il met à jour les documents de travail, comme les questions ouvertes. Mais surtout pas la présentation générale du projet : celle-là, tu la tiens à la main. Une règle d'équipe typique : ce qu'il peut modifier seul, et ce qui reste à l'humain.</p>
+      <p>Comme il est dans le dépôt, il est partagé et versionné : chaque membre de l'équipe, et chaque session de son agent, part des mêmes règles. Une règle ajoutée passe par une PR, relue comme le reste.</p>
     </aside>
   </section>
 
   <section class="slide" data-section="3" aria-label="Tout n'a pas à être dans AGENTS.md">
     <h2>Tout n'a pas à être dans AGENTS.md</h2>
-    <p class="lead">Il le relit à chaque session : <strong>garde-le court, et fais des liens</strong>.</p>
-    <div class="grid cols-2">
-      <div class="files"># Discovery : gestion des stocks
-Objectif : outiller la réception ?
-
-- Rangement : voir docs/rangement.md
-- Vocabulaire : voir docs/glossaire.md
-- Ce qui fait foi : voir docs/sources.md</div>
-      <div class="stack">
-        <div class="card good step"><h3>Court, il coûte moins</h3>Chaque ligne d'AGENTS.md est relue, et payée, à chaque session.</div>
-        <div class="card good step"><h3>Il suit les liens</h3>Il ouvre le glossaire quand il écrit, les sources quand il cherche.</div>
+    <div class="sheet-layout">
+      <div class="sheet"><b>AGENTS.md du projet</b><span>Avant de rédiger :</span><span>&nbsp;&nbsp;lis docs/glossaire.md</span><span>Pour une transcription :</span><span>&nbsp;&nbsp;suis docs/comptes-rendus.md</span><span>Pour citer un chiffre :</span><span>&nbsp;&nbsp;vérifie docs/sources.md</span></div>
+      <div class="sheet-side">
+        <p class="side-note">Session : « Synthétise les entretiens »</p>
+        <ul class="opened-files">
+          <li class="opened">docs/glossaire.md<small>Ouvert : il rédige.</small></li>
+          <li>docs/comptes-rendus.md<small>Pas ouvert : aucune transcription aujourd'hui.</small></li>
+          <li>docs/sources.md<small>Pas ouvert : aucun chiffre à citer.</small></li>
+        </ul>
+        <p class="hint">AGENTS.md reste court. Le reste, il l'ouvre quand la session en a besoin.</p>
       </div>
     </div>
-    <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Passer le relais aux devs</span></li><li><span>Un lien vers ta discovery dans leur AGENTS.md</span></li></ul></div>
     <aside class="notes">
-      <p>Tout n'a pas à être dans AGENTS.md. Il le relit au début de chaque session : chaque ligne occupe une place sur son bureau, et se paie, à chaque fois.</p>
-      <p>Alors on le garde court : l'objectif, et des liens. Le rangement, le glossaire, les sources vivent dans leurs propres fichiers. Il les ouvre quand il en a besoin : le glossaire quand il écrit, les sources quand il cherche.</p>
-      <p>Un lien peut même pointer vers un autre dépôt. Ta discovery est un dépôt : un lien dans le AGENTS.md du projet de code suffit pour que l'agent des devs la lise. Exemple vécu : une brique est remplacée par une autre dans la discovery, et le code suit, en une PR.</p>
-      <p>Tu peux maintenant faire avancer le projet de la discovery à la livraison, sans rien réécrire.</p>
-    </aside>
-  </section>
-
-  <section class="slide with-scene" data-section="3" aria-label="Les sous-agents">
-    <img class="scene-art" src="assets/mascot/08-subagents.svg" alt="Le collègue tend une feuille de chaque côté à deux autres collègues équipés comme lui, une fille à queue de cheval et un garçon aux cheveux bouclés, qui lisent chacun la leur.">
-    <div class="stack">
-      <h2>Fais-toi aider par d'autres collègues</h2>
-      <p class="lead">Seul, il relit son travail avec les yeux de l'auteur, et <strong>son bureau déborde</strong>.</p>
-      <div class="card good step"><h3>Chacun sa part</h3>Douze entretiens ? Trois sous-agents en lisent quatre chacun, et ne lui rapportent que leur synthèse.</div>
-      <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Le faire relire par un regard neuf</span></li><li><span>Un collègue absent de la réunion</span></li></ul></div>
-    </div>
-    <aside class="notes">
-      <p>Deux derniers problèmes. Seul, il relit son propre travail avec les yeux de l'auteur : il ne voit plus ses erreurs. Et sur une grosse tâche, son bureau déborde.</p>
-      <p>La parade : un agent peut en appeler d'autres, des sous-agents. Vois-les comme d'autres collègues, équipés comme lui, chacun avec son propre bureau.</p>
-      <p>Premier intérêt : se partager le travail. Tu lui demandes de synthétiser douze entretiens ; il en confie quatre à chacun de trois collègues, qui ne lui rapportent que leur synthèse. Son bureau à lui reste dégagé.</p>
-      <p>Second intérêt : un regard neuf. Un sous-agent part d'un bureau vide. Il n'a pas l'historique de la discussion, donc pas ses biais : il hallucine moins, et il voit ce que vous ne voyez plus. L'exemple type, c'est la relecture, avant même que tu ouvres la PR.</p>
-    </aside>
-  </section>
-
-  <section class="slide" data-section="3" aria-label="Va plus vite, dépense moins">
-    <h2>Va plus vite, dépense moins</h2>
-    <p class="lead">Une fois qu'il travaille à ta façon, <strong>optimise</strong>.</p>
-    <div class="grid cols-3">
-      <div class="card good step"><h3>Le bon modèle</h3>Un modèle léger pour extraire, un plus fort pour raisonner. Tu le choisis dans le menu.</div>
-      <div class="card good step"><h3>Plusieurs sessions à la fois</h3>Une par sujet, chacune sur sa copie du projet : elles ne se marchent pas dessus.</div>
-      <div class="card good step"><h3>Ton workflow</h3>Dis-lui comment tu aimes travailler : il s'adapte à tes habitudes, pas l'inverse.</div>
-    </div>
-    <aside class="notes">
-      <p>Dernier niveau de réglage : l'optimisation.</p>
-      <p>Le bon modèle pour la tâche. Extraire des verbatims ou reformuler n'a pas besoin du modèle le plus puissant : un modèle léger va plus vite et coûte moins. Garde le plus fort pour raisonner, arbitrer, concevoir.</p>
-      <p>Plusieurs sessions à la fois. Une session par sujet, chacune avec son cycle, qui tournent en parallèle. Les outils donnent à chacune sa propre copie du projet, pour qu'elles ne se marchent pas dessus, ni sur ta version.</p>
-      <p>Ton workflow. Si une étape du cycle t'agace, dis-le-lui : il s'adapte. Exemple vécu : c'est l'humain qui valide la PR, donc l'agent met à jour le suivi avant, plutôt que de demander un clic de plus.</p>
-    </aside>
-  </section>
-
-  <section class="slide" data-section="3" aria-label="Règle-le à ta façon">
-    <h2>Règle-le à ta façon</h2>
-    <p class="lead">Comme les réglages d'un personnage de jeu : <strong>chaque curseur glisse vers ta façon</strong>.</p>
-    <ol class="tuning">
-      <li class="step"><span class="from">Bavard</span><span class="track"><span class="knob"></span></span><span class="to">Concis</span></li>
-      <li class="step"><span class="from">En fait trop</span><span class="track"><span class="knob"></span></span><span class="to">Juste ce qu'il faut</span></li>
-      <li class="step"><span class="from">Te donne raison</span><span class="track"><span class="knob"></span></span><span class="to">Te contredit</span></li>
-      <li class="step"><span class="from">Son rangement</span><span class="track"><span class="knob"></span></span><span class="to">Le tien</span></li>
-      <li class="step"><span class="from">Ses mots</span><span class="track"><span class="knob"></span></span><span class="to">Tes mots</span></li>
-    </ol>
-    <aside class="notes">
-      <p>Récapitulons la troisième partie. Par défaut, il est bavard, il en fait trop, il te donne raison, il range à sa façon et il invente ses mots.</p>
-      <p>Chaque réglage tient en une règle, écrite une fois au bon endroit : ton AGENTS.md pour ta façon de travailler, celui du projet pour les règles de l'équipe, et des fichiers liés pour le reste. Curseur après curseur, il devient le collègue que tu veux.</p>
+      <p>Tout n'a pas à être dans AGENTS.md. Il le relit au début de chaque session : chaque ligne occupe une place sur son bureau, et se paie, à chaque fois. Même les consignes qui ne serviront jamais dans cette session.</p>
+      <p>Alors on le garde court, et on fait des liens. Le détail vit dans d'autres fichiers, et AGENTS.md dit quand les ouvrir : le glossaire avant de rédiger, la procédure des comptes rendus quand tu lui donnes une transcription, les sources quand il doit citer un chiffre.</p>
+      <p>Aujourd'hui, tu lui demandes de synthétiser les entretiens : il ouvre le glossaire, et laisse le reste fermé. Son bureau reste dégagé pour le travail.</p>
+      <p>Un lien peut même pointer vers un autre dépôt. Avec les accès nécessaires et la consigne de le consulter, l'agent des devs peut s'appuyer sur ta discovery. Exemple vécu : une brique est remplacée par une autre dans la discovery, et le code suit, en une PR.</p>
     </aside>
   </section>
 
   <!-- Clôture -->
-  <section class="slide" aria-label="Tes trois étapes">
-    <h2>Tes trois étapes</h2>
-    <ol class="path">
-      <li><img src="assets/mascot/00-hello.svg" alt="Le collègue, sans équipement, nous fait coucou de la main."><span class="num">1</span><span class="name">L'équiper</span></li>
-      <li><img src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce."><span class="num">2</span><span class="name">L'onboarder</span></li>
-      <li><img src="assets/mascot/09-own-words.svg" alt="Le collègue, une main sur la hanche et l'index levé, l'air sûr de lui."><span class="num">3</span><span class="name">L'éduquer</span></li>
-    </ol>
+  <section class="slide chapter" data-section="4" aria-label="Bravo">
+    <span class="chapter-halo"><img class="mascot" src="assets/mascot/11-bravo.svg" alt="Le collègue en tenue de l'entreprise applaudit, ravi, entouré de confettis."></span>
+    <p class="chapter-eyebrow">Bravo&nbsp;!</p>
+    <p class="chapter-title">Ton IA est équipée, onboardée et <span class="chapter-accent">bien éduquée</span>.</p>
     <aside class="notes">
-      <p>Les trois étapes sont faites. Tu l'as équipé : tu as les bons outils, et tu sais ce que chacun permet. Tu l'as onboardé : tu travailles avec lui sur ta discovery, cycle après cycle. Et tu l'as éduqué : tu as corrigé ses travers une fois pour toutes.</p>
+      <p>Les trois étapes sont faites. Tu l'as équipée : tu as les bons outils, et tu sais ce que chacun permet. Tu l'as onboardée : tu travailles avec elle sur ton projet, cycle après cycle. Et tu l'as éduquée : ses travers sont corrigés à la source, dans tes fichiers de consignes.</p>
+      <p>Bravo : c'est lui qui applaudit, mais c'est toi qui as fait le travail.</p>
     </aside>
   </section>
 
-  <section class="slide finale" aria-label="Présente-lui ton projet">
-    <img class="team" src="assets/mascot/10-team-hello.svg" alt="Quatre collègues équipés, côte à côte, nous font coucou de la main, chacun avec sa coiffure et ses baskets.">
-    <p class="big">Ton collègue est prêt. <span class="good-text">Présente-lui ton projet.</span></p>
-    <div class="grid cols-2">
-      <div class="card step"><h3>Pas un moteur de recherche</h3>Demande-lui comment faire, plutôt que de chercher à sa place.</div>
-      <div class="card good step"><h3>Plus vite, ensemble</h3>Seul, la courbe est longue : partage tes pratiques avec ton équipe.</div>
+  <section class="slide" aria-label="Pour aller plus loin">
+    <h2>Pour aller plus loin</h2>
+    <ul class="next-steps">
+      <li class="next-card">
+        <span class="next-art"><img class="next-scene" src="assets/mascot/08-subagents.svg" alt="Le collègue tend une feuille à deux autres collègues équipés comme lui."></span>
+        <h3>Les sous-agents</h3>
+        <p>D'autres collègues : une part du travail, ou un regard neuf.</p>
+      </li>
+      <li class="next-card">
+        <span class="next-art"><span class="mini-pill">Claude Opus 5.5 ▾</span><span class="effort"><span>Faible</span><span class="current">Moyenne</span><span>Élevée</span></span></span>
+        <h3>Le bon modèle</h3>
+        <p>Plus ou moins intelligent, plus ou moins de réflexion.</p>
+      </li>
+      <li class="next-card">
+        <span class="next-art"><img class="next-icon" src="assets/mascot/items/recipe.svg" alt=""></span>
+        <h3>Tes propres skills</h3>
+        <p>Tes recettes, écrites une fois, appelées quand il faut.</p>
+      </li>
+      <li class="next-card">
+        <span class="next-art"><img class="next-icon" src="assets/mascot/items/remote.svg" alt=""><span class="mini-pill">+ Jira</span><span class="mini-pill">+ Figma</span></span>
+        <h3>De nouveaux outils</h3>
+        <p>Des connecteurs (MCP) pour piloter d'autres outils.</p>
+      </li>
+      <li class="next-card">
+        <span class="next-art stacked"><span class="mini-pill session">Réu lundi</span><span class="mini-pill session">Entretiens</span><span class="mini-pill session">Brief</span></span>
+        <h3>Sessions en parallèle</h3>
+        <p>Un sujet par session, chacune sur sa copie du projet.</p>
+      </li>
+      <li class="next-card">
+        <span class="next-art"><span class="mini-pill clock">⏰ Chaque lundi, 9 h</span></span>
+        <h3>Les automatisations</h3>
+        <p>Il travaille sans toi : un compte rendu, une veille…</p>
+      </li>
+      <li class="next-card more" aria-label="Et bien d'autres"><i></i><i></i><i></i></li>
+    </ul>
+    <aside class="notes">
+      <p>Pour finir, des pistes à explorer quand les bases sont en place. Il y en a bien d'autres : ces outils bougent tous les mois.</p>
+      <p>Les sous-agents. Un agent peut en appeler d'autres : vois-les comme d'autres collègues, équipés comme lui, chacun avec son propre bureau. Il leur confie une part du travail et ne garde que leur synthèse. Et un sous-agent part d'un bureau vide : c'est un regard neuf, idéal pour relire.</p>
+      <p>Le bon modèle. Certains modèles sont plus intelligents, d'autres plus rapides et moins chers. Et beaucoup ont un réglage d'effort : plus il réfléchit, meilleure est la réponse sur un sujet difficile, mais plus elle est lente et coûteuse. Les noms changent vite : ceux de la slide sont des exemples.</p>
+      <p>Tes propres skills. En partie 1, tu as utilisé ceux de l'entreprise. Ta procédure de compte rendu, celle qu'on a sortie de ton AGENTS.md, peut devenir ton skill : écrite une fois, chargée seulement quand il en a besoin.</p>
+      <p>De nouveaux outils. Sa télécommande s'étend : des connecteurs, souvent appelés MCP, lui donnent accès à Jira, Figma, ou aux outils internes de ton entreprise. Toujours avec tes droits, et si tu l'autorises.</p>
+      <p>Plusieurs sessions en parallèle. Une session par sujet, chacune avec son cycle. Les outils donnent à chacune sa propre copie du projet, pour qu'elles ne se marchent pas dessus.</p>
+      <p>Les automatisations. Un agent peut travailler sans que tu sois là : préparer le compte rendu chaque lundi, faire une veille, avancer une tâche en arrière-plan. Tu te souviens de la « ferme d'agents » sur LinkedIn ? Voilà ce qu'il y a derrière : les mêmes bases, appliquées en continu.</p>
+    </aside>
+  </section>
+
+  <section class="slide finale" aria-label="À toi de jouer">
+    <div class="team-scene">
+      <img class="team" src="assets/mascot/10-team-hello.svg" alt="Quatre collègues équipés, côte à côte, nous font coucou de la main, chacun avec sa coiffure et ses baskets.">
+      <span class="thanks-bubble">Merci&nbsp;!</span>
     </div>
+    <h1>À toi de <span class="good-text">jouer</span>.</h1>
+    <p class="lead">Des questions&nbsp;?</p>
     <aside class="notes">
       <p>Au début, il disait bonjour, les mains vides. Le voilà prêt, et il n'est plus seul : il a des collègues, équipés comme lui.</p>
-      <p>Deux réflexes pour finir. Ce n'est pas un moteur de recherche : plutôt que d'aller chercher toi-même, demande-lui comment faire, et fais-le faire.</p>
-      <p>Et la courbe d'apprentissage est longue quand on est seul. Partage tes pratiques, tes règles, tes skills avec ton équipe : c'est ce qui accélère le plus.</p>
-      <p>À toi : présente-lui ton projet.</p>
+      <p>Deux réflexes pour démarrer. Ce n'est pas un moteur de recherche : plutôt que d'aller chercher toi-même, demande-lui comment faire, et fais-le faire. Et la courbe d'apprentissage est longue quand on est seul : partage tes pratiques, tes consignes, tes skills avec ton équipe.</p>
+      <p>À toi de jouer : présente-lui ton projet. Merci, et place aux questions.</p>
     </aside>
   </section>
 
