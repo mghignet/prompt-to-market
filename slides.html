@@ -649,6 +649,45 @@
   .effort { display: flex; align-items: center; gap: 4px; }
   .effort span { padding: 2px 8px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 12px; font-weight: 600; }
   .effort span.current { background: var(--highlight); border-color: var(--ink); }
+  /* Formule d'une IA performante : l'agent et la donnée, les deux facteurs. */
+  .data-equation { display: flex; align-items: center; gap: 36px; max-width: 1100px; margin-block: auto; padding-bottom: 40px; }
+  .eq-card { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 24px 26px; background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 8px 8px 0 var(--highlight); font-size: 22px; color: var(--muted); text-align: center; }
+  .eq-card:first-child { rotate: -1.5deg; }
+  .eq-card:last-child { rotate: 1deg; translate: 0 10px; }
+  .eq-card b { font-size: 34px; color: var(--ink); }
+  .eq-art { height: 170px; margin-bottom: 8px; }
+  img.eq-art { width: 270px; object-fit: cover; object-position: top; }
+  .eq-docs { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 10px; }
+  .eq-docs span { padding: 5px 14px; border: 1.5px solid var(--brand); border-radius: 8px; background: var(--tint); font-size: 21px; font-weight: 600; color: var(--ink); }
+  .eq-docs span:nth-child(odd) { rotate: -2deg; }
+  .eq-docs span:nth-child(even) { rotate: 1.5deg; }
+  .eq-sign { font-size: 56px; font-weight: 700; color: var(--brand); }
+  /* Le coût d'entrée : la pièce de session de la partie 2, au premier projet puis au suivant. */
+  .project-rooms { display: flex; align-items: center; justify-content: center; gap: 20px; margin-block: auto; padding-bottom: 30px; }
+  .project-room { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .project-room:first-child { rotate: -1deg; }
+  .project-room:last-child { rotate: .8deg; }
+  .project-room .session-room { width: 480px; }
+  .project-room .session-room .who { left: 19%; height: 52%; }
+  .project-room figcaption { font-size: 20px; color: var(--muted); text-align: center; }
+  .project-room figcaption b { display: block; font-size: 26px; color: var(--ink); }
+  .wall-note { position: absolute; left: var(--x); top: var(--y); width: 23%; padding: 8px 8px 10px; background: var(--highlight); border: 2px solid var(--ink); border-radius: 3px; rotate: var(--r); font-family: "Patrick Hand", cursive; font-size: 19px; line-height: 1.1; text-align: center; }
+  .wall-note.kept { background: #fff; border-color: #b9c0d8; color: var(--muted); }
+  .rooms-arrow { font-size: 56px; font-weight: 700; color: var(--brand); }
+  /* La connaissance commune : un mur partagé, toute l'équipe devant. */
+  .common-scene { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
+  .common-wall { position: relative; width: 1040px; height: 250px; background: #F6F7FD; border: 2.5px solid var(--ink); border-radius: 10px; box-shadow: 8px 8px 0 var(--highlight); rotate: -.6deg; }
+  .common-wall .side-note { position: absolute; left: 24px; top: 12px; }
+  .common-wall .wall-note { width: 17%; font-size: 21px; padding: 12px 10px 14px; }
+  .common-wall .wall-note.more { width: 7%; background: #fff; border: 2px dashed #b9c0d8; color: var(--muted); font-family: var(--sans); font-size: 26px; font-weight: 700; }
+  .common-scene .team { width: 620px; height: 238px; margin-top: -76px; position: relative; }
+  /* Mets les mains dedans : trois verbes, puis les compétences qu'on a déjà. */
+  .hands-on { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 18px; margin-top: 6px; counter-reset: hands-on; font-size: 30px; font-weight: 700; line-height: 1.2; }
+  .hands-on li { counter-increment: hands-on; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; }
+  .hands-on li::before { content: counter(hands-on); grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--highlight); border: 2px solid var(--ink); font-size: 20px; }
+  .hands-on small { font-size: 19px; font-weight: 400; color: var(--muted); }
+  .known-skills { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .known-skills .chips { margin-top: 0; }
 
   @media (prefers-reduced-motion: reduce) {
     #inventory *, #inventory .slots li { animation: none !important; transition: none; }
@@ -1503,13 +1542,114 @@
       <li class="next-card more" aria-label="Et bien d'autres"><i></i><i></i><i></i></li>
     </ul>
     <aside class="notes">
-      <p>Pour finir, des pistes à explorer quand les bases sont en place. Il y en a bien d'autres : ces outils bougent tous les mois.</p>
+      <p>Des pistes à explorer quand les bases sont en place. Il y en a bien d'autres : ces outils bougent tous les mois.</p>
       <p>Les sous-agents. Un agent peut en appeler d'autres : vois-les comme d'autres collègues, équipés comme lui, chacun avec son propre bureau. Il leur confie une part du travail et ne garde que leur synthèse. Et un sous-agent part d'un bureau vide : c'est un regard neuf, idéal pour relire.</p>
       <p>Le bon modèle. Certains modèles sont plus intelligents, d'autres plus rapides et moins chers. Et beaucoup ont un réglage d'effort : plus il réfléchit, meilleure est la réponse sur un sujet difficile, mais plus elle est lente et coûteuse. Les noms changent vite : ceux de la slide sont des exemples.</p>
       <p>Tes propres skills. En partie 1, tu as utilisé ceux de l'entreprise. Ta procédure de compte rendu, celle qu'on a sortie de ton AGENTS.md, peut devenir ton skill : écrite une fois, chargée seulement quand il en a besoin.</p>
       <p>De nouveaux outils. Sa télécommande s'étend : des connecteurs, souvent appelés MCP, lui donnent accès à Jira, Figma, ou aux outils internes de ton entreprise. Toujours avec tes droits, et si tu l'autorises.</p>
       <p>Plusieurs sessions en parallèle. Une session par sujet, chacune avec son cycle. Les outils donnent à chacune sa propre copie du projet, pour qu'elles ne se marchent pas dessus.</p>
       <p>Les automatisations. Un agent peut travailler sans que tu sois là : préparer le compte rendu chaque lundi, faire une veille, avancer une tâche en arrière-plan. Tu te souviens de la « ferme d'agents » sur LinkedIn ? Voilà ce qu'il y a derrière : les mêmes bases, appliquées en continu.</p>
+    </aside>
+  </section>
+
+  <section class="slide" aria-label="Formule d'une IA performante">
+    <h2>Formule d'une IA performante</h2>
+    <div class="data-equation">
+      <div class="eq-card">
+        <img class="eq-art" src="assets/mascot/01-llm.svg" alt="La tête du collègue IA, avec une bulle de parole.">
+        <b>L'agent</b><span>Apporte l'intelligence</span>
+      </div>
+      <span class="eq-sign">×</span>
+      <div class="eq-card">
+        <span class="eq-art eq-docs"><span>📄 Entretiens</span><span>📄 CR du 3 mars</span><span>📄 Décisions</span><span>📄 Sources</span></span>
+        <b>Toi</b><span>Le seul à pouvoir fournir la donnée</span>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>Son efficacité dépend de deux choses : l'agent, et la donnée qu'il a à disposition.</p>
+      <p>L'agent apporte l'intelligence : il raisonne, rédige, synthétise. Mais il ne sait que ce qu'on lui donne.</p>
+      <p>La donnée de ton projet, tes entretiens, tes décisions, le contexte de ton équipe : le seul à pouvoir la fournir, c'est toi. Sans elle, même le meilleur modèle comble avec des généralités. C'est l'onboarding de la partie 2.</p>
+    </aside>
+  </section>
+
+  <section class="slide" aria-label="Un coût d'entrée, vite rattrapé">
+    <h2>Un coût d'entrée, vite rattrapé</h2>
+    <div class="project-rooms">
+      <figure class="project-room">
+        <div class="session-room">
+          <img class="room" src="assets/decor/session-room-empty.svg" alt="La pièce de session du premier projet.">
+          <span class="wall-note" style="--x: 32%; --y: 8%; --r: -3deg">Sois concis</span>
+          <span class="wall-note" style="--x: 58%; --y: 6%; --r: 2deg">Format de mes slides</span>
+          <span class="wall-note" style="--x: 34%; --y: 30%; --r: 1.5deg">Contexte de l'équipe</span>
+          <span class="wall-note" style="--x: 60%; --y: 28%; --r: -2deg">Sujet : stocks</span>
+          <img class="who" src="assets/mascot/07-onboard.svg" alt="Le collègue en tenue de l'entreprise regarde la pile de documents du projet.">
+        </div>
+        <figcaption><b>Premier projet</b>Tu écris tout.</figcaption>
+      </figure>
+      <span class="rooms-arrow" aria-hidden="true">→</span>
+      <figure class="project-room">
+        <div class="session-room">
+          <img class="room" src="assets/decor/session-room-empty.svg" alt="La pièce de session du projet suivant.">
+          <span class="wall-note kept" style="--x: 32%; --y: 8%; --r: -3deg">Sois concis</span>
+          <span class="wall-note kept" style="--x: 58%; --y: 6%; --r: 2deg">Format de mes slides</span>
+          <span class="wall-note kept" style="--x: 34%; --y: 30%; --r: 1.5deg">Contexte de l'équipe</span>
+          <span class="wall-note" style="--x: 60%; --y: 28%; --r: -2deg">Sujet : livraisons</span>
+          <img class="who" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise lève le pouce.">
+        </div>
+        <figcaption><b>Projet suivant</b>Seul le sujet est neuf.</figcaption>
+      </figure>
+    </div>
+    <aside class="notes">
+      <p>Fournir la donnée a un coût : c'est le coût d'entrée.</p>
+      <p>Souviens-toi de la pièce de session. Sur ton premier projet, le mur est vide : tu y mets tout. Ta façon de travailler, être concis, le format de tes slides. Le contexte de ton équipe. Et ton sujet. Les premiers jours, ça prend du temps, mais c'est vite rattrapé : une fois écrit, chaque session repart de là, sans que tu aies à le redire.</p>
+      <p>Sur le projet suivant, le mur est déjà presque plein. Tes préférences sont dans ton AGENTS.md, le format de tes slides dans ton skill, et le contexte de l'équipe, tu le reprends du projet précédent.</p>
+      <p>Il ne reste que le nouveau sujet : la donnée que toi seul peux lui fournir. C'est là que va ton temps.</p>
+    </aside>
+  </section>
+
+  <section class="slide" aria-label="La priorité : la connaissance commune">
+    <h2>La priorité : la connaissance commune</h2>
+    <figure class="common-scene">
+      <div class="common-wall">
+        <p class="side-note">Le mur de toute l'équipe</p>
+        <span class="wall-note" style="--x: 4%; --y: 24%; --r: -3deg">Glossaire</span>
+        <span class="wall-note" style="--x: 22%; --y: 44%; --r: 2deg">Décisions et leur pourquoi</span>
+        <span class="wall-note" style="--x: 41%; --y: 20%; --r: -1.5deg">Discovery stocks</span>
+        <span class="wall-note" style="--x: 60%; --y: 44%; --r: 2.5deg">Skills de l'équipe</span>
+        <span class="wall-note" style="--x: 78%; --y: 22%; --r: -2deg">Retours utilisateurs</span>
+        <span class="wall-note more" style="--x: 85%; --y: 56%; --r: 4deg" aria-label="Et d'autres à venir">+</span>
+      </div>
+      <img class="team" src="assets/mascot/10-team-hello.svg" alt="Quatre collègues équipés, côte à côte, devant le mur commun.">
+    </figure>
+    <aside class="notes">
+      <p>Jusqu'ici, on a parlé de ton mur à toi. Passons à l'échelle de l'équipe, et de l'entreprise.</p>
+      <p>Chaque chose écrite par l'un sert à tous : le glossaire, les décisions et leur pourquoi, ta discovery, les skills de l'équipe, les retours utilisateurs. Chaque session de chaque collègue repart de là. L'agent des devs peut lire ta discovery, le tien peut lire leurs choix d'architecture.</p>
+      <p>Plus ce mur commun s'enrichit, plus l'IA devient pertinente, pour tout le monde, et au fil du temps. C'est un écosystème : chacun y contribue, chacun en profite.</p>
+      <p>Souviens-toi de la formule : l'agent, et la donnée. Les modèles progressent sans toi. La donnée, elle, ne progresse que si vous l'écrivez et la partagez. Si tu veux être performant avec l'IA, c'est la priorité : faire monter la connaissance commune, avant de courir après le dernier modèle.</p>
+    </aside>
+  </section>
+
+  <section class="slide with-mascot" aria-label="Mets les mains dedans">
+    <img class="mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
+    <div class="stack">
+      <h2>Mets les mains dedans</h2>
+      <ol class="hands-on">
+        <li>Expérimente<small>Sur tes vrais sujets, pour te faire ta propre expérience.</small></li>
+        <li>Jauge-le<small>Ce qu'il fait bien, là où il se trompe.</small></li>
+        <li>Forme-le<small>À ta façon.</small></li>
+      </ol>
+      <div class="known-skills">
+        <p class="side-note">Tu sais déjà le faire, en partie</p>
+        <span class="chips example"><span class="chip">Relationnel</span><span class="chip">Pédagogie</span></span>
+        <p class="hint">Comme avec un collègue humain.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>Tu as les bases. La suite, c'est à toi de la construire, en mettant les mains dedans.</p>
+      <p>Expérimente, sur tes vrais sujets. Cette présentation te donne un point de départ ; c'est en l'utilisant que tu te feras ta propre expérience, et que tu sauras ce qu'il vaut pour toi.</p>
+      <p>Jauge-le. Observe son comportement : ce qu'il fait bien, là où il se trompe, comment il réagit à une demande floue ou quand tu le contredis. Tu sauras quoi lui confier, et quoi vérifier de près.</p>
+      <p>Forme-le comme tu le souhaites. Un travers que tu repères devient une consigne ; une procédure que tu répètes devient un skill.</p>
+      <p>Et si tu le considères vraiment comme un collègue, tu as déjà, au moins en partie, les compétences pour le former : le relationnel, la pédagogie. Expliquer le contexte, dire ce que tu attends, corriger sans tout refaire toi-même : tu le fais déjà avec un humain.</p>
     </aside>
   </section>
 

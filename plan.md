@@ -96,6 +96,10 @@ D'abord une seule slide de constats, sans parade intercalée : les quatre traver
 
 - **Bravo** : slide à fond jaune, comme les étapes ; le fil d'Ariane montre les trois étapes faites. Le collègue applaudit : « Ton IA est équipée, onboardée et bien éduquée. »
 - **Pour aller plus loin** : six pistes en tuiles, puis « … » : les sous-agents, le bon modèle (intelligence, effort de réflexion), tes propres skills, de nouveaux outils (MCP), des sessions en parallèle, les automatisations (écho à la « ferme d'agents » de LinkedIn).
+- **Formule d'une IA performante** : son efficacité dépend de l'agent et de la donnée. L'agent apporte l'intelligence ; la donnée, seul toi peux la fournir.
+- **Un coût d'entrée, vite rattrapé** : la pièce de session de la partie 2, deux fois. Au premier projet, tu remplis le mur : sois concis, format de mes slides, contexte de l'équipe, sujet. Au projet suivant, les trois premiers post-its sont déjà là (AGENTS.md, skill, projet précédent) ; seul le sujet est neuf.
+- **La priorité : la connaissance commune** : un mur partagé, toute l'équipe de collègues devant. Post-its : glossaire, décisions et leur pourquoi, discovery, skills de l'équipe, retours utilisateurs, et un « + » en pointillés. Ce que l'un écrit sert à toutes les sessions de tous ; plus le mur s'enrichit, plus l'IA est pertinente. Les modèles progressent sans nous, la donnée seulement si on l'écrit et la partage.
+- **Mets les mains dedans** : une fois les bases en place, expérimente sur tes vrais sujets, jauge-le, forme-le à ta façon. Le considérer comme un collègue, c'est déjà avoir une partie des compétences pour le former : le relationnel, la pédagogie, comme avec un humain.
 - **À toi de jouer** : toute l'équipe de collègues dit bonjour. L'équipe dit « Merci ! » dans une bulle ; dessous, « À toi de jouer. » et « Des questions ? » Les deux réflexes (pas un moteur de recherche, partager en équipe) passent dans les notes.
 
 ## Écarté
