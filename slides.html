@@ -43,7 +43,7 @@
   html, body { height: 100%; overflow: hidden; background: #fff; color: var(--ink); font-family: var(--sans); }
 
   /* Scène fixe en 1280x720, mise à l'échelle par le script. */
-  #stage { position: absolute; width: 1280px; height: 720px; transform-origin: 0 0; }
+  #stage { position: absolute; width: 1280px; height: 720px; top: 50%; left: 50%; }
 
   /* Logo en pied de page (grand en haut à gauche sur la page de titre). */
   #stage::after { content: ""; position: absolute; left: 72px; bottom: 16px; width: 260px; height: 35px; background: url("assets/maxime-signature-horizontal-couleur.svg") left center / contain no-repeat; }
@@ -76,7 +76,7 @@
 
   #counter { position: absolute; right: 72px; bottom: 24px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
   #stage:has(.title.active) #counter { color: var(--ink); }
-  #progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--brand); transition: width .2s; }
+  #progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--brand); transition: width .2s; }
 
   .slide { position: absolute; inset: 0; padding: 100px 72px 60px; display: none; flex-direction: column; gap: 24px; }
   .slide.active { display: flex; animation: appear .18s ease-out; }
@@ -359,13 +359,46 @@
   .gear li:nth-child(odd) img { rotate: -1.5deg; }
   .gear li:nth-child(even) img { rotate: 1.2deg; translate: 0 10px; }
 
-  /* Notes de l'orateur : cachées par défaut, la touche N les affiche à droite de la slide. */
+  /* La scène garde son format en salle. En lecture, les notes prennent le relais sur petit écran. */
+  body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; }
+  button { font: inherit; color: var(--brand); font-weight: 600; background: none; border: 0; border-radius: 10px; min-height: 44px; padding: 0 12px; cursor: pointer; }
+  button:hover:not(:disabled) { background: var(--tint); }
+  button:disabled { opacity: .4; cursor: default; }
+  button kbd { font: inherit; font-size: 13px; border: 1px solid var(--line); padding: 2px 6px; border-radius: 5px; margin-left: 4px; }
+  .reader-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px clamp(8px, 3vw, 48px); font-size: 15px; }
+  #toolbar { border-bottom: 1px solid var(--line); }
+  #navigation { border-top: 1px solid var(--line); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  #next:not(:disabled) { color: var(--ink); background: var(--highlight); padding: 0 18px; }
+  #position { color: var(--muted); font-variant-numeric: tabular-nums; }
+  #reader { display: grid; grid-template-columns: minmax(0, 1fr) clamp(350px, 38vw, 680px); grid-template-rows: auto minmax(0, 1fr); }
+  #viewport { position: relative; overflow: hidden; grid-row: 1 / -1; }
+  #actions { border-bottom: 1px solid var(--line); padding: 4px 16px; }
   .slide aside.notes { display: none; }
-  #notes { display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 38vw; padding: 40px; align-items: center; background: #fff; }
-  body.notes-open #notes { display: flex; }
-  #notes-text { max-height: 100%; overflow-y: auto; border-left: 3px solid var(--brand); padding-left: 20px; font-size: 16px; line-height: 1.55; color: var(--ink); }
-  #notes-text p + p { margin-top: 12px; }
-  #notes-text .empty { color: var(--muted); }
+  #notes { padding: clamp(20px, 2.4vw, 40px); overflow-y: auto; overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; }
+  #notes-title { font-size: 25px; line-height: 1.2; margin-bottom: 18px; }
+  #notes-title::after { height: 5px; width: 48px; }
+  #notes-text p + p { margin-top: 14px; }
+  #notes a { color: var(--brand); text-underline-offset: 3px; }
+  body:has(#notes[hidden]) #reader { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  body:has(#notes[hidden]) #viewport { grid-row: 1; }
+  body:has(#notes[hidden]) #actions { justify-content: center; gap: 20px; border: 0; }
+  body.presenting, body.presenting #reader { display: block; height: 100%; }
+  .presenting #viewport { height: 100%; }
+  .presenting .reader-bar, .presenting #notes { display: none; }
+
+  @media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
+    #reader { display: block; overflow-y: auto; }
+    #viewport { width: 100%; aspect-ratio: 16 / 9; }
+    #notes { overflow: visible; }
+    #actions { padding: 3px 8px; }
+    body:has(#notes[hidden]):not(.presenting) #reader { display: grid; }
+    body:has(#notes[hidden]) #viewport { aspect-ratio: auto; }
+    .presenting #viewport { aspect-ratio: auto; }
+    .reader-bar { font-size: 14px; }
+    .reader-bar button { padding: 0 8px; }
+    button kbd { display: none; }
+    #next:not(:disabled) { padding: 0 12px; }
+  }
 
   /* Fichiers et arborescences : du texte brut, lu tel quel. */
   .files { font-family: var(--mono); font-size: 17px; line-height: 1.2; white-space: pre; text-align: left; background: var(--tint); border-radius: 12px; padding: 12px 20px; }
@@ -699,6 +732,12 @@
 </style>
 </head>
 <body>
+<header id="toolbar" class="reader-bar">
+  <strong>Prompt to market</strong>
+  <button id="present">Présenter <kbd>P</kbd></button>
+</header>
+<main id="reader">
+<div id="viewport">
 <div id="stage">
   <ol id="tracker" aria-label="Avancement"></ol>
   <div id="inventory" aria-label="Équipement du collègue">
@@ -718,12 +757,17 @@
   </div>
 
   <!-- Ouverture -->
-  <section class="slide title" aria-label="Titre">
+  <section class="slide title" aria-label="L’IA, ton nouveau collègue">
     <p class="eyebrow">L'IA, ton nouveau collègue</p>
     <h1>Prompt to <span class="good-text">market</span></h1>
     <p class="lead">Comprendre l'IA pour mieux la maîtriser</p>
     <img class="team" src="assets/mascot/10-team-hello.svg" alt="" aria-hidden="true">
-    <p class="hint"><kbd>N</kbd> pour les notes · <kbd>F</kbd> pour le plein écran</p>
+    <p class="hint"><kbd>P</kbd> lecture / présentation · <kbd>F</kbd> plein écran</p>
+    <aside class="notes">
+      <p>Tu utilises déjà l’IA pour poser des questions. Comment lui confier une partie du travail de ton équipe ?</p>
+      <p>On va préparer ensemble la réunion de lundi, du premier message à la relecture de l’ordre du jour. Au passage, tu verras comment éviter de répéter les mêmes consignes à chaque conversation.</p>
+      <p>Utilise les flèches ou balaie la slide pour avancer. En salle, choisis <strong>Présenter</strong> ou appuie sur <strong>P</strong>. Pour revenir à la lecture, touche la slide ou appuie de nouveau sur <strong>P</strong>.</p>
+    </aside>
   </section>
 
   <!-- État des lieux : où en est-on vraiment, et ce qu'on entend autour. -->
@@ -1670,7 +1714,20 @@
   <div id="counter"></div>
 </div>
 <div id="progress"></div>
-<div id="notes" aria-live="polite"><div id="notes-text"></div></div>
+</div>
+  <div id="actions" class="reader-bar">
+    <button id="toggle-notes" aria-controls="notes" aria-expanded="true"><span>Masquer les notes</span> <kbd>N</kbd></button>
+  </div>
+  <aside id="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title" aria-live="polite"></h2>
+    <div id="notes-text"></div>
+  </aside>
+</main>
+<nav id="navigation" class="reader-bar" aria-label="Navigation">
+  <button id="previous">← Précédente</button>
+  <span id="position"></span>
+  <button id="next">Suivante →</button>
+</nav>
 
 <script>
   const EQUIPMENT = [
@@ -1767,17 +1824,18 @@
 
   const stepsOf = (slide) => [...slide.querySelectorAll(".step")];
 
-  // Same ratio as the width of #notes in the CSS.
-  const NOTES_WIDTH_RATIO = 0.38;
+  const reader = document.getElementById("reader");
+  const viewport = document.getElementById("viewport");
+  const notes = document.getElementById("notes");
+  const notesButton = document.getElementById("toggle-notes");
+  const previous = document.getElementById("previous");
+  const next = document.getElementById("next");
+  const isPresenting = () => document.body.classList.contains("presenting");
 
-  function fitStageToWindow() {
-    const isNotesOpen = document.body.classList.contains("notes-open");
-    const availableWidth = isNotesOpen ? window.innerWidth * (1 - NOTES_WIDTH_RATIO) : window.innerWidth;
-    const scale = Math.min(availableWidth / 1280, window.innerHeight / 720);
-    stage.style.transform = `scale(${scale})`;
-    stage.style.left = `${(availableWidth - 1280 * scale) / 2}px`;
-    stage.style.top = `${(window.innerHeight - 720 * scale) / 2}px`;
-  }
+  new ResizeObserver(() => {
+    const scale = Math.min(viewport.clientWidth / stage.offsetWidth, viewport.clientHeight / stage.offsetHeight);
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }).observe(viewport);
 
   function updateTracker(slide) {
     const section = Number(slide.dataset.section || 0);
@@ -1814,51 +1872,69 @@
     });
   }
 
-  function showNotesOf(slide) {
-    const notes = slide.querySelector("aside.notes");
-    notesText.innerHTML = notes ? notes.innerHTML : '<p class="empty">Pas de notes pour cette slide.</p>';
-  }
-
-  // ?notes in the URL keeps the notes open on reload or when sharing the link.
   function toggleNotes() {
-    const isOpen = document.body.classList.toggle("notes-open");
-    const url = new URL(location.href);
-    if (isOpen) url.searchParams.set("notes", ""); else url.searchParams.delete("notes");
-    history.replaceState(null, "", url);
-    fitStageToWindow();
+    if (isPresenting()) {
+      togglePresentation();
+      if (!notes.hidden) return;
+    }
+    notes.hidden = !notes.hidden;
+    notesButton.setAttribute("aria-expanded", String(!notes.hidden));
+    notesButton.querySelector("span").textContent = notes.hidden ? "Afficher les notes" : "Masquer les notes";
+    reader.scrollTop = 0;
   }
 
-  function showSlide(index, revealAllSteps) {
+  function togglePresentation() {
+    const presenting = document.body.classList.toggle("presenting");
+    showSlide(currentIndex, !presenting);
+  }
+
+  function showSlide(index, revealAllSteps = !isPresenting()) {
     currentIndex = index;
     slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
     stepsOf(slides[index]).forEach((step) => step.classList.toggle("shown", revealAllSteps));
     updateTracker(slides[index]);
     updateInventory(slides[index]);
     updateCycle(slides[index]);
-    showNotesOf(slides[index]);
+    document.getElementById("notes-title").textContent = slides[index].ariaLabel;
+    notesText.innerHTML = slides[index].querySelector("aside.notes").innerHTML;
+    reader.scrollTop = 0;
+    notes.scrollTop = 0;
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
     counter.textContent = `${index + 1} / ${slides.length}`;
+    document.getElementById("position").textContent = counter.textContent;
     progress.style.width = `${((index + 1) / slides.length) * 100}%`;
     history.replaceState(null, "", `#${index + 1}`);
   }
 
   function goForward() {
     const nextHiddenStep = stepsOf(slides[currentIndex]).find((step) => !step.classList.contains("shown"));
-    if (nextHiddenStep) return nextHiddenStep.classList.add("shown");
-    if (currentIndex < slides.length - 1) showSlide(currentIndex + 1, false);
+    if (isPresenting() && nextHiddenStep) return nextHiddenStep.classList.add("shown");
+    if (currentIndex < slides.length - 1) showSlide(currentIndex + 1);
   }
 
   function goBack() {
     const shownSteps = stepsOf(slides[currentIndex]).filter((step) => step.classList.contains("shown"));
-    if (shownSteps.length > 0) return shownSteps.at(-1).classList.remove("shown");
+    if (isPresenting() && shownSteps.length > 0) return shownSteps.at(-1).classList.remove("shown");
     if (currentIndex > 0) showSlide(currentIndex - 1, true);
   }
 
+  previous.addEventListener("click", goBack);
+  next.addEventListener("click", goForward);
+  notesButton.addEventListener("click", toggleNotes);
+  document.getElementById("present").addEventListener("click", togglePresentation);
+  viewport.addEventListener("click", (event) => {
+    if (isPresenting() && !event.target.closest("a") && !window.getSelection().toString()) togglePresentation();
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.target.closest("button, a") && [" ", "Enter"].includes(event.key)) return;
     if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) goForward();
     else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(event.key)) goBack();
-    else if (event.key === "Home") showSlide(0, false);
+    else if (event.key === "Home") showSlide(0);
     else if (event.key === "End") showSlide(slides.length - 1, true);
+    else if (event.key.toLowerCase() === "p" || (event.key === "Escape" && isPresenting())) togglePresentation();
     else if (event.key.toLowerCase() === "n") toggleNotes();
     else if (event.key.toLowerCase() === "f") {
       if (document.fullscreenElement) document.exitFullscreen();
@@ -1867,22 +1943,25 @@
     event.preventDefault();
   });
 
-  let swipeStartX = null;
-  document.addEventListener("touchstart", (event) => { swipeStartX = event.touches[0].clientX; });
-  document.addEventListener("touchend", (event) => {
-    if (swipeStartX === null) return;
-    const deltaX = event.changedTouches[0].clientX - swipeStartX;
-    swipeStartX = null;
-    if (Math.abs(deltaX) < 50) return;
+  let swipeStart;
+  viewport.addEventListener("touchstart", (event) => {
+    swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+  });
+  viewport.addEventListener("touchend", (event) => {
+    if (!swipeStart || window.visualViewport?.scale > 1) return;
+    const deltaX = event.changedTouches[0].clientX - swipeStart.clientX;
+    const deltaY = event.changedTouches[0].clientY - swipeStart.clientY;
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
     if (deltaX < 0) goForward(); else goBack();
   });
 
-  window.addEventListener("resize", fitStageToWindow);
-  document.body.classList.toggle("notes-open", new URLSearchParams(location.search).has("notes"));
-  fitStageToWindow();
+  function showLinkedSlide() {
+    const index = Number(location.hash.slice(1)) - 1;
+    showSlide(Number.isInteger(index) && slides[index] ? index : 0, true);
+  }
 
-  const slideFromHash = Number(location.hash.slice(1)) - 1;
-  showSlide(slideFromHash >= 0 && slideFromHash < slides.length ? slideFromHash : 0, slideFromHash > 0);
+  window.addEventListener("hashchange", showLinkedSlide);
+  showLinkedSlide();
 </script>
 </body>
 </html>

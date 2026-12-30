@@ -3,7 +3,7 @@
 > Premier jet déduit d'un retour d'expérience oral. À raffiner.
 > Les trois parties et la clôture ont une première version dans `slides.html`. Les anciennes slides « À reprendre » sont retirées : leur contenu est repris ci-dessous, ou abandonné (voir « Écarté »).
 > Repères : en haut à gauche, le fil d'Ariane des trois parties (L'équiper, L'onboarder, L'éduquer) montre où on en est.
-> Style : le minimum de texte sur la slide, puisque l'orateur parle. Ce qu'il dit va dans les notes de la slide (`<aside class="notes">`), que le public peut afficher avec la touche N en relisant la présentation.
+> Style : le minimum de texte sur la slide, puisque l'orateur parle. Ce qu'il dit va dans les notes de la slide (`<aside class="notes">`), visibles par défaut en lecture sur ordinateur et mobile.
 
 ## Fil rouge
 
@@ -28,7 +28,7 @@ Public : les Product Managers d'abord, et plus largement ceux qui ne sont pas po
 
 Promesse : « À la fin, tu sauras lancer un projet qui exploite vraiment l'IA, sur ton sujet de discovery. »
 
-Double usage : l'orateur commente devant la salle et vouvoie ; la présentation se relit ensuite seul, avec les notes (touche N), qui tutoient comme les slides.
+En lecture, les notes tutoient comme les slides. N les masque ou les affiche. En salle, P masque les commandes et les notes, et rétablit les étapes au clic. P ramène à la lecture. F commande le plein écran indépendamment du mode.
 
 Pas de méthode propre à un projet (PARA, ADR, YAGNI, Party Mode…) : on garde l'idée, sans le nom.
 
