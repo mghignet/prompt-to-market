@@ -62,9 +62,9 @@ Une slide par niveau : la solution, puis au clic ce qu'elle permet de faire en p
 
 Message : il est équipé, on l'onboarde en se mettant au travail avec lui. Le fil rouge est le cycle d'itération : une session, un objectif, une PR, puis une session neuve. À la fin, tu sais mener ta discovery avec lui, cycle après cycle.
 
-Repère visuel : en haut à droite, la mini-carte du cycle, comme l'inventaire de la partie 1. Sept étapes reliées, une flèche de retour en dessous ; l'étape en cours est en jaune, les étapes faites en bleu. Le cycle complet apparaît en grand, en anneau autour de la mascotte, à l'ouverture et à la fin de la partie.
+Repère visuel : l’anneau à gauche indique l’étape en cours. La PR est définie dès l’ouverture du cycle.
 
-Pas de slide rouge dans cette partie : c'est le chemin nominal, avec ses bons gestes. Les problèmes sont dans la partie 3. Le vocabulaire des devs (session, commit, PR, merge) est gardé et vulgarisé. Exemple fil rouge : écrire le brief de la discovery sur la gestion des stocks.
+Pas de slide rouge dans cette partie : c'est le chemin nominal, avec ses bons gestes. Les problèmes sont dans la partie 3. Le vocabulaire des devs (session, commit, PR, merge) est gardé et vulgarisé. Exemple fil rouge : préparer l’ordre du jour de lundi.
 
 - **Le cycle d'itération**, en anneau : ouvre une session, parle-lui de ton sujet, revois son plan, il exécute le plan, commit et PR, relis et commente, merge, puis session neuve.
 - **1. Ouvre une session** (il dit bonjour) : une conversation avec lui, dans ton harnais. Dans l’exemple, il repart des fichiers du projet. Certains outils peuvent aussi retrouver des échanges précédents. La toute première fois, un dépôt par projet, et la surcouche de l'entreprise s'y installe. Une session, un objectif.
@@ -72,11 +72,11 @@ Pas de slide rouge dans cette partie : c'est le chemin nominal, avec ses bons ge
 - **2 bis. Dis-lui ce qui fait foi** : sinon il met le cadrage de mars et l'atelier d'octobre au même niveau (context poisoning). Tu peux : « Retourne voir, ça a changé ».
 - **3. Demande-lui un plan, et revois-le** : avant d'écrire, il dit quels fichiers il va créer et ce qu'il y mettra. C'est le moment le moins cher pour corriger.
 - **4. Il exécute le plan** : brief, synthèses, PRD, avec les skills du framework, appelés par leur nom. Il écrit dans des fichiers du dépôt, pas dans la conversation.
-- **5. Commit et PR** : « Commite et ouvre une PR. » Le commit est une sauvegarde datée, la PR une proposition de modification que tu relis avant de l'accepter. Ce qui n'est pas commité est perdu.
+- **5. Commit et PR** : « Commite et ouvre une PR. » Le commit est une sauvegarde datée, la PR une proposition de modification que tu relis avant de l'accepter. Sans commit, l’équipe peut perdre le fil des changements. Il faut ensuite partager la version enregistrée.
 - **6. Relis et commente sur GitHub** : une maquette de PR (le fichier modifié, ton commentaire, sa réponse). Puis, dans ta session : « Prends en compte les commentaires de la PR. » Il corrige, nouveau commit, nouvelle relecture, jusqu'à satisfaction.
 - **7. Merge** : la modification entre dans le dépôt, pour l'équipe et pour sa prochaine session. Tu peux : reprendre trois semaines plus tard, « Où en est-on ? ».
 - **Puis, une session neuve** : la fenêtre de contexte comme un bureau de taille fixe, la compaction, le coût en tokens, le repère d'environ 25 % (une recommandation, pas une règle). Le dépôt se souvient : la session neuve relit ce qui est mergé.
-- **Cycle après cycle** : l'anneau complet ; brief, synthèses, PRD, la discovery grandit une PR à la fois. Tu peux t'arrêter là.
+- **Cycle après cycle** : l'anneau complet ; ordre du jour, compte rendu, suivi des actions, puis transposition aux synthèses d’entretiens. Tu peux t'arrêter là.
 
 ## 3. L'éduquer : les problèmes que tu vas croiser
 
