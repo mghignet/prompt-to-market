@@ -158,7 +158,7 @@ const SESSION = {
 const CHATTY = {
   file: "09-chatty.svg",
   label: "Bavard",
-  desc: "Le collègue en tenue de l'entreprise parle, l'index levé, à côté d'une immense bulle remplie de lignes qui n'en finit pas.",
+  desc: "Le collègue en tenue de l'entreprise parle, la main ouverte, à côté d'une immense bulle remplie de lignes qui n'en finit pas.",
 };
 const CHATTY_LEVEL = 6.81;
 const OVERDO = {
@@ -170,7 +170,7 @@ const OVERDO_LEVEL = 6.82;
 const OWN_WORDS = {
   file: "09-own-words.svg",
   label: "Ses mots à lui",
-  desc: "Le collègue en tenue de l'entreprise, une main sur la hanche et l'index levé, l'air sûr de lui, prononce un mot gribouillé qu'il vient d'inventer.",
+  desc: "Le collègue en tenue de l'entreprise, une main sur la hanche et l'autre ouverte, l'air sûr de lui, prononce un mot gribouillé qu'il vient d'inventer.",
 };
 const OWN_WORDS_LEVEL = 6.83;
 const PLEASER = {
@@ -321,12 +321,15 @@ const thumbsUp = ([x, y]) =>
   `<path d="M${x - 9} ${y}H${x + 9}M${x - 9} ${y + 8}H${x + 9}" fill="none" stroke-width="3"/>`;
 
 // Open palm with spread fingers; the palm is drawn last to hide the finger joints.
-const wavingHand = ([x, y]) =>
+const openHand = ([x, y]) =>
   [-36, -12, 12, 36]
     .map((angle) => `<rect x="${x - 5}" y="${y - 38}" width="10" height="30" rx="5" fill="${C.skin}" transform="rotate(${angle} ${x} ${y})"/>`)
     .join("") +
   `<rect x="${x - 5}" y="${y - 27}" width="10" height="20" rx="5" fill="${C.skin}" transform="rotate(-108 ${x} ${y})"/>` +
-  `<circle cx="${x}" cy="${y}" r="17" fill="${C.skin}"/>` +
+  `<circle cx="${x}" cy="${y}" r="17" fill="${C.skin}"/>`;
+
+const wavingHand = ([x, y]) =>
+  openHand([x, y]) +
   `<path d="M${x + 30} ${y - 30}Q${x + 38} ${y - 12} ${x + 30} ${y + 6}M${x + 42} ${y - 38}Q${x + 52} ${y - 12} ${x + 42} ${y + 14}" fill="none" stroke-width="4"/>`;
 
 const flyingRecipes = () =>
@@ -541,9 +544,8 @@ const pointingHand = ([x, y]) =>
   `<rect x="${x - 5}" y="${y}" width="10" height="26" rx="5" fill="${C.skin}"/>` +
   `<circle cx="${x}" cy="${y}" r="14" fill="${C.skin}"/>`;
 
-const raisedIndex = ([x, y]) =>
-  `<rect x="${x - 5}" y="${y - 34}" width="10" height="30" rx="5" fill="${C.skin}"/>` +
-  `<circle cx="${x}" cy="${y}" r="14" fill="${C.skin}"/>`;
+// An open hand, not a raised index: a single finger on a round fist reads as a middle finger.
+const explainingHand = ([x, y]) => `<g transform="rotate(18 ${x} ${y})">${openHand([x, y])}</g>`;
 
 // --- Bodies ------------------------------------------------------------------
 
@@ -619,7 +621,7 @@ const FRONT_ARMS = {
   },
   [CHATTY_LEVEL]: {
     left: { shoulder: LEFT_SHOULDER, control: [-84, 300], end: [-90, 350], hand: [-92, 360] },
-    right: { shoulder: RIGHT_SHOULDER, control: [120, 276], end: [112, 214], raisedIndex: [112, 206] },
+    right: { shoulder: RIGHT_SHOULDER, control: [122, 276], end: [118, 216], explaining: [120, 204] },
   },
   [OVERDO_LEVEL]: {
     left: { shoulder: LEFT_SHOULDER, control: [-24, 336], end: [74, 300], hand: [80, 298] },
@@ -627,7 +629,7 @@ const FRONT_ARMS = {
   },
   [OWN_WORDS_LEVEL]: {
     left: { shoulder: LEFT_SHOULDER, control: [-108, 292], end: [-58, 334], hand: [-56, 336] },
-    right: { shoulder: RIGHT_SHOULDER, control: [120, 276], end: [112, 214], raisedIndex: [112, 206] },
+    right: { shoulder: RIGHT_SHOULDER, control: [122, 276], end: [118, 216], explaining: [120, 204] },
   },
   [PLEASER_LEVEL]: {
     left: { shoulder: LEFT_SHOULDER, control: [-108, 296], end: [-100, 244], thumbsUp: [-100, 236] },
@@ -640,7 +642,7 @@ const drawHand = (arm) => {
   if (arm.thumbsUp) return thumbsUp(arm.thumbsUp);
   if (arm.waving) return wavingHand(arm.waving);
   if (arm.pointing) return pointingHand(arm.pointing);
-  if (arm.raisedIndex) return raisedIndex(arm.raisedIndex);
+  if (arm.explaining) return explainingHand(arm.explaining);
   if (arm.holdsRemote) return handHoldingRemote(arm.holdsRemote);
   if (arm.aimsRemote) return handAimingRemote(arm.aimsRemote);
   return hand(arm.hand);

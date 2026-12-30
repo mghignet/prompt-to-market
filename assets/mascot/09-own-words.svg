@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" role="img">
 <title>Le collègue IA — Ses mots à lui</title>
-<desc>Le collègue en tenue de l'entreprise, une main sur la hanche et l'index levé, l'air sûr de lui, prononce un mot gribouillé qu'il vient d'inventer.</desc>
+<desc>Le collègue en tenue de l'entreprise, une main sur la hanche et l'autre ouverte, l'air sûr de lui, prononce un mot gribouillé qu'il vient d'inventer.</desc>
 
 <g transform="translate(215 0)" stroke="#1F2544" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
   
@@ -17,10 +17,10 @@
     <path d="M-10 3Q-2 -7 10 -1" fill="none" stroke="#3643BA" stroke-width="3.5"/>
   </g>
   <path d="M-48 252Q-108 292 -58 334" fill="none" stroke="#1F2544" stroke-width="27"/><path d="M-48 252Q-108 292 -58 334" fill="none" stroke="#F6C9A8" stroke-width="17"/><path d="M-48 252L-76.3 270.9" fill="none" stroke="#1F2544" stroke-width="38"/><path d="M-48 252L-76.3 270.9" fill="none" stroke="#3643BA" stroke-width="29"/>
-  <path d="M48 252Q120 276 112 214" fill="none" stroke="#1F2544" stroke-width="27"/><path d="M48 252Q120 276 112 214" fill="none" stroke="#F6C9A8" stroke-width="17"/><path d="M48 252L80.3 262.8" fill="none" stroke="#1F2544" stroke-width="38"/><path d="M48 252L80.3 262.8" fill="none" stroke="#3643BA" stroke-width="29"/>
+  <path d="M48 252Q122 276 118 216" fill="none" stroke="#1F2544" stroke-width="27"/><path d="M48 252Q122 276 118 216" fill="none" stroke="#F6C9A8" stroke-width="17"/><path d="M48 252L80.3 262.5" fill="none" stroke="#1F2544" stroke-width="38"/><path d="M48 252L80.3 262.5" fill="none" stroke="#3643BA" stroke-width="29"/>
   
   <circle cx="-56" cy="336" r="14" fill="#F6C9A8"/>
-  <rect x="107" y="172" width="10" height="30" rx="5" fill="#F6C9A8"/><circle cx="112" cy="206" r="14" fill="#F6C9A8"/>
+  <g transform="rotate(18 120 204)"><rect x="115" y="166" width="10" height="30" rx="5" fill="#F6C9A8" transform="rotate(-36 120 204)"/><rect x="115" y="166" width="10" height="30" rx="5" fill="#F6C9A8" transform="rotate(-12 120 204)"/><rect x="115" y="166" width="10" height="30" rx="5" fill="#F6C9A8" transform="rotate(12 120 204)"/><rect x="115" y="166" width="10" height="30" rx="5" fill="#F6C9A8" transform="rotate(36 120 204)"/><rect x="115" y="177" width="10" height="20" rx="5" fill="#F6C9A8" transform="rotate(-108 120 204)"/><circle cx="120" cy="204" r="17" fill="#F6C9A8"/></g>
   
 <g transform="translate(0 144) rotate(6)">
   
