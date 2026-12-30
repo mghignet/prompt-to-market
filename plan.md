@@ -67,7 +67,7 @@ Repère visuel : en haut à droite, la mini-carte du cycle, comme l'inventaire d
 Pas de slide rouge dans cette partie : c'est le chemin nominal, avec ses bons gestes. Les problèmes sont dans la partie 3. Le vocabulaire des devs (session, commit, PR, merge) est gardé et vulgarisé. Exemple fil rouge : écrire le brief de la discovery sur la gestion des stocks.
 
 - **Le cycle d'itération**, en anneau : ouvre une session, parle-lui de ton sujet, revois son plan, il exécute le plan, commit et PR, relis et commente, merge, puis session neuve.
-- **1. Ouvre une session** (il dit bonjour) : une conversation avec lui, dans ton harnais. Il arrive frais : il ne sait que ce qui est écrit dans le dépôt. La toute première fois, un dépôt par projet, et la surcouche de l'entreprise s'y installe. Une session, un objectif.
+- **1. Ouvre une session** (il dit bonjour) : une conversation avec lui, dans ton harnais. Dans l’exemple, il repart des fichiers du projet. Certains outils peuvent aussi retrouver des échanges précédents. La toute première fois, un dépôt par projet, et la surcouche de l'entreprise s'y installe. Une session, un objectif.
 - **2. Parle-lui de ton sujet**, le plus précisément possible : il ne sait rien de ton métier tant que tu ne le lui donnes pas, ou ne lui dis pas où chercher. Documents, verbatims, comptes rendus, liens Miro et Drive ; en vocal, tu en dis plus, plus vite.
 - **2 bis. Dis-lui ce qui fait foi** : sinon il met le cadrage de mars et l'atelier d'octobre au même niveau (context poisoning). Tu peux : « Retourne voir, ça a changé ».
 - **3. Demande-lui un plan, et revois-le** : avant d'écrire, il dit quels fichiers il va créer et ce qu'il y mettra. C'est le moment le moins cher pour corriger.
