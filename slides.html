@@ -260,10 +260,10 @@
   .slide:has(.tools.shown) .mascot-swap > .pilot-mascot { opacity: 1; }
 
   /* Les outils prennent la place de la phrase et des exemples : la slide reste légère et rien ne bouge autour. */
-  .swap { display: grid; }
-  .swap > * { grid-area: 1 / 1; align-self: start; }
+  .swap { display: grid; gap: 24px; }
+  .presenting .swap > * { grid-area: 1 / 1; align-self: start; }
   .swap-intro { display: flex; flex-direction: column; gap: 16px; transition: opacity .25s ease; }
-  .slide:has(.tools.shown) .swap-intro { opacity: 0; }
+  .presenting .slide:has(.tools.shown) .swap-intro { opacity: 0; }
 
   /* Ses outils : les logos arrivent un par un, comme captés par la télécommande. Logos : Simple Icons (CC0). */
   .tool-groups { display: flex; gap: 24px; align-items: flex-end; margin-top: 32px; }
@@ -276,7 +276,7 @@
   .browser-bar { display: flex; gap: 4px; align-items: center; padding: 0 8px; background: var(--tint); border-bottom: 1.5px solid var(--line); }
   .browser-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
   .browser-page { display: grid; place-items: center; font-size: 18px; font-weight: 700; letter-spacing: -.02em; color: #ff6e14; }
-  .tools.shown :is(.tool-icons li, .browser) { animation: tool-in .45s ease-out calc(var(--i) * .1s) both; }
+  .presenting .tools.shown :is(.tool-icons li, .browser) { animation: tool-in .45s ease-out calc(var(--i) * .1s) both; }
   @keyframes tool-in { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.12); } 100% { transform: scale(1); } }
 
   /* Chaque problème a sa slide, sans titre : la mascotte embêtée en grand au centre, le problème en dessous, la slide teintée de rouge. */
@@ -1127,7 +1127,7 @@
       <li><img src="assets/mascot/02-harness.svg" alt="Le collègue a un corps et appuie sur le bouton de sa télécommande."><span class="term">Corps (Harnais)</span><span class="gear-unlock"><span>Agir dans tes outils</span></span></li>
       <li><img src="assets/mascot/03-storage.svg" alt="Le collègue enfonce une disquette Git dans son crâne."><span class="term">Mémoire</span><span class="gear-unlock"><span>Prototyper, Vibe coder</span></span></li>
       <li><img src="assets/mascot/05-framework.svg" alt="Le collègue lit un gros manuel, la fiche glissée dedans comme marque-page."><span class="term">Skills</span><span class="gear-unlock"><span>Travailler avec méthode</span></span></li>
-      <li><img src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise lève le pouce."><span class="term">Règles de l’entreprise</span><span class="gear-unlock"><span>Livrer comme l'équipe</span></span></li>
+      <li><img src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise lève le pouce."><span class="term">Règles d’équipe</span><span class="gear-unlock"><span>Livrer comme l'équipe</span></span></li>
     </ol>
     <aside class="notes">
       <p>Récapitulons : chaque couche répond à la limite de la précédente, et te permet d'en faire plus. Poser des questions, puis agir dans tes outils, vibe coder, travailler avec méthode, et enfin livrer comme l'équipe.</p>
