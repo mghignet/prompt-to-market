@@ -26,7 +26,7 @@ Ouverture : le collègue dit bonjour. Clôture : toute l'équipe de collègues d
 
 Public : les Product Managers d'abord, et plus largement ceux qui ne sont pas pointus en tech. Ils utilisent déjà l'IA, mais pour poser des questions. Durée : environ 60 minutes, questions incluses.
 
-Promesse : « À la fin, tu sauras lancer un projet qui exploite vraiment l'IA, sur ton sujet de discovery. »
+Promesse du guide — Comprendre les bases de l’IA pour savoir quelle première tâche lui confier dès demain sur ton projet et comment vérifier son travail.
 
 En lecture, les notes tutoient comme les slides. N les masque ou les affiche. En salle, P masque les commandes et les notes, et rétablit les étapes au clic. P ramène à la lecture. F commande le plein écran indépendamment du mode. Le sommaire reprend les sujets marqués par `data-topic` dans les slides et suit leur numérotation. « Copier le lien » partage la slide affichée.
 
@@ -34,12 +34,11 @@ Pas de méthode propre à un projet (PARA, ADR, YAGNI, Party Mode…) : on garde
 
 ## Intro. Ton nouveau collègue
 
-- Titre : « L'IA, ton nouveau collègue. Tu t'en sers déjà. Pas encore à pleine puissance. »
-- Mains levées : qui a utilisé une IA cette semaine ? Pour autre chose que poser une question ? La salle constate l'écart elle-même.
-- La promesse, seule sur sa slide, puis pourquoi maintenant : les devs ont pris le virage, le produit en est encore à la question-réponse.
-- Le collègue dit bonjour : un nouveau collaborateur qui rejoint ton équipe (il servira l'entreprise une fois équipé), il est brillant, on lui parle comme à un humain (exemple avant/après d'une demande).
-- Le collègue pensif : il arrive les mains vides, il faut l'équiper, l'onboarder et l'éduquer pour en tirer le meilleur.
-- Les trois étapes en frise, une par une : équiper, onboarder, éduquer. Tu peux t'arrêter après chaque étape.
+- « Prompt to market » — L’appli indique du stock, mais le rayon est vide. L’équipe lance une discovery pour comprendre pourquoi.
+- État des lieux — Les récits spectaculaires sur LinkedIn, les questions des PM et les pratiques très différentes des développeurs.
+- « Par où commencer ? » — Comprendre les bases pour savoir quoi essayer dès demain. Que dirais-tu à quelqu’un qui rejoint ta discovery ?
+- Le collègue dit bonjour. Avant/après sur la planification d’une discovery de deux semaines à partir des signalements des magasiniers.
+- Le collègue pensif arrive les mains vides. Les trois étapes pour travailler avec lui sont présentées ensemble sur la même slide.
 
 ## 1. L'équiper
 
@@ -64,19 +63,19 @@ Message : il est équipé, on l'onboarde en se mettant au travail avec lui. Le f
 
 Repère visuel : l’anneau à gauche indique l’étape en cours. La PR est définie dès l’ouverture du cycle.
 
-Pas de slide rouge dans cette partie : c'est le chemin nominal, avec ses bons gestes. Les problèmes sont dans la partie 3. Le vocabulaire des devs (session, commit, PR, merge) est gardé et vulgarisé. Exemple fil rouge : préparer l’ordre du jour de lundi.
+Pas de slide rouge dans cette partie : c'est le chemin nominal, avec ses bons gestes. Les problèmes sont dans la partie 3. Le vocabulaire des devs (session, commit, PR, merge) est gardé et vulgarisé. Dans la discovery sur les écarts de stock, on suit un cycle en détail. On prépare l’ordre du jour de la réunion de lundi pour choisir les premiers magasiniers à rencontrer.
 
 - **Le cycle d'itération**, en anneau : ouvre une session, parle-lui de ton sujet, revois son plan, il exécute le plan, commit et PR, relis et commente, merge, puis session neuve.
 - **1. Ouvre une session** (il dit bonjour) : une conversation avec lui, dans ton harnais. Dans l’exemple, il repart des fichiers du projet. Certains outils peuvent aussi retrouver des échanges précédents. La toute première fois, un dépôt par projet, et on y ajoute les règles de l’entreprise. Une session, un objectif.
 - **2. Parle-lui de ton sujet**, le plus précisément possible : il ne sait rien de ton métier tant que tu ne le lui donnes pas, ou ne lui dis pas où chercher. Documents, verbatims, comptes rendus, liens Miro et Drive ; en vocal, tu en dis plus, plus vite.
-- **2 bis. Dis-lui ce qui fait foi** : sinon il met le cadrage de mars et l'atelier d'octobre au même niveau (context poisoning). Tu peux : « Retourne voir, ça a changé ».
+- **2 bis. Dis-lui ce qui fait foi** : la liste de février et le compte rendu du 3 mars se contredisent sur la date des premiers entretiens. Le compte rendu fait foi.
 - **3. Demande-lui un plan, et revois-le** : avant d'écrire, il dit quels fichiers il va créer et ce qu'il y mettra. C'est le moment le moins cher pour corriger.
-- **4. Il exécute le plan** : brief, synthèses, PRD, avec les skills du framework, appelés par leur nom. Il écrit dans des fichiers du dépôt, pas dans la conversation.
+- **4. Il exécute le plan** : il écrit l’ordre du jour dans un fichier du projet que l’équipe pourra relire.
 - **5. Commit et PR** : « Commite et ouvre une PR. » Le commit est une sauvegarde datée, la PR une proposition de modification que tu relis avant de l'accepter. Sans commit, l’équipe peut perdre le fil des changements. Il faut ensuite partager la version enregistrée.
 - **6. Relis et commente sur GitHub** : une maquette de PR (le fichier modifié, ton commentaire, sa réponse). Puis, dans ta session : « Prends en compte les commentaires de la PR. » Il corrige, nouveau commit, nouvelle relecture, jusqu'à satisfaction.
-- **7. Merge** : la modification entre dans le dépôt, pour l'équipe et pour sa prochaine session. Tu peux : reprendre trois semaines plus tard, « Où en est-on ? ».
+- **7. Merge** : la modification entre dans le dépôt, pour l'équipe et pour sa prochaine session. Tu peux : reprendre quelques jours plus tard, « Où en est-on ? ».
 - **Puis, une session neuve** : la fenêtre de contexte comme un bureau de taille fixe, la compaction et les détails qu’elle peut faire perdre. Le dépôt se souvient : la session neuve relit ce qui est mergé.
-- **Cycle après cycle** : l'anneau complet ; ordre du jour, compte rendu, suivi des actions, puis transposition aux synthèses d’entretiens. Tu peux t'arrêter là.
+- **Cycle après cycle** : du guide d’entretien à la présentation des résultats. Après chaque entretien, l’agent met à jour les questions ouvertes et cite les extraits qui justifient ses constats.
 
 ## 3. L'éduquer : les problèmes que tu vas croiser
 
@@ -99,7 +98,7 @@ D'abord une seule slide de constats, sans parade intercalée : les quatre traver
 - **Formule d'une IA performante** : son efficacité dépend de l'agent et de la donnée. L'agent apporte l'intelligence ; la donnée, seul toi peux la fournir.
 - **Ce que tu réutilises d’un projet à l’autre** : la pièce de session de la partie 2, deux fois. Au premier projet, tu remplis le mur : sois concis, format de mes slides, contexte de l'équipe, sujet. Au projet suivant, les trois premiers post-its sont déjà là (AGENTS.md, skill, projet précédent) ; seul le sujet est neuf.
 - **La priorité : la connaissance commune** : un mur partagé, toute l'équipe de collègues devant. Post-its : glossaire, décisions et leur pourquoi, discovery, skills de l'équipe, retours utilisateurs, et un « + » en pointillés. Ce que l'un écrit sert à toutes les sessions de tous ; plus le mur s'enrichit, plus l'IA est pertinente. Le modèle n'apprend pas de nous : ses réponses progressent par la connaissance qu'on lui apporte, écrite et partagée.
-- **Mets les mains dedans** : une fois les bases en place, expérimente sur tes vrais sujets, jauge-le, forme-le à ta façon. Le considérer comme un collègue, c'est déjà avoir une partie des compétences pour le former : le relationnel, la pédagogie, comme avec un humain.
+- **Et toi, tu commences par quoi ?** — Sur un sujet en cours, demander un état des lieux à partir de notes d’entretien, vérifier les extraits et choisir la prochaine question à creuser.
 - **À toi de jouer** : l’équipe dit merci. Portrait, signature, métier et lien LinkedIn. Les conditions de partage et de réutilisation restent dans les notes.
 
 ## Écarté
