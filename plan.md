@@ -100,7 +100,7 @@ D'abord une seule slide de constats, sans parade intercalée : les quatre traver
 - **Ce que tu réutilises d’un projet à l’autre** : la pièce de session de la partie 2, deux fois. Au premier projet, tu remplis le mur : sois concis, format de mes slides, contexte de l'équipe, sujet. Au projet suivant, les trois premiers post-its sont déjà là (AGENTS.md, skill, projet précédent) ; seul le sujet est neuf.
 - **La priorité : la connaissance commune** : un mur partagé, toute l'équipe de collègues devant. Post-its : glossaire, décisions et leur pourquoi, discovery, skills de l'équipe, retours utilisateurs, et un « + » en pointillés. Ce que l'un écrit sert à toutes les sessions de tous ; plus le mur s'enrichit, plus l'IA est pertinente. Le modèle n'apprend pas de nous : ses réponses progressent par la connaissance qu'on lui apporte, écrite et partagée.
 - **Mets les mains dedans** : une fois les bases en place, expérimente sur tes vrais sujets, jauge-le, forme-le à ta façon. Le considérer comme un collègue, c'est déjà avoir une partie des compétences pour le former : le relationnel, la pédagogie, comme avec un humain.
-- **À toi de jouer** : toute l'équipe de collègues dit bonjour. L'équipe dit « Merci ! » dans une bulle ; dessous, « À toi de jouer. » et « Des questions ? » Les deux réflexes (pas un moteur de recherche, partager en équipe) passent dans les notes.
+- **À toi de jouer** : l’équipe dit merci. Portrait, signature, métier, lien LinkedIn et conditions de partage. Les notes précisent l’autorisation d’usage interne et les limites pour les prestations payantes.
 
 ## Écarté
 

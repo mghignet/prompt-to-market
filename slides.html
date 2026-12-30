@@ -665,14 +665,20 @@
   .unlock .files { margin-top: 6px; background: #fff; }
 
   /* Dernière slide : toute l'équipe dit bonjour, comme lui au début. */
-  .slide.finale { justify-content: center; align-items: center; text-align: center; gap: 22px; padding-top: 40px; }
-  .finale .team { width: 820px; height: 315px; }
+  #stage:has(.finale.active)::after { display: none; }
+  .slide.finale { align-items: flex-start; gap: 28px; padding-top: 66px; }
+  .finale .author { display: flex; align-items: center; gap: 32px; margin-bottom: 32px; }
+  .finale .portrait { width: 124px; height: 124px; border-radius: 50%; overflow: hidden; box-shadow: 5px 5px 0 var(--highlight); }
+  .portrait img { width: 155%; translate: -13% -6%; }
+  .finale .signature { width: 352px; }
   .finale h1 { font-size: 64px; }
-  /* Le « Merci » est dit par l'équipe, dans une bulle de BD. */
-  .team-scene { position: relative; }
-  .thanks-bubble { position: absolute; right: -70px; top: -18px; padding: 8px 26px 10px; background: #fff; border: 3px solid var(--ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--highlight); font-family: "Patrick Hand", cursive; font-size: 46px; line-height: 1; color: var(--brand); rotate: 6deg; }
+  .finale .lead { font-size: 25px; color: var(--ink); }
+  .finale a { font-size: 23px; color: var(--brand); font-weight: 600; text-underline-offset: 6px; }
+  .finale .reuse { margin-top: auto; margin-bottom: 12px; border-left: 7px solid var(--highlight); padding-left: 20px; font-size: 20px; line-height: 1.55; }
+  .team-scene { position: absolute; top: 236px; right: 52px; }
+  .finale .team { width: 603px; }
+  .thanks-bubble { position: absolute; right: 22px; top: -60px; padding: 8px 26px 10px; background: #fff; border: 3px solid var(--ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--highlight); font-family: "Patrick Hand", cursive; font-size: 46px; line-height: 1; color: var(--brand); rotate: 6deg; }
   .thanks-bubble::after { content: ""; position: absolute; left: 22px; bottom: -17px; width: 24px; height: 24px; background: #fff; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg) skew(12deg, 12deg); }
-  .finale .lead { font-size: 30px; }
   /* Pour aller plus loin : des pistes en tuiles, chacune avec un petit visuel. */
   .next-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 6px; }
   .next-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px 16px; background: var(--tint); border: 1.5px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.35; }
@@ -782,6 +788,7 @@
       <p>Tu utilises déjà l’IA pour poser des questions. Comment lui confier une partie du travail de ton équipe ?</p>
       <p>On va préparer ensemble la réunion de lundi, du premier message à la relecture de l’ordre du jour. Au passage, tu verras comment éviter de répéter les mêmes consignes à chaque conversation.</p>
       <p>Ouvre le <strong>sommaire</strong> pour retrouver un concept. Utilise les flèches ou balaie la slide pour avancer. En salle, choisis <strong>Présenter</strong> ou appuie sur <strong>P</strong>. Pour revenir à la lecture, touche la slide ou appuie de nouveau sur <strong>P</strong>.</p>
+      <p>Tu peux partager cette présentation gratuitement et l’utiliser en équipe. Les conditions figurent à la fin, sous « Auteur et réutilisation » dans le sommaire.</p>
     </aside>
   </section>
 
@@ -1708,17 +1715,26 @@
     </aside>
   </section>
 
-  <section class="slide finale" aria-label="À toi de jouer" data-topic="À toi de jouer">
+  <section class="slide finale" aria-label="À toi de jouer" data-topic="Auteur et réutilisation">
+    <div class="author">
+      <span class="portrait"><img src="assets/maxime-ghignet.jpeg" alt="Portrait de Maxime GHIGNET" loading="lazy"></span>
+      <img class="signature" src="assets/maxime-signature-horizontal-couleur.svg" alt="Maxime GHIGNET, MGH Consulting">
+    </div>
     <div class="team-scene">
       <img class="team" src="assets/mascot/10-team-hello.svg" alt="Quatre collègues équipés, côte à côte, nous font coucou de la main, chacun avec sa coiffure et ses baskets.">
       <span class="thanks-bubble">Merci&nbsp;!</span>
     </div>
     <h1>À toi de <span class="good-text">jouer</span>.</h1>
-    <p class="lead">Des questions&nbsp;?</p>
+    <p class="lead"><strong>Consultant indépendant · Produit &amp; Tech</strong><br>Des équipes plus autonomes,<br>des organisations plus efficaces.</p>
+    <a href="https://www.linkedin.com/in/mghignet/" target="_blank" rel="noopener">Me retrouver sur LinkedIn ↗</a>
+    <p class="reuse">Partage gratuit et réutilisation en interne autorisés<br>Prestations payantes avec mon accord préalable</p>
     <aside class="notes">
-      <p>Au début, il disait bonjour, les mains vides. Le voilà prêt, et il n'est plus seul : il a des collègues, équipés comme lui.</p>
-      <p>Deux réflexes pour démarrer. Ce n'est pas un moteur de recherche : plutôt que d'aller chercher toi-même, demande-lui comment faire, et fais-le faire. Et la courbe d'apprentissage est longue quand on est seul : partage tes pratiques, tes consignes, tes skills avec ton équipe.</p>
-      <p>À toi de jouer : présente-lui ton projet. Merci, et place aux questions.</p>
+      <p>Au début, il disait bonjour, les mains vides. Le voilà prêt, et il n’est plus seul. Présente-lui ton projet et partage avec ton équipe les consignes qui vous sont utiles.</p>
+      <p>Je suis <strong>Maxime GHIGNET</strong>, consultant indépendant. J’aide les équipes Produit &amp; Tech à gagner en autonomie et les organisations à travailler plus efficacement. L’IA est un des moyens d’y parvenir.</p>
+      <p>Une question ou un retour d’expérience ? <a href="https://www.linkedin.com/in/mghignet/" target="_blank" rel="noopener">Retrouve-moi sur LinkedIn ↗</a></p>
+      <p><strong>Partage et réutilisation</strong></p>
+      <p>Tu peux partager gratuitement cette présentation. Ton équipe peut aussi copier et présenter tout ou partie des slides en interne, en gardant la signature qui y figure.</p>
+      <p>La vente de ces supports et leur utilisation dans une prestation payante, même en partie, nécessitent mon accord préalable. Cela inclut les formations, les conférences et les missions de conseil facturées à un client.</p>
     </aside>
   </section>
 
