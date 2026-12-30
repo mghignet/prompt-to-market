@@ -367,6 +367,16 @@
   button kbd { font: inherit; font-size: 13px; border: 1px solid var(--line); padding: 2px 6px; border-radius: 5px; margin-left: 4px; }
   .reader-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px clamp(8px, 3vw, 48px); font-size: 15px; }
   #toolbar { border-bottom: 1px solid var(--line); }
+  #contents { position: fixed; inset: 0 auto 0 0; width: min(440px, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; color: var(--ink); }
+  #contents::backdrop { background: rgb(15 28 84 / .28); }
+  #contents header { position: sticky; top: 0; padding: 8px 12px 8px 20px; background: white; border-bottom: 1px solid var(--line); }
+  #contents h2 { font-size: 18px; }
+  #contents h2::after { display: none; }
+  #contents h3 { margin: 20px 20px 6px; font-size: 17px; }
+  #contents a { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 44px; padding: 9px 20px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; font-size: 15px; scroll-margin-top: 68px; }
+  #contents a span { color: var(--muted); font-size: 14px; }
+  #contents a:hover, #contents a[aria-current] { background: var(--tint); }
+  #contents a[aria-current] { box-shadow: inset 5px 0 var(--highlight); font-weight: 600; }
   #navigation { border-top: 1px solid var(--line); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   #next:not(:disabled) { color: var(--ink); background: var(--highlight); padding: 0 18px; }
   #position { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -733,9 +743,16 @@
 </head>
 <body>
 <header id="toolbar" class="reader-bar">
-  <strong>Prompt to market</strong>
+  <button id="open-contents" aria-haspopup="dialog">☰ &nbsp;Sommaire</button>
   <button id="present">Présenter <kbd>P</kbd></button>
 </header>
+<dialog id="contents" aria-labelledby="contents-title">
+  <header class="reader-bar">
+    <h2 id="contents-title">Sommaire</h2>
+    <form method="dialog"><button>Fermer &nbsp;✕</button></form>
+  </header>
+  <nav aria-label="Sommaire"></nav>
+</dialog>
 <main id="reader">
 <div id="viewport">
 <div id="stage">
@@ -757,7 +774,7 @@
   </div>
 
   <!-- Ouverture -->
-  <section class="slide title" aria-label="L’IA, ton nouveau collègue">
+  <section class="slide title" aria-label="L’IA, ton nouveau collègue" data-topic="Prompt to market">
     <p class="eyebrow">L'IA, ton nouveau collègue</p>
     <h1>Prompt to <span class="good-text">market</span></h1>
     <p class="lead">Comprendre l'IA pour mieux la maîtriser</p>
@@ -766,7 +783,7 @@
     <aside class="notes">
       <p>Tu utilises déjà l’IA pour poser des questions. Comment lui confier une partie du travail de ton équipe ?</p>
       <p>On va préparer ensemble la réunion de lundi, du premier message à la relecture de l’ordre du jour. Au passage, tu verras comment éviter de répéter les mêmes consignes à chaque conversation.</p>
-      <p>Utilise les flèches ou balaie la slide pour avancer. En salle, choisis <strong>Présenter</strong> ou appuie sur <strong>P</strong>. Pour revenir à la lecture, touche la slide ou appuie de nouveau sur <strong>P</strong>.</p>
+      <p>Ouvre le <strong>sommaire</strong> pour retrouver un concept. Utilise les flèches ou balaie la slide pour avancer. En salle, choisis <strong>Présenter</strong> ou appuie sur <strong>P</strong>. Pour revenir à la lecture, touche la slide ou appuie de nouveau sur <strong>P</strong>.</p>
     </aside>
   </section>
 
@@ -844,7 +861,7 @@
   </section>
 
   <!-- Le nouveau collègue -->
-  <section class="slide with-mascot" aria-label="Ton nouveau collègue">
+  <section class="slide with-mascot" aria-label="Ton nouveau collègue" data-topic="Formuler une demande utile">
     <img class="mascot" src="assets/mascot/00-hello.svg" alt="Le collègue IA, sans équipement, nous fait coucou de la main.">
     <div class="stack intro-example">
       <h2>Vois l'IA comme ton nouveau collègue</h2>
@@ -889,7 +906,7 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="1" aria-label="Le LLM">
+  <section class="slide with-mascot" data-section="1" data-gear="1" aria-label="Le LLM" data-topic="Le modèle de langage (LLM)">
     <img class="mascot head-only" src="assets/mascot/01-llm.svg" alt="Une tête seule qui parle, avec une bulle.">
     <div class="stack">
       <h2>À la base, il n'a qu'une tête</h2>
@@ -905,7 +922,7 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="1" aria-label="Le RAG">
+  <section class="slide with-mascot" data-section="1" data-gear="1" aria-label="Le RAG" data-topic="Interroger ses documents (RAG)">
     <img class="mascot head-only" src="assets/mascot/01-rag.svg" alt="Toujours une tête seule qui parle, avec une pile de documents à côté.">
     <div class="stack">
       <h2>Une petite évolution : le RAG</h2>
@@ -928,7 +945,7 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="2" aria-label="Le harnais">
+  <section class="slide with-mascot" data-section="1" data-gear="2" aria-label="Le harnais" data-topic="Donner des outils à un agent">
     <div class="mascot-swap">
       <img class="mascot" src="assets/mascot/02-harness.svg" alt="Le collègue a un corps et appuie sur le bouton de sa télécommande.">
       <img class="mascot pilot-mascot" src="assets/mascot/02-harness-pilot.svg" alt="Le collègue tend le bras et pointe sa télécommande vers ses outils, des ondes en sortent.">
@@ -978,7 +995,7 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="3" aria-label="La mémoire">
+  <section class="slide with-mascot" data-section="1" data-gear="3" aria-label="La mémoire" data-topic="Garder une mémoire du projet">
     <img class="mascot" src="assets/mascot/03-storage.svg" alt="Le collègue enfonce une disquette Git dans son crâne.">
     <div class="stack">
       <h2>Donne-lui une mémoire</h2>
@@ -1021,7 +1038,7 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="4" aria-label="Les skills">
+  <section class="slide with-mascot" data-section="1" data-gear="4" aria-label="Les skills" data-topic="Répéter une tâche avec un skill">
     <img class="mascot" src="assets/mascot/04-skills.svg" alt="Le collègue lit une fiche à cases cochées qu'il tient à deux mains.">
     <div class="stack">
       <h2>Donne-lui un guide : les skills</h2>
@@ -1046,7 +1063,7 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="5" aria-label="Le framework de skills">
+  <section class="slide with-mascot" data-section="1" data-gear="5" aria-label="Le framework de skills" data-topic="Organiser ses skills">
     <img class="mascot" src="assets/mascot/05-framework.svg" alt="Le collègue lit un gros manuel ouvert, la fiche glissée dedans comme marque-page.">
     <div class="stack">
       <h2>Les frameworks de skills</h2>
@@ -1071,7 +1088,7 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="6" aria-label="Le SDLC d'entreprise">
+  <section class="slide with-mascot" data-section="1" data-gear="6" aria-label="Le SDLC d'entreprise" data-topic="Appliquer les règles de l’entreprise">
     <img class="mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
     <div class="stack">
       <h2>Rends-le corporate avec la surcouche de ton entreprise</h2>
@@ -1112,7 +1129,7 @@
   </section>
 
   <!-- 2. L'onboarder : le cycle d'itération. data-cycle = étape en cours dans la mini-carte du cycle ; « loop » = la flèche de retour. -->
-  <section class="slide ring-slide" data-section="2" data-ring="overview" aria-label="Le cycle d'itération">
+  <section class="slide ring-slide" data-section="2" data-ring="overview" aria-label="Le cycle d'itération" data-topic="Travailler par étapes">
     <div class="ring-side figure">
       <div class="side-text">
         <p class="side-title">Le cycle d'itération</p>
@@ -1151,7 +1168,7 @@
     </aside>
   </section>
 
-  <section class="slide ring-slide" data-section="2" data-ring="2" aria-label="Parle-lui de ton sujet">
+  <section class="slide ring-slide" data-section="2" data-ring="2" aria-label="Parle-lui de ton sujet" data-topic="Donner le contexte du projet">
     <div class="ring-side">
       <p class="side-title">Donne-lui le contexte</p>
       <p class="lead">Parle-lui clairement, <strong>comme à un collègue</strong>.</p>
@@ -1180,7 +1197,7 @@
     </aside>
   </section>
 
-  <section class="slide ring-slide" data-section="2" data-ring="2" aria-label="Ce qui fait foi">
+  <section class="slide ring-slide" data-section="2" data-ring="2" aria-label="Ce qui fait foi" data-topic="Choisir ses sources de référence">
     <div class="ring-side">
       <p class="side-title">Dis-lui ce qui fait foi</p>
       <p class="lead">Sinon, un document périmé <strong>empoisonne ses réponses</strong> : c'est le <em>context poisoning</em>.</p>
@@ -1222,7 +1239,7 @@
     </aside>
   </section>
 
-  <section class="slide ring-slide" data-section="2" data-ring="5" aria-label="Commit et PR">
+  <section class="slide ring-slide" data-section="2" data-ring="5" aria-label="Commit et PR" data-topic="Faire relire son travail (PR)">
     <div class="ring-side">
       <p class="side-title">Il a fini ?</p>
       <p class="lead">Le café était bon ? ☕️<br />Commite et ouvre une PR.</p>
@@ -1262,7 +1279,7 @@
     </aside>
   </section>
 
-  <section class="slide ring-slide" data-section="2" data-ring="1" aria-label="Puis, une session neuve">
+  <section class="slide ring-slide" data-section="2" data-ring="1" aria-label="Puis, une session neuve" data-topic="La fenêtre de contexte">
     <div class="ring-side">
       <p class="side-title">Puis, une session neuve</p>
       <p class="lead">Mais au fait, pourquoi ?</p>
@@ -1305,7 +1322,7 @@
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="Ses quatre travers">
+  <section class="slide" data-section="3" aria-label="Ses quatre travers" data-topic="Repérer ses quatre travers">
     <h2>Ses travers, par défaut</h2>
     <ol class="bias-list">
       <li>
@@ -1369,7 +1386,7 @@
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="Dit dans la session, oublié à la suivante">
+  <section class="slide" data-section="3" aria-label="Dit dans la session, oublié à la suivante" data-topic="Pourquoi l’IA répète une erreur">
     <h2>Dit dans la session, oublié à la suivante</h2>
     <div class="session-pair">
       <figure class="session-day">
@@ -1406,7 +1423,7 @@
     </aside>
   </section>
 
-  <section class="slide solution-slide" data-section="3" aria-label="Solution : AGENTS.md">
+  <section class="slide solution-slide" data-section="3" aria-label="Solution : AGENTS.md" data-topic="Garder une consigne (AGENTS.md)">
     <div class="stack">
       <span class="solution-label">Solution</span>
       <h2>AGENTS.md</h2>
@@ -1473,7 +1490,7 @@
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="Ton AGENTS.md personnel">
+  <section class="slide" data-section="3" aria-label="Ton AGENTS.md personnel" data-topic="Définir ses préférences">
     <h2>Ton AGENTS.md : tes préférences</h2>
     <span class="chips"><span class="chips-label">Selon l'outil</span><span class="chip">AGENTS.md</span><span class="chip">CLAUDE.md</span><span class="chip">copilot-instructions.md</span></span>
     <div class="sheet-layout">
@@ -1496,7 +1513,7 @@
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="L'AGENTS.md du projet">
+  <section class="slide" data-section="3" aria-label="L'AGENTS.md du projet" data-topic="Partager les règles de l’équipe">
     <h2>AGENTS.md du projet : les règles de l'équipe</h2>
     <div class="sheet-layout">
       <div class="sheet"><b>AGENTS.md du projet</b><span class="heading">## Vocabulaire</span><span>Magasinier. Jamais opérateur,</span><span>agent ni préparateur.</span><span class="heading">## Organisation</span><span>Sources dans sources.md,</span><span>décisions dans decisions.md.</span><span class="heading">## Transcriptions de réunion</span><span>Mets à jour questions-ouvertes.md.</span><span>Jamais presentation.md :</span><span>je la mets à jour à la main.</span></div>
@@ -1550,7 +1567,7 @@
     </aside>
   </section>
 
-  <section class="slide" aria-label="Pour aller plus loin">
+  <section class="slide" aria-label="Pour aller plus loin" data-topic="Pour aller plus loin">
     <h2>Pour aller plus loin</h2>
     <ul class="next-steps">
       <li class="next-card">
@@ -1651,7 +1668,7 @@
     </aside>
   </section>
 
-  <section class="slide" aria-label="La priorité : la connaissance commune">
+  <section class="slide" aria-label="La priorité : la connaissance commune" data-topic="Partager les connaissances">
     <h2>La priorité : la connaissance commune</h2>
     <figure class="common-scene">
       <div class="common-wall">
@@ -1673,7 +1690,7 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" aria-label="Mets les mains dedans">
+  <section class="slide with-mascot" aria-label="Mets les mains dedans" data-topic="Expérimenter">
     <img class="mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
     <div class="stack">
       <h2>Mets les mains dedans</h2>
@@ -1697,7 +1714,7 @@
     </aside>
   </section>
 
-  <section class="slide finale" aria-label="À toi de jouer">
+  <section class="slide finale" aria-label="À toi de jouer" data-topic="À toi de jouer">
     <div class="team-scene">
       <img class="team" src="assets/mascot/10-team-hello.svg" alt="Quatre collègues équipés, côte à côte, nous font coucou de la main, chacun avec sa coiffure et ses baskets.">
       <span class="thanks-bubble">Merci&nbsp;!</span>
@@ -1717,6 +1734,7 @@
 </div>
   <div id="actions" class="reader-bar">
     <button id="toggle-notes" aria-controls="notes" aria-expanded="true"><span>Masquer les notes</span> <kbd>N</kbd></button>
+    <button id="copy-link" aria-live="polite">Copier le lien</button>
   </div>
   <aside id="notes" aria-labelledby="notes-title">
     <h2 id="notes-title" aria-live="polite"></h2>
@@ -1751,6 +1769,8 @@
   const progress = document.getElementById("progress");
   const notesText = document.getElementById("notes-text");
   const slides = [...document.querySelectorAll(".slide")];
+  const contents = document.getElementById("contents");
+  const copyLink = document.getElementById("copy-link");
 
   // Les slides du cycle montrent la même boucle : étapes passées, en cours, à venir. « overview » : aucune étape marquée ; « loop » : toutes faites, retour en jaune.
   const COMPACT_RING = { width: 560, height: 540, cx: 280, cy: 270, rx: 170, ry: 235, angles: [-90, -28, 10, 52, 128, 170, 208], arrowAngles: [-47, -9, 31, 90, 149, 189, 227] };
@@ -1819,6 +1839,26 @@
     item.innerHTML = `<span class="dot"></span><span>${label}</span>`;
     cycleSteps.append(item);
   });
+
+  function buildContents() {
+    const links = contents.querySelector("nav");
+    const groups = ["Pour commencer", ...SECTION_LABELS.map((label, i) => `${i + 1} · ${label}`), "Pour finir"];
+    slides.forEach((slide, index) => {
+      if (index === 0 || slide.classList.contains("chapter")) {
+        const heading = document.createElement("h3");
+        heading.innerHTML = `<span class="good-text">${groups[slide.dataset.section || 0]}</span>`;
+        links.append(heading);
+      }
+      if (!slide.dataset.topic) return;
+      const link = document.createElement("a");
+      link.href = `#${index + 1}`;
+      link.textContent = slide.dataset.topic;
+      const number = document.createElement("span");
+      number.textContent = index + 1;
+      link.append(number);
+      links.append(link);
+    });
+  }
 
   let currentIndex = 0;
 
@@ -1896,6 +1936,7 @@
     updateInventory(slides[index]);
     updateCycle(slides[index]);
     document.getElementById("notes-title").textContent = slides[index].ariaLabel;
+    copyLink.textContent = "Copier le lien";
     notesText.innerHTML = slides[index].querySelector("aside.notes").innerHTML;
     reader.scrollTop = 0;
     notes.scrollTop = 0;
@@ -1919,6 +1960,29 @@
     if (currentIndex > 0) showSlide(currentIndex - 1, true);
   }
 
+  buildContents();
+  document.getElementById("open-contents").addEventListener("click", () => {
+    contents.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    const link = contents.querySelector(`a[href="#${currentIndex + 1}"]`);
+    link?.setAttribute("aria-current", "page");
+    contents.showModal();
+    if (link) link.scrollIntoView({ block: "center" });
+    else contents.scrollTop = 0;
+  });
+  contents.addEventListener("click", (event) => {
+    if (event.target.closest("a") || event.clientX > contents.getBoundingClientRect().right) contents.close();
+  });
+
+  copyLink.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      copyLink.textContent = "Lien copié ✓";
+      setTimeout(() => { copyLink.textContent = "Copier le lien"; }, 1800);
+    } catch {
+      window.prompt("Copie le lien de cette slide", location.href);
+    }
+  });
+
   previous.addEventListener("click", goBack);
   next.addEventListener("click", goForward);
   notesButton.addEventListener("click", toggleNotes);
@@ -1928,7 +1992,7 @@
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (contents.open || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.target.closest("button, a") && [" ", "Enter"].includes(event.key)) return;
     if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) goForward();
     else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(event.key)) goBack();

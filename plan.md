@@ -28,7 +28,7 @@ Public : les Product Managers d'abord, et plus largement ceux qui ne sont pas po
 
 Promesse : « À la fin, tu sauras lancer un projet qui exploite vraiment l'IA, sur ton sujet de discovery. »
 
-En lecture, les notes tutoient comme les slides. N les masque ou les affiche. En salle, P masque les commandes et les notes, et rétablit les étapes au clic. P ramène à la lecture. F commande le plein écran indépendamment du mode.
+En lecture, les notes tutoient comme les slides. N les masque ou les affiche. En salle, P masque les commandes et les notes, et rétablit les étapes au clic. P ramène à la lecture. F commande le plein écran indépendamment du mode. Le sommaire reprend les sujets marqués par `data-topic` dans les slides et suit leur numérotation. « Copier le lien » partage la slide affichée.
 
 Pas de méthode propre à un projet (PARA, ADR, YAGNI, Party Mode…) : on garde l'idée, sans le nom.
 
