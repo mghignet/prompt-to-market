@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'IA, ton nouveau collègue</title>
+<title>Prompt to market — L’IA, ton nouveau collègue</title>
+<meta name="description" content="Comment donner du contexte à un agent IA, relire son travail et partager les consignes utiles à ton équipe. Une présentation de Maxime GHIGNET.">
+<meta name="author" content="Maxime GHIGNET">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://mghignet.github.io/prompt-to-market/">
+<meta property="og:title" content="Prompt to market — L’IA, ton nouveau collègue">
+<meta property="og:description" content="Comment donner du contexte à un agent IA, relire son travail et partager les consignes utiles à ton équipe. Une présentation de Maxime GHIGNET.">
+<meta property="og:image" content="https://mghignet.github.io/prompt-to-market/assets/prompt-to-market.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Prompt to market, L’IA, ton nouveau collègue. La mascotte équipée lève le pouce à côté de la signature de Maxime GHIGNET.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>
   const themeFromUrl = new URLSearchParams(location.search).get("theme");
   if (themeFromUrl) document.documentElement.dataset.theme = themeFromUrl;
@@ -43,7 +56,7 @@
   html, body { height: 100%; overflow: hidden; background: #fff; color: var(--ink); font-family: var(--sans); }
 
   /* Scène fixe en 1280x720, mise à l'échelle par le script. */
-  #stage { position: absolute; width: 1280px; height: 720px; transform-origin: 0 0; }
+  #stage { position: absolute; width: 1280px; height: 720px; top: 50%; left: 50%; }
 
   /* Logo en pied de page (grand en haut à gauche sur la page de titre). */
   #stage::after { content: ""; position: absolute; left: 72px; bottom: 16px; width: 260px; height: 35px; background: url("assets/maxime-signature-horizontal-couleur.svg") left center / contain no-repeat; }
@@ -76,7 +89,7 @@
 
   #counter { position: absolute; right: 72px; bottom: 24px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
   #stage:has(.title.active) #counter { color: var(--ink); }
-  #progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--brand); transition: width .2s; }
+  #progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--brand); transition: width .2s; }
 
   .slide { position: absolute; inset: 0; padding: 100px 72px 60px; display: none; flex-direction: column; gap: 24px; }
   .slide.active { display: flex; animation: appear .18s ease-out; }
@@ -247,10 +260,10 @@
   .slide:has(.tools.shown) .mascot-swap > .pilot-mascot { opacity: 1; }
 
   /* Les outils prennent la place de la phrase et des exemples : la slide reste légère et rien ne bouge autour. */
-  .swap { display: grid; }
-  .swap > * { grid-area: 1 / 1; align-self: start; }
+  .swap { display: grid; gap: 24px; }
+  .presenting .swap > * { grid-area: 1 / 1; align-self: start; }
   .swap-intro { display: flex; flex-direction: column; gap: 16px; transition: opacity .25s ease; }
-  .slide:has(.tools.shown) .swap-intro { opacity: 0; }
+  .presenting .slide:has(.tools.shown) .swap-intro { opacity: 0; }
 
   /* Ses outils : les logos arrivent un par un, comme captés par la télécommande. Logos : Simple Icons (CC0). */
   .tool-groups { display: flex; gap: 24px; align-items: flex-end; margin-top: 32px; }
@@ -263,7 +276,7 @@
   .browser-bar { display: flex; gap: 4px; align-items: center; padding: 0 8px; background: var(--tint); border-bottom: 1.5px solid var(--line); }
   .browser-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
   .browser-page { display: grid; place-items: center; font-size: 18px; font-weight: 700; letter-spacing: -.02em; color: #ff6e14; }
-  .tools.shown :is(.tool-icons li, .browser) { animation: tool-in .45s ease-out calc(var(--i) * .1s) both; }
+  .presenting .tools.shown :is(.tool-icons li, .browser) { animation: tool-in .45s ease-out calc(var(--i) * .1s) both; }
   @keyframes tool-in { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.12); } 100% { transform: scale(1); } }
 
   /* Chaque problème a sa slide, sans titre : la mascotte embêtée en grand au centre, le problème en dessous, la slide teintée de rouge. */
@@ -359,20 +372,61 @@
   .gear li:nth-child(odd) img { rotate: -1.5deg; }
   .gear li:nth-child(even) img { rotate: 1.2deg; translate: 0 10px; }
 
-  /* Notes de l'orateur : cachées par défaut, la touche N les affiche à droite de la slide. */
+  /* La scène garde son format en salle. En lecture, les notes prennent le relais sur petit écran. */
+  body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; }
+  button { font: inherit; color: var(--brand); font-weight: 600; background: none; border: 0; border-radius: 10px; min-height: 44px; padding: 0 12px; cursor: pointer; }
+  button:hover:not(:disabled) { background: var(--tint); }
+  button:disabled { opacity: .4; cursor: default; }
+  button kbd { font: inherit; font-size: 13px; border: 1px solid var(--line); padding: 2px 6px; border-radius: 5px; margin-left: 4px; }
+  .reader-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px clamp(8px, 3vw, 48px); font-size: 15px; }
+  #toolbar { border-bottom: 1px solid var(--line); }
+  #contents { position: fixed; inset: 0 auto 0 0; width: min(440px, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; color: var(--ink); }
+  #contents::backdrop { background: rgb(15 28 84 / .28); }
+  #contents header { position: sticky; top: 0; padding: 8px 12px 8px 20px; background: white; border-bottom: 1px solid var(--line); }
+  #contents h2 { font-size: 18px; }
+  #contents h2::after { display: none; }
+  #contents h3 { margin: 20px 20px 6px; font-size: 17px; }
+  #contents a { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 44px; padding: 9px 20px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; font-size: 15px; scroll-margin-top: 68px; }
+  #contents a span { color: var(--muted); font-size: 14px; }
+  #contents a:hover, #contents a[aria-current] { background: var(--tint); }
+  #contents a[aria-current] { box-shadow: inset 5px 0 var(--highlight); font-weight: 600; }
+  #navigation { border-top: 1px solid var(--line); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  #next:not(:disabled) { color: var(--ink); background: var(--highlight); padding: 0 18px; }
+  #position { color: var(--muted); font-variant-numeric: tabular-nums; }
+  #reader { display: grid; grid-template-columns: minmax(0, 1fr) clamp(350px, 38vw, 680px); grid-template-rows: auto minmax(0, 1fr); }
+  #viewport { position: relative; overflow: hidden; grid-row: 1 / -1; }
+  #actions { border-bottom: 1px solid var(--line); padding: 4px 16px; }
   .slide aside.notes { display: none; }
-  #notes { display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 38vw; padding: 40px; align-items: center; background: #fff; }
-  body.notes-open #notes { display: flex; }
-  #notes-text { max-height: 100%; overflow-y: auto; border-left: 3px solid var(--brand); padding-left: 20px; font-size: 16px; line-height: 1.55; color: var(--ink); }
-  #notes-text p + p { margin-top: 12px; }
-  #notes-text .empty { color: var(--muted); }
+  #notes { padding: clamp(20px, 2.4vw, 40px); overflow-y: auto; overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; }
+  #notes-title { font-size: 25px; line-height: 1.2; margin-bottom: 18px; }
+  #notes-title::after { height: 5px; width: 48px; }
+  #notes-text p + p { margin-top: 14px; }
+  #notes a { color: var(--brand); text-underline-offset: 3px; }
+  body:has(#notes[hidden]) #reader { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  body:has(#notes[hidden]) #viewport { grid-row: 1; }
+  body:has(#notes[hidden]) #actions { justify-content: center; gap: 20px; border: 0; }
+  body.presenting, body.presenting #reader { display: block; height: 100%; }
+  .presenting #viewport { height: 100%; }
+  .presenting .reader-bar, .presenting #notes { display: none; }
+
+  @media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
+    #reader { display: block; overflow-y: auto; }
+    #viewport { width: 100%; aspect-ratio: 16 / 9; }
+    #notes { overflow: visible; }
+    #actions { padding: 3px 8px; }
+    body:has(#notes[hidden]):not(.presenting) #reader { display: grid; }
+    body:has(#notes[hidden]) #viewport { aspect-ratio: auto; }
+    .presenting #viewport { aspect-ratio: auto; }
+    .reader-bar { font-size: 14px; }
+    .reader-bar button { padding: 0 8px; }
+    button kbd { display: none; }
+    #next:not(:disabled) { padding: 0 12px; }
+  }
 
   /* Fichiers et arborescences : du texte brut, lu tel quel. */
   .files { font-family: var(--mono); font-size: 17px; line-height: 1.2; white-space: pre; text-align: left; background: var(--tint); border-radius: 12px; padding: 12px 20px; }
   .files .hint-text { color: var(--muted); }
-  /* La fenêtre de contexte comme un bureau qui se remplit ; le repère marque où la qualité commence à baisser. */
-  .context-meter { position: relative; height: 28px; border-radius: 14px; margin: 26px 0 4px; background: linear-gradient(to right, var(--highlight) 0 25%, color-mix(in srgb, var(--alert) 45%, transparent) 25% 80%, var(--line) 80%); }
-  .meter-mark { position: absolute; left: 25%; top: -24px; bottom: -6px; border-left: 2.5px solid var(--ink); padding-left: 8px; font-size: 14px; font-weight: 600; }
+  .context-meter { height: 28px; border-radius: 14px; margin: 10px 0 4px; background: linear-gradient(to right, var(--line), var(--highlight), var(--alert)); }
   .meter-legend { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); }
 
   .review-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -624,14 +678,18 @@
   .unlock .files { margin-top: 6px; background: #fff; }
 
   /* Dernière slide : toute l'équipe dit bonjour, comme lui au début. */
-  .slide.finale { justify-content: center; align-items: center; text-align: center; gap: 22px; padding-top: 40px; }
-  .finale .team { width: 820px; height: 315px; }
+  #stage:has(.finale.active)::after { display: none; }
+  .slide.finale { align-items: flex-start; justify-content: center; gap: 28px; padding-top: 60px; }
+  .finale .author { display: flex; align-items: center; gap: 32px; margin-bottom: 32px; }
+  .finale .portrait { width: 124px; height: 124px; border-radius: 50%; object-fit: cover; object-position: center 20%; box-shadow: 5px 5px 0 var(--highlight); }
+  .finale .signature { width: 352px; }
   .finale h1 { font-size: 64px; }
-  /* Le « Merci » est dit par l'équipe, dans une bulle de BD. */
-  .team-scene { position: relative; }
-  .thanks-bubble { position: absolute; right: -70px; top: -18px; padding: 8px 26px 10px; background: #fff; border: 3px solid var(--ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--highlight); font-family: "Patrick Hand", cursive; font-size: 46px; line-height: 1; color: var(--brand); rotate: 6deg; }
+  .finale .lead { font-size: 25px; color: var(--ink); }
+  .finale a { font-size: 23px; color: var(--brand); font-weight: 600; text-underline-offset: 6px; }
+  .team-scene { position: absolute; top: 236px; right: 52px; }
+  .finale .team { width: 603px; }
+  .thanks-bubble { position: absolute; right: 22px; top: -60px; padding: 8px 26px 10px; background: #fff; border: 3px solid var(--ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--highlight); font-family: "Patrick Hand", cursive; font-size: 46px; line-height: 1; color: var(--brand); rotate: 6deg; }
   .thanks-bubble::after { content: ""; position: absolute; left: 22px; bottom: -17px; width: 24px; height: 24px; background: #fff; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg) skew(12deg, 12deg); }
-  .finale .lead { font-size: 30px; }
   /* Pour aller plus loin : des pistes en tuiles, chacune avec un petit visuel. */
   .next-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 6px; }
   .next-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px 16px; background: var(--tint); border: 1.5px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.35; }
@@ -699,6 +757,19 @@
 </style>
 </head>
 <body>
+<header id="toolbar" class="reader-bar">
+  <button id="open-contents" aria-haspopup="dialog">☰ &nbsp;Sommaire</button>
+  <button id="present">Présenter <kbd>P</kbd></button>
+</header>
+<dialog id="contents" aria-labelledby="contents-title">
+  <header class="reader-bar">
+    <h2 id="contents-title">Sommaire</h2>
+    <form method="dialog"><button>Fermer &nbsp;✕</button></form>
+  </header>
+  <nav aria-label="Sommaire"></nav>
+</dialog>
+<main id="reader">
+<div id="viewport">
 <div id="stage">
   <ol id="tracker" aria-label="Avancement"></ol>
   <div id="inventory" aria-label="Équipement du collègue">
@@ -718,12 +789,18 @@
   </div>
 
   <!-- Ouverture -->
-  <section class="slide title" aria-label="Titre">
+  <section class="slide title" aria-label="L’IA, ton nouveau collègue" data-topic="Prompt to market">
     <p class="eyebrow">L'IA, ton nouveau collègue</p>
     <h1>Prompt to <span class="good-text">market</span></h1>
     <p class="lead">Comprendre l'IA pour mieux la maîtriser</p>
     <img class="team" src="assets/mascot/10-team-hello.svg" alt="" aria-hidden="true">
-    <p class="hint"><kbd>N</kbd> pour les notes · <kbd>F</kbd> pour le plein écran</p>
+    <p class="hint"><kbd>P</kbd> lecture / présentation · <kbd>F</kbd> plein écran</p>
+    <aside class="notes">
+      <p>Tu utilises déjà l’IA pour poser des questions. Comment lui <strong>confier une partie du travail de ton équipe</strong> ?</p>
+      <p>On va préparer ensemble la réunion de lundi, du premier message à la relecture de l’ordre du jour. Au passage, tu verras comment éviter de répéter les mêmes consignes à chaque conversation.</p>
+      <p>Ouvre le <strong>sommaire</strong> pour retrouver un concept. Utilise les flèches ou balaie la slide pour avancer. En salle, choisis <strong>Présenter</strong> ou appuie sur <strong>P</strong>. Pour revenir à la lecture, touche la slide ou appuie de nouveau sur <strong>P</strong>.</p>
+      <p>Tu peux partager cette présentation gratuitement et l’utiliser en équipe. Les conditions figurent à la fin, sous « Auteur et réutilisation » dans le sommaire.</p>
+    </aside>
   </section>
 
   <!-- État des lieux : où en est-on vraiment, et ce qu'on entend autour. -->
@@ -748,7 +825,7 @@
     </div>
     <aside class="notes">
       <p>Autour de nous, surtout sur LinkedIn, on entend des histoires spectaculaires. Il y a du vrai et du moins vrai.</p>
-      <p>Résultat : entre ce discours et sa propre pratique, on ne sait pas où se situer. C'est de là qu'on part.</p>
+      <p>Résultat : entre ce discours et sa propre pratique, <strong>on ne sait pas où se situer</strong>. C'est de là qu'on part.</p>
     </aside>
   </section>
 
@@ -760,7 +837,7 @@
       <article class="postit"><p>Je n'ai pas le temps de me former. Je fais comment, pour mon prochain brief ?</p><span class="who"><img src="assets/avatars/lea.svg" alt="">Léa, PM</span></article>
     </div>
     <aside class="notes">
-      <p>Côté produit, c'est souvent la même phrase : on entend qu'on peut aller plus vite, sans savoir par où commencer.</p>
+      <p>Côté produit, c'est souvent la même phrase : on entend qu'on peut aller plus vite, <strong>sans savoir par où commencer</strong>.</p>
     </aside>
   </section>
 
@@ -786,21 +863,21 @@
     </div>
     <aside class="notes">
       <p>Côté développeurs, on trouve de tout dans la même équipe : les réfractaires, ceux qui testent, et ceux qui ne touchent presque plus leur IDE.</p>
-      <p>Trois attitudes face au même outil : l'écart se creuse vite.</p>
+      <p><strong>Trois attitudes face au même outil</strong> : l'écart se creuse vite.</p>
     </aside>
   </section>
 
   <section class="slide statement" aria-label="La promesse">
     <p class="big">Alors, faut-il utiliser l'IA ? Si oui, <span class="good-text">comment</span> ?</p>
     <aside class="notes">
-      <p>À la fin de cette présentation, tu sauras lancer un projet qui exploite vraiment l'IA, sur l'un de tes propres sujets de discovery.</p>
+      <p>On va <strong>préparer la réunion de lundi avec un agent IA</strong>. Tu pourras ensuite <strong>reprendre la même démarche</strong> sur tes sujets produit, par exemple pour faire la synthèse de tes entretiens utilisateurs.</p>
       <p>Pourquoi maintenant ? Côté dev, beaucoup ont déjà pris le virage. Côté produit, on en est encore souvent à la question-réponse.</p>
       <p>Pas de cours technique ici : je te montre par où commencer, et ce que ça donne concrètement.</p>
     </aside>
   </section>
 
   <!-- Le nouveau collègue -->
-  <section class="slide with-mascot" aria-label="Ton nouveau collègue">
+  <section class="slide with-mascot" aria-label="Ton nouveau collègue" data-topic="Formuler une demande utile">
     <img class="mascot" src="assets/mascot/00-hello.svg" alt="Le collègue IA, sans équipement, nous fait coucou de la main.">
     <div class="stack intro-example">
       <h2>Vois l'IA comme ton nouveau collègue</h2>
@@ -811,8 +888,8 @@
     </div>
     <aside class="notes">
       <p>Vois l'IA comme un nouveau collaborateur qui vient de rejoindre ton équipe. Comme tout nouvel arrivant, il lui faudra un peu de temps avant de servir pleinement l'entreprise.</p>
-      <p>Quand tu t'adresses à lui, parle-lui comme à un collègue plutôt que comme à un système informatique : comme à un humain.</p>
-      <p>Avec une suite de mots-clés, il devine. Avec le contexte, l'objectif et ce que tu attends, il fait le travail, et il te pose une question s'il bloque.</p>
+      <p>Quand tu t'adresses à lui, <strong>parle-lui comme à un collègue</strong> plutôt que comme à un système informatique : comme à un humain.</p>
+      <p>Avec une suite de mots-clés, il devine. Avec <strong>le contexte, l'objectif et ce que tu attends</strong>, il fait le travail, et il te pose une question s'il bloque.</p>
     </aside>
   </section>
 
@@ -830,7 +907,7 @@
     <aside class="notes">
       <p>Il est brillant, mais il arrive les mains vides et il ne connaît rien de nous.</p>
       <p>Il faut l'équiper, puis l'onboarder. L'équipement lui sert dans tous les projets de l'entreprise ; l'onboarding lui fait connaître ton projet.</p>
-      <p>Et comme tout collègue, il a ses travers. Pour en tirer le meilleur, il faut l'éduquer : changer son comportement, chaque travers avec sa parade. L'équiper, c'est ses outils ; l'onboarder, c'est ton projet ; l'éduquer, c'est son comportement.</p>
+      <p>Et comme tout collègue, il a ses travers. Pour en tirer le meilleur, il faut l'éduquer : changer son comportement, chaque travers avec sa parade. L'équiper, c'est <strong>ses outils</strong> ; l'onboarder, c'est <strong>ton projet</strong> ; l'éduquer, c'est <strong>son comportement</strong>.</p>
     </aside>
   </section>
 
@@ -841,11 +918,11 @@
     <p class="chapter-title">Commençons par <span class="chapter-accent">l'équiper</span>.</p>
     <p class="chapter-lead">Lui donner les bons outils.</p>
     <aside class="notes">
-      <p>Première étape : l'équiper. Il arrive les mains vides, on lui donne les bons outils, un par un.</p>
+      <p>Première étape : l'équiper. Il arrive les mains vides, on lui donne <strong>les bons outils, un par un</strong>.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="1" aria-label="Le LLM">
+  <section class="slide with-mascot" data-section="1" data-gear="1" aria-label="Le LLM" data-topic="Le modèle de langage (LLM)">
     <img class="mascot head-only" src="assets/mascot/01-llm.svg" alt="Une tête seule qui parle, avec une bulle.">
     <div class="stack">
       <h2>À la base, il n'a qu'une tête</h2>
@@ -855,13 +932,13 @@
     </div>
     <aside class="notes">
       <p>Si tu utilises l'IA pour poser des questions, tu es ici : à la base, il n'a qu'une tête.</p>
-      <p>Il ne sait que réfléchir : il ne retient même pas ce que tu lui as dit la veille. C'est le LLM, l'usage le plus basique : ChatGPT ou Gemini sur le web.</p>
-      <p>Un modèle entraîné sur d'immenses quantités de texte. Il répond intelligemment, mais seul, il ne sait que parler : pas de mains pour agir, pas de mémoire. Le modèle, c'est ce que tu choisis dans le menu « modèle ».</p>
+      <p>Cette tête, c’est <strong>le LLM, un modèle de langage</strong> entraîné sur de grandes quantités de texte. Il répond à partir de ce qu’il a appris et de ce qu’il a sous les yeux.</p>
+      <p>Alors pourquoi ChatGPT peut-il parfois se souvenir de ce que tu lui as dit hier ? Selon tes réglages, <strong>l’application peut retrouver une information</strong> et la remettre sous les yeux du modèle.</p>
       <p>Avec lui, tu peux déjà poser des questions, reformuler un texte, trouver des idées. C'est l'usage de presque tout le monde.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="1" aria-label="Le RAG">
+  <section class="slide with-mascot" data-section="1" data-gear="1" aria-label="Le RAG" data-topic="Interroger ses documents (RAG)">
     <img class="mascot head-only" src="assets/mascot/01-rag.svg" alt="Toujours une tête seule qui parle, avec une pile de documents à côté.">
     <div class="stack">
       <h2>Une petite évolution : le RAG</h2>
@@ -870,8 +947,11 @@
       <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Interroger tes documents</span></li><li><span>Synthétiser tes entretiens</span></li><li><span>Retrouver une décision</span></li></ul></div>
     </div>
     <aside class="notes">
-      <p>Une petite évolution : le RAG, comme Gemini Notebook. On lui donne tes documents ; il y cherche les passages utiles avant de répondre.</p>
-      <p>En plus, tu peux interroger tes propres documents : synthétiser tes entretiens, retrouver une décision dans tes comptes rendus.</p>
+      <p><strong>RAG</strong> veut dire <em lang="en">Retrieval-Augmented Generation</em>. En français, on parle de « génération augmentée par la recherche ».</p>
+      <p>Tu demandes à ton collègue «&nbsp;À quand a-t-on repoussé le lancement&nbsp;?&nbsp;»</p>
+      <p>L’outil cherche dans tes comptes rendus et retrouve la décision du 3 mars. C’est la <strong>recherche</strong> (<em lang="en">retrieval</em>).</p>
+      <p>Il transmet au modèle ta question <strong>enrichie</strong> du passage retrouvé (<em lang="en">augmented</em>).</p>
+      <p>Le modèle s’appuie dessus pour rédiger sa réponse «&nbsp;Le lancement est repoussé au 12 mars.&nbsp;» C’est la <strong>génération</strong> (<em lang="en">generation</em>).</p>
     </aside>
   </section>
 
@@ -880,11 +960,11 @@
     <p class="acquired"><span class="acq"><img src="assets/mascot/items/bubble.svg" alt="">Une tête</span><span class="plus">+</span><span class="acq">Tes documents</span><span class="but">mais…</span></p>
     <p class="problem-statement">Ça reste une tête : il n'agit toujours pas.</p>
     <aside class="notes">
-      <p>Mais ça reste une tête, pas un corps : on peut lui parler, pas le faire agir.</p>
+      <p>Mais ça reste une tête, pas un corps : on peut lui parler, <strong>pas le faire agir</strong>.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="2" aria-label="Le harnais">
+  <section class="slide with-mascot" data-section="1" data-gear="2" aria-label="Le harnais" data-topic="Donner des outils à un agent">
     <div class="mascot-swap">
       <img class="mascot" src="assets/mascot/02-harness.svg" alt="Le collègue a un corps et appuie sur le bouton de sa télécommande.">
       <img class="mascot pilot-mascot" src="assets/mascot/02-harness-pilot.svg" alt="Le collègue tend le bras et pointe sa télécommande vers ses outils, des ondes en sortent.">
@@ -897,7 +977,7 @@
           <span class="chips example"><span class="chips-label">Exemples</span><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">GitHub Copilot</span></span>
         </div>
         <div class="tools step">
-          <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Agir dans <strong>tout ce à quoi tu as accès</strong></span></li></ul></div>
+          <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Agir dans <strong>les outils autorisés</strong></span></li></ul></div>
           <div class="tool-groups">
             <div>
               <span class="chips-label">Tes outils</span>
@@ -910,7 +990,7 @@
               </ul>
             </div>
             <div>
-              <span class="chips-label">Tout le web, via ton navigateur</span>
+              <span class="chips-label">Le web, via ton navigateur</span>
               <div class="browser" style="--i:5"><span class="browser-bar"><i></i><i></i><i></i></span><span class="browser-page">leboncoin</span></div>
             </div>
           </div>
@@ -919,9 +999,9 @@
     </div>
     <aside class="notes">
       <p>Du coup, on lui permet d'agir : on lui donne un corps et une télécommande. Ajoute-lui un corps, tu obtiens un agent. On est passé du LLM au RAG, puis à l'agent.</p>
-      <p>Ce corps, c'est le harnais : un programme qui relance le LLM en boucle. Il lit et écrit des fichiers, lance des commandes, regarde le résultat, puis recommence. LLM + harnais = un agent. Un même harnais peut faire tourner plusieurs LLM.</p>
-      <p>Et surtout, il se branche sur les outils que tu utilises déjà, exactement comme toi : Google Drive, Miro, Slack, Figma, GitHub… On appelle ça des connecteurs. Pour tout le reste, il passe par ton navigateur : il peut chercher une annonce sur Leboncoin comme tu le ferais.</p>
-      <p>Retiens ça : tu peux le faire agir dans tout ce à quoi tu as accès. Mais seulement si tu l'autorises : c'est toi qui choisis à quoi tu le branches, et ce qu'il a le droit d'y faire.</p>
+      <p>Ce corps, c'est le harnais : <strong>un programme qui relance le LLM en boucle</strong>. Il lit et écrit des fichiers, lance des commandes, regarde le résultat, puis recommence. <strong>LLM + harnais = un agent</strong>. Un même harnais peut faire tourner plusieurs LLM.</p>
+      <p>Selon les outils disponibles, tu peux lui donner accès à Google Drive, Miro, Slack, Figma ou GitHub via des <strong>connecteurs</strong>. Certains agents peuvent aussi utiliser un navigateur, par exemple pour chercher une annonce sur Leboncoin.</p>
+      <p><strong>Limite les accès</strong> à ce qui est utile et autorisé dans ton entreprise. Pour préparer une réunion, il peut avoir besoin de lire le dernier compte rendu. A-t-il besoin de pouvoir le modifier ?</p>
     </aside>
   </section>
 
@@ -930,11 +1010,11 @@
     <p class="acquired"><span class="acq"><img src="assets/mascot/items/bubble.svg" alt="">Une tête</span><span class="plus">+</span><span class="acq"><img src="assets/mascot/items/remote.svg" alt="">Un corps</span><span class="but">mais…</span></p>
     <p class="problem-statement">À chaque session, il faut tout lui redire.</p>
     <aside class="notes">
-      <p>Mais à chaque fois que je relance une session, je dois lui redire quoi faire. Et mon collègue, sur son propre ordinateur, aimerait parler à mon collègue IA, lui aussi.</p>
+      <p>Mais à chaque fois que je relance une session, <strong>je dois lui redire quoi faire</strong>. Et mon collègue, sur son propre ordinateur, aimerait parler à mon collègue IA, lui aussi.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="3" aria-label="La mémoire">
+  <section class="slide with-mascot" data-section="1" data-gear="3" aria-label="La mémoire" data-topic="Garder une mémoire du projet">
     <img class="mascot" src="assets/mascot/03-storage.svg" alt="Le collègue enfonce une disquette Git dans son crâne.">
     <div class="stack">
       <h2>Donne-lui une mémoire</h2>
@@ -948,10 +1028,10 @@
       <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Faire du vibe coding</span></li><li><span>Décrire, il construit</span></li><li><span>Reprendre session après session</span></li></ul></div>
     </div>
     <aside class="notes">
-      <p>Donnons-lui une mémoire : il note dans des fichiers, et il les relit à chaque session. Il sait maintenant réfléchir et retenir.</p>
-      <p>Comment ? On enregistre des fichiers, qu'il saura relire à chaque session. Sur ton propre ordinateur, si tu veux travailler seul. Ou mieux, sur un dépôt de code comme GitHub : c'est plus sûr, versionné, et tu le partages avec ton équipe.</p>
+      <p>Pour travailler en équipe, j’ai besoin d’<strong>une mémoire que chacun puisse consulter, vérifier et corriger</strong>. Une préférence enregistrée dans mon compte ne suffit pas.</p>
+      <p>On garde donc les décisions dans des fichiers que l’agent peut relire. Si tu travailles seul, ils peuvent rester sur ton ordinateur. En équipe, on utilise ici <strong>un dépôt partagé</strong> sur GitHub, un dossier qui garde l’historique des modifications.</p>
       <p>Ici, on lui donne le support ; ce qu'on y écrit sur ton projet, c'est l'onboarding.</p>
-      <p>Tu peux maintenant faire du vibe coding : tu décris ce que tu veux, il construit, et il reprend là où il s'était arrêté.</p>
+      <p>Tu peux maintenant faire du <strong>vibe coding</strong> : tu décris ce que tu veux, il construit, et il reprend là où il s'était arrêté.</p>
     </aside>
   </section>
 
@@ -972,24 +1052,24 @@
       </div>
     </div>
     <aside class="notes">
-      <p>Mais ce n'est pas assez : rien ne structure son travail, il improvise. Lundi, tu lui demandes le compte rendu de ta réunion : il te rend la décision et les actions, avec qui fait quoi et pour quand. Jeudi, même demande pour une autre réunion : un joli paragraphe où l'on ne trouve ni décision, ni action.</p>
-      <p>Tu ne sais jamais ce que tu vas obtenir, et tu dois lui réexpliquer le format à chaque fois. Ce qu'il te faut, c'est lui donner la marche à suivre une fois pour toutes.</p>
+      <p>Mais ce n'est pas assez : rien ne structure son travail, il improvise. Lundi, tu lui demandes le compte rendu de ta réunion : il te rend la décision et les actions, avec <strong>qui fait quoi et pour quand</strong>. Jeudi, même demande pour une autre réunion : un joli paragraphe où l'on ne trouve <strong>ni décision, ni action</strong>.</p>
+      <p>Tu ne sais jamais ce que tu vas obtenir, et tu dois lui réexpliquer le format à chaque fois. Ce qu'il te faut, c'est lui donner <strong>la marche à suivre</strong> une fois pour toutes.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="4" aria-label="Les skills">
+  <section class="slide with-mascot" data-section="1" data-gear="4" aria-label="Les skills" data-topic="Répéter une tâche avec un skill">
     <img class="mascot" src="assets/mascot/04-skills.svg" alt="Le collègue lit une fiche à cases cochées qu'il tient à deux mains.">
     <div class="stack">
       <h2>Donne-lui un guide : les skills</h2>
       <p class="lead">Une recette écrite pour une tâche précise.</p>
       <span class="chips example"><span class="chips-label">Exemples</span><span class="chip">Synthétiser des entretiens</span><span class="chip">Rédiger une user story</span><span class="chip">Écrire un compte rendu</span></span>
-      <div class="usages scene"><div><span class="usages-label">Usages</span><ul><li><span>Même travail, à chaque fois</span></li><li><span>Bien fait, au même format</span></li></ul></div><img src="assets/mascot/04-skills-cook.svg" alt="Le collègue tient ta fiche de recette d'une main et fait sauter une crêpe avec sa poêle de l'autre, ravi."></div>
+      <div class="usages scene"><div><span class="usages-label">Usages</span><ul><li><span>Une méthode commune</span></li><li><span>Un format réutilisable</span></li></ul></div><img src="assets/mascot/04-skills-cook.svg" alt="Le collègue tient ta fiche de recette d'une main et fait sauter une crêpe avec sa poêle de l'autre, ravi."></div>
     </div>
     <aside class="notes">
-      <p>Donnons-lui un guide. La forme la plus simple, ce sont des recettes : les skills.</p>
-      <p>Une procédure écrite pour une tâche précise. Il la suit au lieu d'improviser.</p>
+      <p>Donnons-lui un guide. La forme la plus simple, ce sont des recettes : <strong>les skills</strong>.</p>
+      <p><strong>Une procédure écrite pour une tâche précise</strong>. Il la suit au lieu d'improviser.</p>
       <p>Imagine-le dans ta cuisine. Demande-lui des crêpes sans rien dire : il prend la première poêle venue, de l'huile au lieu du beurre salé, et fait la pâte à sa façon. Donne-lui ta recette, la poêle en fonte, le beurre salé, la pâte qui repose une heure : il fait tes crêpes, à chaque fois.</p>
-      <p>Tu peux maintenant obtenir le même travail, bien fait, à chaque fois : tes synthèses d'entretiens toujours au même format, avec les mêmes questions posées.</p>
+      <p>Pour tes synthèses d’entretiens, ta recette précise <strong>les questions à poser et le format attendu</strong>. Tu peux ainsi comparer les réponses. À toi de vérifier qu’elles correspondent aux propos recueillis.</p>
     </aside>
   </section>
 
@@ -1002,7 +1082,7 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="5" aria-label="Le framework de skills">
+  <section class="slide with-mascot" data-section="1" data-gear="5" aria-label="Le framework de skills" data-topic="Organiser ses skills">
     <img class="mascot" src="assets/mascot/05-framework.svg" alt="Le collègue lit un gros manuel ouvert, la fiche glissée dedans comme marque-page.">
     <div class="stack">
       <h2>Les frameworks de skills</h2>
@@ -1011,10 +1091,10 @@
       <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Dérouler une démarche</span></li><li><span>De l'idée à la livraison</span></li></ul></div>
     </div>
     <aside class="notes">
-      <p>Une petite évolution du guide : un vrai manuel, le framework.</p>
-      <p>Des skills qui s'enchaînent, avec des étapes et des rôles, du besoin jusqu'à la review. Le framework contient les skills : la recette lui sert de marque-page.</p>
+      <p>Une petite évolution du guide : un vrai manuel, <strong>le framework</strong>.</p>
+      <p><strong>Des skills qui s'enchaînent</strong>, avec des étapes et des rôles, du besoin jusqu'à la review. Le framework contient les skills : la recette lui sert de marque-page.</p>
       <p>Tu peux maintenant dérouler toute une démarche avec lui, de l'idée à la livraison, étape par étape.</p>
-      <p>Deux précautions. Un framework est un cadre, pas une obligation : BMAD, par exemple, est lourd pour de la discovery, d'autres sont plus légers. Et appelle le skill par son nom : sinon, il improvise sans s'en servir.</p>
+      <p>Deux précautions. Un framework est <strong>un cadre, pas une obligation</strong> : BMAD, par exemple, est lourd pour de la discovery, d'autres sont plus légers. Et <strong>appelle le skill par son nom</strong> : sinon, il improvise sans s'en servir.</p>
     </aside>
   </section>
 
@@ -1027,17 +1107,16 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="6" aria-label="Le SDLC d'entreprise">
+  <section class="slide with-mascot" data-section="1" data-gear="6" aria-label="Les règles de ton entreprise" data-topic="Appliquer les règles de l’entreprise">
     <img class="mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
     <div class="stack">
-      <h2>Rends-le corporate avec la surcouche de ton entreprise</h2>
-      <p class="lead">C'est le SDLC d'entreprise : il surcharge le framework avec <strong>ses conventions, son vocabulaire, ses skills</strong>.</p>
+      <h2>Apprends-lui les règles de ton entreprise</h2>
+      <p class="lead">Ses conventions, son vocabulaire, <strong>ses façons de faire</strong>.</p>
       <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Utiliser le thème de l'entreprise sur tes slides</span></li><li><span>Respecter les conventions de sécurité</span></li></ul></div>
     </div>
     <aside class="notes">
-      <p>Hop : rends-le corporate avec la surcouche de ton entreprise. C'est le SDLC d'entreprise, qui surcharge le framework.</p>
-      <p>La surcouche maison : ses conventions, son vocabulaire, ses skills. On l'installe dans chaque projet, dès le départ.</p>
-      <p>Tu peux maintenant livrer un travail que l'équipe reconnaît comme le sien : nos templates, nos règles, nos mots.</p>
+      <p>Dans ton équipe, comment présente-t-on une décision ? Quels mots emploie-t-on pour parler des clients ? Qui doit valider un document avant sa diffusion ?</p>
+      <p>Donne-lui <strong>les règles et les modèles de documents</strong> que vous utilisez déjà. Il pourra les reprendre dès le premier projet.</p>
     </aside>
   </section>
 
@@ -1049,10 +1128,10 @@
       <li><img src="assets/mascot/02-harness.svg" alt="Le collègue a un corps et appuie sur le bouton de sa télécommande."><span class="term">Corps (Harnais)</span><span class="gear-unlock"><span>Agir dans tes outils</span></span></li>
       <li><img src="assets/mascot/03-storage.svg" alt="Le collègue enfonce une disquette Git dans son crâne."><span class="term">Mémoire</span><span class="gear-unlock"><span>Prototyper, Vibe coder</span></span></li>
       <li><img src="assets/mascot/05-framework.svg" alt="Le collègue lit un gros manuel, la fiche glissée dedans comme marque-page."><span class="term">Skills</span><span class="gear-unlock"><span>Travailler avec méthode</span></span></li>
-      <li><img src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise lève le pouce."><span class="term">SDLC d'entreprise</span><span class="gear-unlock"><span>Livrer comme l'équipe</span></span></li>
+      <li><img src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise lève le pouce."><span class="term">Règles d’équipe</span><span class="gear-unlock"><span>Livrer comme l'équipe</span></span></li>
     </ol>
     <aside class="notes">
-      <p>Récapitulons : chaque couche répond à la limite de la précédente, et te permet d'en faire plus. Poser des questions, puis agir dans tes outils, vibe coder, travailler avec méthode, et enfin livrer comme l'équipe.</p>
+      <p>Récapitulons : <strong>chaque couche répond à la limite de la précédente</strong>, et te permet d'en faire plus. Poser des questions, puis agir dans tes outils, vibe coder, travailler avec méthode, et enfin livrer comme l'équipe.</p>
     </aside>
   </section>
 
@@ -1063,12 +1142,12 @@
     <p class="chapter-lead">Onboarde-le : mets-toi au travail avec lui.</p>
     <aside class="notes">
       <p>Première étape terminée. Le voilà équipé : il connaît l'environnement de l'entreprise, ses règles et son vocabulaire. Si tu t'arrêtes ici, tu as les bons outils, et tu sais ce que chacun permet : tu peux démarrer n'importe quel projet avec lui.</p>
-      <p>Mais il ne connaît pas encore le tien. Il faut l'onboarder, et le plus simple, c'est de se mettre au travail avec lui.</p>
+      <p>Mais <strong>il ne connaît pas encore le tien</strong>. Il faut l'onboarder, et le plus simple, c'est de <strong>se mettre au travail avec lui</strong>.</p>
     </aside>
   </section>
 
   <!-- 2. L'onboarder : le cycle d'itération. data-cycle = étape en cours dans la mini-carte du cycle ; « loop » = la flèche de retour. -->
-  <section class="slide ring-slide" data-section="2" data-ring="overview" aria-label="Le cycle d'itération">
+  <section class="slide ring-slide" data-section="2" data-ring="overview" aria-label="Le cycle d'itération" data-topic="Travailler par étapes">
     <div class="ring-side figure">
       <div class="side-text">
         <p class="side-title">Le cycle d'itération</p>
@@ -1077,10 +1156,9 @@
       <img class="side-mascot" src="assets/mascot/08-session.svg" alt="Le collègue en tenue de l'entreprise nous fait coucou de la main.">
     </div>
     <aside class="notes">
-      <p>Il est équipé. Pour l'onboarder, on ne lui fait pas un cours : on se met au travail avec lui. Et ce travail suit toujours le même cycle.</p>
-      <p>J'ouvre une session. Je lui parle de mon sujet. Il me propose un plan, je le revois avec lui. Il exécute le plan. Je lui demande de commiter et d'ouvrir une PR. Je la relis et je la commente, il prend en compte mes commentaires, autant de fois qu'il faut. Je merge. Et pour le sujet suivant, j'ouvre une session neuve.</p>
-      <p>On va faire le tour une fois, sur un exemple : préparer la réunion d'équipe de lundi. En haut à droite, une petite carte te dira où on en est.</p>
-      <p>C'est exactement comme ça que travaillent les devs. C'est ce qui rend le travail relisible, partageable, et ce qui permet de reprendre là où on s'était arrêté.</p>
+      <p>Il est équipé. Pour l’onboarder, on se met au travail avec lui. Notre premier objectif sera de <strong>préparer l’ordre du jour de lundi</strong>.</p>
+      <p>J’ouvre une conversation, je lui explique mon sujet et <strong>je vérifie le plan</strong> qu’il propose. Il prépare un brouillon. Je le relis, je le fais corriger, puis <strong>je valide la version</strong> que l’équipe utilisera.</p>
+      <p>Ici, on utilise GitHub. Le brouillon à relire prend la forme d’une <strong>pull request</strong> (PR), une proposition de modification. Le cycle à gauche te montre où on en est.</p>
     </aside>
   </section>
 
@@ -1099,15 +1177,14 @@
     </div>
     <aside class="notes">
       <p>Première étape : j'ouvre une session. C'est une conversation avec lui, dans le harnais : Claude Code, Codex, Copilot.</p>
-      <p>À chaque session, il arrive frais. Il ne se souvient pas de la conversation d'hier : il ne sait que ce qui est écrit dans le dépôt, et l'équipement de la partie 1.</p>
-      <p>Imagine : à chaque session, c'est un nouveau collègue qui entre dans une pièce vide. Il n'a rien sur lui, il ne se souvient de rien : la session d'hier n'existe pas pour lui. C'est ce qu'on veut dire quand on dit que l'IA est stateless.</p>
-      <p>Puis il recharge tout ce qu'il a à disposition : son équipement, et ce que tu as collé aux murs, le AGENTS.md, le dernier compte rendu, les sujets en cours. Comme dans un escape game, il ne voit que ce qui est dans la pièce. C'est comme ça qu'il arrive à l'état où on l'a laissé.</p>
-      <p>Une session a un seul objectif. Aujourd'hui : préparer l'ordre du jour de lundi. Pas « s'occuper des réunions » : un objectif qu'on peut relire et valider.</p>
-      <p>La toute première fois, on crée le dépôt du projet, et la toute première modification y installe la surcouche de l'entreprise, comme on installe un logiciel avant de s'en servir.</p>
+      <p>Imagine un nouveau collègue qui entre dans <strong>une pièce vide</strong>. Dans notre exemple, il n’a pas la conversation d’hier sous les yeux.</p>
+      <p>Que faut-il afficher sur les murs pour qu’il puisse travailler ? Les consignes du projet, le dernier compte rendu, les sujets en cours. Même si ton outil peut retrouver certains échanges, <strong>garde les décisions importantes</strong> là où toute l’équipe peut les relire.</p>
+      <p>Je me donne <strong>un seul objectif par session</strong>. Aujourd'hui : préparer l'ordre du jour de lundi. Pas « s'occuper des réunions » : un objectif qu'on peut relire et valider.</p>
+      <p>La première fois, on crée le dépôt du projet et on y ajoute les règles de l’entreprise.</p>
     </aside>
   </section>
 
-  <section class="slide ring-slide" data-section="2" data-ring="2" aria-label="Parle-lui de ton sujet">
+  <section class="slide ring-slide" data-section="2" data-ring="2" aria-label="Parle-lui de ton sujet" data-topic="Donner le contexte du projet">
     <div class="ring-side">
       <p class="side-title">Donne-lui le contexte</p>
       <p class="lead">Parle-lui clairement, <strong>comme à un collègue</strong>.</p>
@@ -1130,13 +1207,13 @@
     </div>
     <aside class="notes">
       <p>Deuxième étape : je lui parle de mon sujet. C'est là que se fait l'onboarding. Le modèle sait réfléchir, mais il ne sait rien de ton métier : ni tes utilisateurs, ni tes contraintes, ni ce qui a déjà été décidé. Tant que tu ne le lui donnes pas, ou que tu ne lui dis pas où le trouver, il comble avec des généralités.</p>
-      <p>Donne-lui le plus possible : le compte rendu de la dernière réunion, la liste des sujets en cours, et les liens vers tes sources, le tableau sur Drive, le Miro de la rétro. Grâce à son harnais, il sait aller les lire.</p>
-      <p>Astuce : parle-lui en vocal. À l'oral, tu donnes naturellement le contexte, les nuances, ce qui t'inquiète. Tu en dis bien plus qu'en tapant, et plus vite.</p>
-      <p>Les premières fois, ça prend du temps. Ce coût d'onboarding est réel, mais il se rentabilise : une fois écrit dans le dépôt, tu n'auras plus à le redire.</p>
+      <p>Pour préparer lundi, donne-lui le dernier compte rendu et la liste des sujets en cours. Avant de joindre un fichier ou d’ouvrir un accès, <strong>vérifie que ton entreprise autorise l’usage de cet outil</strong> pour ces informations.</p>
+      <p>Astuce : <strong>parle-lui en vocal</strong>. À l'oral, tu donnes naturellement le contexte, les nuances, ce qui t'inquiète. Tu en dis bien plus qu'en tapant, et plus vite.</p>
+      <p>La première fois, décrire ton contexte prend du temps. En le gardant dans le projet, tu pourras le réutiliser à la prochaine réunion.</p>
     </aside>
   </section>
 
-  <section class="slide ring-slide" data-section="2" data-ring="2" aria-label="Ce qui fait foi">
+  <section class="slide ring-slide" data-section="2" data-ring="2" aria-label="Ce qui fait foi" data-topic="Choisir ses sources de référence">
     <div class="ring-side">
       <p class="side-title">Dis-lui ce qui fait foi</p>
       <p class="lead">Sinon, un document périmé <strong>empoisonne ses réponses</strong> : c'est le <em>context poisoning</em>.</p>
@@ -1147,10 +1224,10 @@
 - Sujets de février : remplacés par le CR</div>
     </div>
     <aside class="notes">
-      <p>Un piège, à cette étape : tu lui donnes tout, l'ancien comme le nouveau. La liste des sujets de février et le compte rendu du 3 mars se contredisent sur le lancement, et lui les met au même niveau. Ses réponses mélangent les deux.</p>
+      <p>Un piège, à cette étape : tu lui donnes tout, l'ancien comme le nouveau. La liste des sujets de février et le compte rendu du 3 mars <strong>se contredisent</strong> sur le lancement, et lui les met au même niveau. Ses réponses mélangent les deux.</p>
       <p>C'est ce qu'on appelle le context poisoning : un document périmé empoisonne ses réponses.</p>
-      <p>La parade : dis-lui ce qui fait foi. Pour chaque source, quelle est la référence, et ce qui est obsolète. Ça tient dans un fichier, avec les liens vers chaque source.</p>
-      <p>Tu peux alors lui confier toutes tes sources sans crainte. Et comme il a les liens, tu peux lui dire : retourne voir la liste des sujets, ça a changé.</p>
+      <p>La parade : <strong>dis-lui ce qui fait foi</strong>. Pour chaque source, quelle est la référence, et ce qui est obsolète. Ça tient dans un fichier, avec les liens vers chaque source.</p>
+      <p>Demande-lui de <strong>citer la source de chaque décision</strong>. Ici, vérifie que la date du lancement vient bien du compte rendu du 3 mars.</p>
     </aside>
   </section>
 
@@ -1160,9 +1237,9 @@
       <p class="lead">Le moment le moins cher pour corriger : <strong>rien n'est encore écrit</strong>.</p>
     </div>
     <aside class="notes">
-      <p>Troisième étape : avant d'écrire quoi que ce soit, il me propose un plan. Quels fichiers il va créer ou modifier, et ce qu'il va y mettre. La plupart des harnais ont un mode « plan » pour ça.</p>
+      <p>Troisième étape : avant d'écrire quoi que ce soit, <strong>il me propose un plan</strong>. Quels fichiers il va créer ou modifier, et ce qu'il va y mettre. La plupart des harnais ont un mode « plan » pour ça.</p>
       <p>Je le revois avec lui. Ici, je veux que le lancement passe en premier, et j'ai peur qu'il retouche le compte rendu de la dernière réunion : je le lui dis.</p>
-      <p>C'est le moment le moins cher pour corriger : rien n'est encore écrit. Une phrase maintenant t'évite de relire et de faire reprendre trois pages plus tard.</p>
+      <p>C'est <strong>le moment le moins cher pour corriger</strong> : rien n'est encore écrit. Une phrase maintenant t'évite de relire et de faire reprendre trois pages plus tard.</p>
     </aside>
   </section>
 
@@ -1173,33 +1250,33 @@
       <img class="coffee" src="assets/decor/coffee.svg" alt="Une tasse de café fumante, qui sourit.">
     </div>
     <aside class="notes">
-      <p>Quatrième étape : il exécute le plan. Il écrit dans des fichiers du dépôt, pas dans la conversation : la conversation disparaîtra avec la session, les fichiers restent.</p>
+      <p>Quatrième étape, il exécute le plan. Il écrit l’ordre du jour <strong>dans un fichier du projet</strong>. Tu pourras le relire et le partager avec ton équipe sans avoir à retrouver la conversation.</p>
       <p>Et toi, pendant ce temps ? Tu peux aller prendre un café. C'est lui qui travaille : tu reviens quand il a fini.</p>
     </aside>
   </section>
 
-  <section class="slide ring-slide" data-section="2" data-ring="5" aria-label="Commit et PR">
+  <section class="slide ring-slide" data-section="2" data-ring="5" aria-label="Commit et PR" data-topic="Faire relire son travail (PR)">
     <div class="ring-side">
       <p class="side-title">Il a fini ?</p>
       <p class="lead">Le café était bon ? ☕️<br />Commite et ouvre une PR.</p>
-      <p class="side-note warn">Ce qui n'est pas commité est perdu</p>
+      <p class="side-note warn">Sans commit, l’équipe peut perdre le fil de tes changements.</p>
     </div>
     <aside class="notes">
       <p>Cinquième étape : je lui demande de commiter et d'ouvrir une PR. Une phrase suffit, il s'occupe de la mécanique.</p>
-      <p>Commiter, c'est enregistrer une sauvegarde datée de son travail dans le dépôt. Ouvrir une PR, une pull request, c'est proposer cette modification : elle n'entre pas dans le projet tant que tu ne l'as pas acceptée. Ici, j'utilise GitHub.</p>
-      <p>Et retiens ceci : ce qui n'est pas commité est perdu. Si tu fermes la session avant, tout ce que vous vous êtes dit disparaît.</p>
+      <p>Un commit, c’est comme <strong>une photo datée de tes modifications</strong>. Ton agent partage ensuite cette version sur GitHub et ouvre une PR pour que l’équipe puisse la relire avant de l’adopter.</p>
+      <p>Si tu fermes la conversation, ton brouillon peut rester sur ton ordinateur. Mais si tu l’écrases, comment le retrouver ? Et si un collègue prend le relais demain, comment saura-t-il où tu en es ? <strong>Enregistre ta version, puis partage-la.</strong></p>
     </aside>
   </section>
 
   <section class="slide ring-slide" data-section="2" data-ring="6" aria-label="Relis et commente">
     <div class="ring-side">
-      <p class="side-title">Relis-la PR comme un collègue externe</p>
+      <p class="side-title">Relis la PR comme le travail d’un collègue</p>
       <div class="pr"><div class="pr-head"><img src="assets/logos/github.svg" alt="GitHub">Ajoute l'ordre du jour de lundi<span class="pr-state">Ouverte</span></div><div class="pr-file">ordre-du-jour.md</div><div class="pr-diff"><div class="add">+ ## 1. Lancement (10 min), à trancher</div><div class="add">+ Présenté par Karim.</div></div><div class="pr-comment you"><span class="who">Toi</span>C'est Julie qui présente le lancement.</div><div class="pr-comment"><span class="who">Lui</span>Pris en compte dans le commit suivant.</div></div>
       <p class="side-note ">↺ nouvelle relecture, jusqu'à satisfaction</p>
     </div>
     <aside class="notes">
-      <p>Sixième étape : je vais sur GitHub, et je relis la PR comme le travail d'un collègue externe. Je ne suppose pas que c'est juste.</p>
-      <p>Je commente directement sur les lignes concernées. Ici, il a mis Karim pour présenter le lancement, alors que c'est Julie qui le porte.</p>
+      <p>Sixième étape : je vais sur GitHub, et <strong>je relis la PR</strong> comme le travail d'un collègue externe. Je ne suppose pas que c'est juste.</p>
+      <p><strong>Je commente</strong> directement sur les lignes concernées. Ici, il a mis Karim pour présenter le lancement, alors que c'est Julie qui le porte.</p>
       <p>Puis je retourne dans ma session et je lui dis : prends en compte les commentaires de la PR. Il les lit lui-même, il corrige, et il ajoute un nouveau commit à la PR.</p>
       <p>Je relis à nouveau, autant de fois qu'il faut, jusqu'à être satisfait.</p>
     </aside>
@@ -1212,25 +1289,24 @@
       <p class="lead">La modification entre dans le dépôt : <strong>ta version devient la nouvelle version pour tout le monde</strong>.</p>
     </div>
     <aside class="notes">
-      <p>Septième étape : je suis satisfait, je merge. Merger, c'est accepter la PR : la modification entre dans le dépôt.</p>
-      <p>L'ordre du jour est maintenant là pour toute l'équipe, et pour sa prochaine session : il le relira.</p>
+      <p>Septième étape : je suis satisfait, je merge. <strong>Merger, c'est accepter la PR</strong> : la modification entre dans le dépôt.</p>
+      <p>L'ordre du jour est maintenant là <strong>pour toute l'équipe</strong>, et pour sa prochaine session : il le relira.</p>
       <p>Tu peux reprendre le projet trois semaines plus tard, dans une session neuve, et lui demander : où en est-on ? Qu'est-ce qui reste ouvert ?</p>
     </aside>
   </section>
 
-  <section class="slide ring-slide" data-section="2" data-ring="1" aria-label="Puis, une session neuve">
+  <section class="slide ring-slide" data-section="2" data-ring="1" aria-label="Puis, une session neuve" data-topic="La fenêtre de contexte">
     <div class="ring-side">
       <p class="side-title">Puis, une session neuve</p>
       <p class="lead">Mais au fait, pourquoi ?</p>
-      <div><div class="context-meter"><span class="meter-mark">repère : ~25 %</span></div><div class="meter-legend"><span>Session neuve</span><span>Plein</span></div></div>
-      <div class="side-cards"><p><strong>Compaction du contexte</strong> : il résume et perd des détails</p><p><strong>Ça coûte</strong> : chaque mot relu se paie, en tokens</p></div>
+      <div><div class="context-meter"></div><div class="meter-legend"><span>Session neuve</span><span>Plein</span></div></div>
+      <div class="side-cards"><p><strong>Quand le bureau déborde</strong>, le résumé peut perdre des détails</p><p><strong>Nouvel objectif</strong>, nouvelle session</p></div>
     </div>
     <aside class="notes">
       <p>L'ordre du jour est mergé. Pour la suite, je n'enchaîne pas dans la même session : j'en ouvre une neuve. Pourquoi ?</p>
-      <p>Imagine son bureau. Tout ce qu'il a sous les yeux doit y tenir : le prompt, les fichiers qu'il a lus, toute votre conversation. C'est la fenêtre de contexte, et sa taille est fixe.</p>
-      <p>Quand le bureau déborde, il fait de la place : il résume à sa façon ce qui s'est dit. C'est la compaction. Il choisit ce qu'il garde, des détails importants disparaissent, et il comble les trous en inventant. Bien avant de déborder, la qualité baisse déjà : un repère souvent cité est de ne pas dépasser un quart environ. C'est une recommandation, pas une règle.</p>
-      <p>Et ça coûte : à chaque réponse, il relit tout le bureau. Chaque mot relu se paie, en tokens. Une session longue coûte de plus en plus cher à chaque échange.</p>
-      <p>Comme tout est dans le dépôt, la session neuve ne perd rien : elle relit l'ordre du jour mergé, sur un bureau propre. Le contexte vit dans les fichiers, pas dans la conversation.</p>
+      <p>Imagine son bureau. Tout ce qu'il a sous les yeux doit y tenir : le prompt, les fichiers qu'il a lus, toute votre conversation. C'est <strong>la fenêtre de contexte</strong>, et sa taille est fixe.</p>
+      <p>À mesure que le bureau se remplit, l’outil peut résumer les échanges pour faire de la place. C’est <strong>la compaction</strong>. Si le résumé oublie que Julie présente le lancement, tu risques de devoir le préciser à nouveau.</p>
+      <p>Avant de changer d’objectif, je vérifie que <strong>les décisions importantes figurent dans les fichiers du projet</strong>. Pour préparer le compte rendu, la prochaine session pourra repartir de l’ordre du jour validé.</p>
     </aside>
   </section>
 
@@ -1243,8 +1319,8 @@
       <img class="side-mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
     </div>
     <aside class="notes">
-      <p>Voilà le cycle complet. Une session, un objectif, une PR que tu relis et que tu merges, puis une session neuve. L'ordre du jour, puis le compte rendu, puis le suivi des actions : ton projet grandit dans le dépôt, une PR à la fois, et chaque étape a été relue.</p>
-      <p>Deuxième étape terminée. Si tu t'arrêtes ici, tu sais travailler avec lui sur ton projet, cycle après cycle.</p>
+      <p>Voilà le cycle complet. <strong>Une session, un objectif, une PR</strong> que tu relis et que tu merges, puis une session neuve. L'ordre du jour, puis le compte rendu, puis le suivi des actions : ton projet grandit dans le dépôt, une PR à la fois, et chaque étape a été relue.</p>
+      <p>Pour ta prochaine synthèse d’entretiens, reprends ce cycle. Demande-lui de <strong>relier chaque conclusion à un extrait</strong>. Vérifie les extraits avant de partager la synthèse avec l’équipe.</p>
       <p>Pour aller plus loin : cycle après cycle, tu vas croiser ses travers. C'est la troisième partie.</p>
     </aside>
   </section>
@@ -1257,11 +1333,11 @@
     <p class="chapter-lead">Corrige le résultat. Garde la leçon.</p>
     <aside class="notes">
       <p>Le cycle tourne. Mais cycle après cycle, tu vas croiser ses travers : comme tout collègue, il a ses défauts par défaut.</p>
-      <p>D'abord, on regarde ce que ça donne concrètement. Ensuite, on voit comment corriger le travail, et conserver les consignes pour ne pas repartir de zéro à chaque session.</p>
+      <p>D'abord, on regarde ce que ça donne concrètement. Ensuite, on voit comment <strong>corriger le travail</strong>, et <strong>conserver les consignes</strong> pour ne pas repartir de zéro à chaque session.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="Ses quatre travers">
+  <section class="slide" data-section="3" aria-label="Ses quatre travers" data-topic="Repérer ses quatre travers">
     <h2>Ses travers, par défaut</h2>
     <ol class="bias-list">
       <li>
@@ -1315,17 +1391,17 @@
       </li>
     </ol>
     <aside class="notes">
-      <p>Quatre travers que tu peux observer, un par clic. La liste s'empile à gauche ; à droite, l'exemple du travers dont tu parles. On les distingue par ce qui ne va pas dans le résultat, avant de chercher les parades.</p>
-      <p>Le format : il répond à la bonne question, mais pas de la façon qui te convient. Tu demandes combien d'entretiens parlent de ressaisie, tu reçois trois paragraphes pour retrouver un nombre. Plus largement, il produit surtout du texte, en paragraphes, alors que tu attendais un tableau, un schéma ou un exemple. Le problème est la présentation de la réponse, pas le travail effectué.</p>
-      <p>Le périmètre : il ajoute du travail non demandé. Tu demandes un résumé de l'atelier ; dans la PR, tu trouves le résumé, mais aussi un plan de conduite du changement, une matrice RACI et trois scénarios de déploiement. Même en trois lignes chacun, ces ajouts dépassent la demande. Tout ce qu'il ajoute reste à relire et peut induire en erreur.</p>
-      <p>La complaisance : il répond ce qu'il pense que tu attends. Tu lui demandes si ton hypothèse tient : il te donne raison, alors que cinq entretiens sur douze la contredisent. L'autre face : en relecture, il peut inventer un défaut parce qu'une relecture sans remarque lui semble ratée.</p>
-      <p>Le vocabulaire : ton équipe dit « magasinier ». Lui écrit « opérateur logistique », « agent d'entrepôt », puis « préparateur ». Pour lui, ce sont des synonymes. Pour le lecteur, ce sont trois métiers.</p>
+      <p>Voici quatre travers que tu peux rencontrer. Pour les distinguer, regarde ce qui te gêne dans le résultat.</p>
+      <p><strong>Le format</strong> : il répond à la bonne question, mais pas de la façon qui te convient. Tu demandes combien d'entretiens parlent de ressaisie, tu reçois trois paragraphes pour retrouver un nombre. Plus largement, il produit surtout du texte, en paragraphes, alors que tu attendais un tableau, un schéma ou un exemple. Le problème est la présentation de la réponse, pas le travail effectué.</p>
+      <p><strong>Le périmètre</strong> : il ajoute du travail non demandé. Tu demandes un résumé de l'atelier ; dans la PR, tu trouves le résumé, mais aussi un plan de conduite du changement, une matrice RACI et trois scénarios de déploiement. Même en trois lignes chacun, ces ajouts dépassent la demande. Tout ce qu'il ajoute reste à relire et peut induire en erreur.</p>
+      <p><strong>La complaisance</strong> : il répond ce qu'il pense que tu attends. Tu lui demandes si ton hypothèse tient : il te donne raison, alors que cinq entretiens sur douze la contredisent. L'autre face : en relecture, il peut inventer un défaut parce qu'une relecture sans remarque lui semble ratée.</p>
+      <p><strong>Le vocabulaire</strong> : ton équipe dit « magasinier ». Lui écrit « opérateur logistique », « agent d'entrepôt », puis « préparateur ». Pour lui, ce sont des synonymes. Pour le lecteur, ce sont trois métiers.</p>
       <p>Exemple vécu : dans une PR, il a introduit de lui-même un « réseau de partenaires certifiés » qui n'existait nulle part dans le projet.</p>
       <p>Ces quatre exemples ont un point commun : corriger seulement le document ne suffit pas à guider la session suivante.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="Dit dans la session, oublié à la suivante">
+  <section class="slide" data-section="3" aria-label="Dit dans la session, oublié à la suivante" data-topic="Pourquoi l’IA répète une erreur">
     <h2>Dit dans la session, oublié à la suivante</h2>
     <div class="session-pair">
       <figure class="session-day">
@@ -1355,14 +1431,14 @@
       </figure>
     </div>
     <aside class="notes">
-      <p>Face à ces travers, le premier réflexe, c'est de le corriger dans la conversation. Lundi, il te rend du texte, tu lui dis : plutôt un schéma. Il obéit, le schéma arrive. Problème réglé.</p>
-      <p>Mardi, tu ouvres une session neuve. Souviens-toi de la pièce de la partie 2 : c'est un nouveau collègue qui entre dans une pièce vide. Ce que tu as dit lundi est resté dans la conversation de lundi. Il ne le sait pas, et il te rend de nouveau un mur de texte.</p>
-      <p>Tu as corrigé le résultat, pas son comportement. Tant que la consigne n'est que dans la conversation, tu la répéteras à chaque session.</p>
+      <p>Face à ces travers, le premier réflexe, c'est de le corriger dans la conversation. <strong>Lundi</strong>, il te rend du texte, tu lui dis : plutôt un schéma. Il obéit, le schéma arrive. Problème réglé.</p>
+      <p><strong>Mardi</strong>, tu ouvres une session neuve. Souviens-toi de la pièce de la partie 2 : c'est un nouveau collègue qui entre dans une pièce vide. Ce que tu as dit lundi est resté dans la conversation de lundi. Il ne le sait pas, et il te rend de nouveau un mur de texte.</p>
+      <p><strong>Tu as corrigé le résultat, pas son comportement.</strong> Si ta consigne reste dans cette conversation, rien ne garantit que tu la retrouveras à la prochaine session.</p>
       <p>Pour qu'elle tienne, il faut corriger à la source : mettre la consigne là où chaque nouvelle session la retrouvera.</p>
     </aside>
   </section>
 
-  <section class="slide solution-slide" data-section="3" aria-label="Solution : AGENTS.md">
+  <section class="slide solution-slide" data-section="3" aria-label="Solution : AGENTS.md" data-topic="Garder une consigne (AGENTS.md)">
     <div class="stack">
       <span class="solution-label">Solution</span>
       <h2>AGENTS.md</h2>
@@ -1381,10 +1457,10 @@
       </div>
     </figure>
     <aside class="notes">
-      <p>La solution : AGENTS.md. C'est un simple fichier texte, dans le projet, où tu écris tes consignes. Au début de chaque nouvelle session, avant même que tu lui parles, l'agent le relit.</p>
-      <p>Souviens-toi de la pièce de la partie 2 : AGENTS.md, c'est la feuille collée au mur. Mercredi, c'est encore un nouveau collègue, il ne se souvient toujours pas de lundi. Mais en entrant, il lit le mur : des schémas plutôt que des longs discours. Et tu n'as plus besoin de le redire.</p>
-      <p>Ce n'est pas le modèle qui apprend : son entraînement ne change pas. La consigne est simplement rechargée dans sa session, à chaque fois.</p>
-      <p>Tu n'as pas besoin d'écrire le fichier toi-même. Quand tu corriges un travers, ajoute : « et retiens-le dans AGENTS.md ». Il rédige la consigne. Relis-la : elle doit être générale, pas tirée d'un seul exemple, comme « toujours répondre par un nombre ».</p>
+      <p>La solution : AGENTS.md. C'est <strong>un simple fichier texte</strong>, dans le projet, où tu écris tes consignes. Dans Codex, par exemple, l’agent lit ce fichier au début de la session.</p>
+      <p>Souviens-toi de la pièce de la partie 2 : AGENTS.md, c'est la feuille collée au mur. <strong>Mercredi</strong>, c'est encore un nouveau collègue, il ne se souvient toujours pas de lundi. Mais en entrant, il lit le mur : des schémas plutôt que des longs discours. Et tu n'as plus besoin de le redire.</p>
+      <p>Ce n'est pas le modèle qui apprend : son entraînement ne change pas. <strong>La consigne est simplement rechargée</strong> dans sa session, à chaque fois.</p>
+      <p>Tu n'as pas besoin d'écrire le fichier toi-même. Quand tu corriges un travers, ajoute : « <strong>et retiens-le dans AGENTS.md</strong> ». Il rédige la consigne. <strong>Relis-la</strong> : elle doit être générale, pas tirée d'un seul exemple, comme « toujours répondre par un nombre ».</p>
       <p>Ça réduit les répétitions, sans garantir qu'il ne fera plus jamais l'erreur. Tu continues à relire.</p>
     </aside>
   </section>
@@ -1408,7 +1484,7 @@
             <div class="aw-ask-row"><p class="aw-ask">Synthétise la réunion.</p><span class="aw-num">4</span></div>
           </div>
         </div>
-        <div class="aw-input">Réponds-lui…<span class="aw-model"><span class="aw-num">1</span>Claude Opus 5.5 ▾</span><span class="aw-send">↑</span></div>
+        <div class="aw-input">Réponds-lui…<span class="aw-model"><span class="aw-num">1</span>Modèle ▾</span><span class="aw-send">↑</span></div>
       </div>
       <div class="load-order">
         <div class="load-tier base"><span class="aw-num">1</span><span>Son caractère de base<small>Appris à l'entraînement. Tu choisis le modèle, pas son caractère.</small></span></div>
@@ -1421,15 +1497,15 @@
       </div>
     </div>
     <aside class="notes">
-      <p>Voilà ce qui se passe vraiment quand tu ouvres une session neuve. Toi, tu vois une fenêtre vide et tu tapes ta demande. Mais ta demande n'arrive jamais seule.</p>
+      <p>Reprenons l’exemple de Codex quand tu ouvres une session neuve. Toi, tu vois une fenêtre vide et tu tapes ta demande. Mais <strong>ta demande n'arrive jamais seule</strong>.</p>
       <p>À la base, il y a le modèle, que tu choisis dans le menu. Son caractère de base, c'est ce qu'il a appris à l'entraînement : être poli, complet, serviable. C'est de là que viennent ses travers. Ce n'est pas un fichier : tu ne le modifies pas, tu le complètes.</p>
-      <p>Avant ton prompt, l'outil charge en coulisse deux fichiers de consignes : ton AGENTS.md, avec tes préférences personnelles, et celui du projet, avec les règles de l'équipe. On les détaille juste après.</p>
+      <p>Avant ton prompt, l'outil charge en coulisse <strong>deux fichiers de consignes</strong> : ton AGENTS.md, avec <strong>tes préférences personnelles</strong>, et celui du projet, avec <strong>les règles de l'équipe</strong>. On les détaille juste après.</p>
       <p>Puis vient ta demande. Les consignes chargées avant elle complètent son caractère de base, sans que tu aies à les répéter. Ce n'est pas un ordre de priorité universel : chaque outil a ses propres règles.</p>
       <p>C'est une simplification : l'outil ajoute aussi ses propres instructions et la liste des skills disponibles.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="Ton AGENTS.md personnel">
+  <section class="slide" data-section="3" aria-label="Ton AGENTS.md personnel" data-topic="Définir ses préférences">
     <h2>Ton AGENTS.md : tes préférences</h2>
     <span class="chips"><span class="chips-label">Selon l'outil</span><span class="chip">AGENTS.md</span><span class="chip">CLAUDE.md</span><span class="chip">copilot-instructions.md</span></span>
     <div class="sheet-layout">
@@ -1445,14 +1521,14 @@
     </div>
     <aside class="notes">
       <p>Ton AGENTS.md à toi te suit dans tous tes projets. Selon l'outil, il s'appelle AGENTS.md, CLAUDE.md, copilot-instructions.md, et il se range à un endroit différent ; l'idée est la même.</p>
-      <p>On y met tes préférences personnelles : le ton, le format, la langue, ta façon de travailler. C'est là que vont les parades aux premiers travers : une réponse directe, des schémas plutôt que des longs discours, faire ce qui est demandé sans plus, te contredire quand tu as tort, et accepter « rien à signaler » en relecture.</p>
-      <p>Ce qu'on n'y met pas : les règles d'un projet. Le vocabulaire de ta discovery sur les stocks n'a rien à faire dans ton prochain projet. Il va dans le AGENTS.md du projet.</p>
+      <p>On y met <strong>tes préférences personnelles</strong> : le ton, le format, la langue, ta façon de travailler. C'est là que vont les parades aux premiers travers : une réponse directe, des schémas plutôt que des longs discours, faire ce qui est demandé sans plus, te contredire quand tu as tort, et accepter « rien à signaler » en relecture.</p>
+      <p><strong>Ce qu'on n'y met pas</strong> : les règles d'un projet. Le vocabulaire de ta discovery sur les stocks n'a rien à faire dans ton prochain projet. Il va dans le AGENTS.md du projet.</p>
       <p>On n'y met pas non plus de procédures détaillées, comme ta façon de rédiger un compte rendu. C'est le rôle d'un skill, vu en partie 1 : il est chargé quand la tâche en a besoin. Dans ton fichier personnel, la même procédure serait relue à chaque session, dans chaque projet, et le contraindrait trop fort, même là où elle ne sert à rien.</p>
       <p>Ces règles orientent son comportement. Elles ne remplacent ni les sources ni ton jugement.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="L'AGENTS.md du projet">
+  <section class="slide" data-section="3" aria-label="L'AGENTS.md du projet" data-topic="Partager les règles de l’équipe">
     <h2>AGENTS.md du projet : les règles de l'équipe</h2>
     <div class="sheet-layout">
       <div class="sheet"><b>AGENTS.md du projet</b><span class="heading">## Vocabulaire</span><span>Magasinier. Jamais opérateur,</span><span>agent ni préparateur.</span><span class="heading">## Organisation</span><span>Sources dans sources.md,</span><span>décisions dans decisions.md.</span><span class="heading">## Transcriptions de réunion</span><span>Mets à jour questions-ouvertes.md.</span><span>Jamais presentation.md :</span><span>je la mets à jour à la main.</span></div>
@@ -1465,11 +1541,11 @@
       </div>
     </div>
     <aside class="notes">
-      <p>Le AGENTS.md du projet vit dans le dépôt. On y met les règles générales propres au projet, celles sur lesquelles on s'est accordé avec l'équipe.</p>
-      <p>Le vocabulaire : ton équipe dit « magasinier », il écrit « magasinier ». C'est la parade au dernier travers : un mot par notion, et les mots à ne pas utiliser.</p>
-      <p>La manière de s'organiser : où vont les sources, les entretiens, les décisions et leur pourquoi, les questions ouvertes. Tu peux lui demander de proposer une organisation, puis la valider avec l'équipe.</p>
-      <p>Les règles de travail : quand tu lui donnes la transcription d'une réunion, il met à jour les documents de travail, comme les questions ouvertes. Mais surtout pas la présentation générale du projet : celle-là, tu la tiens à la main. Une règle d'équipe typique : ce qu'il peut modifier seul, et ce qui reste à l'humain.</p>
-      <p>Comme il est dans le dépôt, il est partagé et versionné : chaque membre de l'équipe, et chaque session de son agent, part des mêmes règles. Une règle ajoutée passe par une PR, relue comme le reste.</p>
+      <p>Le AGENTS.md du projet vit dans le dépôt. On y met <strong>les règles générales propres au projet</strong>, celles sur lesquelles on s'est accordé avec l'équipe.</p>
+      <p><strong>Le vocabulaire</strong> : ton équipe dit « magasinier », il écrit « magasinier ». C'est la parade au dernier travers : un mot par notion, et les mots à ne pas utiliser.</p>
+      <p><strong>La manière de s'organiser</strong> : où vont les sources, les entretiens, les décisions et leur pourquoi, les questions ouvertes. Tu peux lui demander de proposer une organisation, puis la valider avec l'équipe.</p>
+      <p><strong>Les règles de travail</strong> : quand tu lui donnes la transcription d'une réunion, il met à jour les documents de travail, comme les questions ouvertes. Mais surtout pas la présentation générale du projet : celle-là, tu la tiens à la main. Une règle d'équipe typique : ce qu'il peut modifier seul, et ce qui reste à l'humain.</p>
+      <p>Comme il est dans le dépôt, il est <strong>partagé et versionné</strong> : chaque membre de l'équipe, et chaque session de son agent, part des mêmes règles. Une règle ajoutée passe par une PR, relue comme le reste.</p>
     </aside>
   </section>
 
@@ -1489,9 +1565,9 @@
     </div>
     <aside class="notes">
       <p>Tout n'a pas à être dans AGENTS.md. Il le relit au début de chaque session : chaque ligne occupe une place sur son bureau, et se paie, à chaque fois. Même les consignes qui ne serviront jamais dans cette session.</p>
-      <p>Alors on le garde court, et on fait des liens. Le détail vit dans d'autres fichiers, et AGENTS.md dit quand les ouvrir : le glossaire avant de rédiger, la procédure des comptes rendus quand tu lui donnes une transcription, les sources quand il doit citer un chiffre.</p>
+      <p>Alors <strong>on le garde court, et on fait des liens</strong>. Le détail vit dans d'autres fichiers, et <strong>AGENTS.md dit quand les ouvrir</strong> : le glossaire avant de rédiger, la procédure des comptes rendus quand tu lui donnes une transcription, les sources quand il doit citer un chiffre.</p>
       <p>Aujourd'hui, tu lui demandes de synthétiser les entretiens : il ouvre le glossaire, et laisse le reste fermé. Son bureau reste dégagé pour le travail.</p>
-      <p>Un lien peut même pointer vers un autre dépôt. Avec les accès nécessaires et la consigne de le consulter, l'agent des devs peut s'appuyer sur ta discovery. Exemple vécu : une brique est remplacée par une autre dans la discovery, et le code suit, en une PR.</p>
+      <p>Un lien peut même pointer vers <strong>un autre dépôt</strong>. Avec les accès nécessaires et la consigne de le consulter, l'agent des devs peut s'appuyer sur ta discovery. Exemple vécu : une brique est remplacée par une autre dans la discovery, et le code suit, en une PR.</p>
     </aside>
   </section>
 
@@ -1501,12 +1577,12 @@
     <p class="chapter-eyebrow">Bravo&nbsp;!</p>
     <p class="chapter-title">Ton IA est équipée, onboardée et <span class="chapter-accent">bien éduquée</span>.</p>
     <aside class="notes">
-      <p>Les trois étapes sont faites. Tu l'as équipée : tu as les bons outils, et tu sais ce que chacun permet. Tu l'as onboardée : tu travailles avec elle sur ton projet, cycle après cycle. Et tu l'as éduquée : ses travers sont corrigés à la source, dans tes fichiers de consignes.</p>
-      <p>Bravo : c'est lui qui applaudit, mais c'est toi qui as fait le travail.</p>
+      <p>Les trois étapes sont faites. Tu l'as <strong>équipée</strong> : tu as les bons outils, et tu sais ce que chacun permet. Tu l'as <strong>onboardée</strong> : tu travailles avec elle sur ton projet, cycle après cycle. Et tu l'as <strong>éduquée</strong> : ses travers sont corrigés à la source, dans tes fichiers de consignes.</p>
+      <p>Bravo : c'est lui qui applaudit, mais <strong>c'est toi qui as fait le travail</strong>.</p>
     </aside>
   </section>
 
-  <section class="slide" aria-label="Pour aller plus loin">
+  <section class="slide" aria-label="Pour aller plus loin" data-topic="Pour aller plus loin">
     <h2>Pour aller plus loin</h2>
     <ul class="next-steps">
       <li class="next-card">
@@ -1515,7 +1591,7 @@
         <p>D'autres collègues : une part du travail, ou un regard neuf.</p>
       </li>
       <li class="next-card">
-        <span class="next-art"><span class="mini-pill">Claude Opus 5.5 ▾</span><span class="effort"><span>Faible</span><span class="current">Moyenne</span><span>Élevée</span></span></span>
+        <span class="next-art"><span class="mini-pill">Modèle ▾</span><span class="effort"><span>Faible</span><span class="current">Moyenne</span><span>Élevée</span></span></span>
         <h3>Le bon modèle</h3>
         <p>Plus ou moins intelligent, plus ou moins de réflexion.</p>
       </li>
@@ -1543,12 +1619,12 @@
     </ul>
     <aside class="notes">
       <p>Des pistes à explorer quand les bases sont en place. Il y en a bien d'autres : ces outils bougent tous les mois.</p>
-      <p>Les sous-agents. Un agent peut en appeler d'autres : vois-les comme d'autres collègues, équipés comme lui, chacun avec son propre bureau. Il leur confie une part du travail et ne garde que leur synthèse. Et un sous-agent part d'un bureau vide : c'est un regard neuf, idéal pour relire.</p>
-      <p>Le bon modèle. Certains modèles sont plus intelligents, d'autres plus rapides et moins chers. Et beaucoup ont un réglage d'effort : plus il réfléchit, meilleure est la réponse sur un sujet difficile, mais plus elle est lente et coûteuse. Les noms changent vite : ceux de la slide sont des exemples.</p>
-      <p>Tes propres skills. En partie 1, tu as utilisé ceux de l'entreprise. Ta procédure de compte rendu, celle qu'on a sortie de ton AGENTS.md, peut devenir ton skill : écrite une fois, chargée seulement quand il en a besoin.</p>
-      <p>De nouveaux outils. Sa télécommande s'étend : des connecteurs, souvent appelés MCP, lui donnent accès à Jira, Figma, ou aux outils internes de ton entreprise. Toujours avec tes droits, et si tu l'autorises.</p>
-      <p>Plusieurs sessions en parallèle. Une session par sujet, chacune avec son cycle. Les outils donnent à chacune sa propre copie du projet, pour qu'elles ne se marchent pas dessus.</p>
-      <p>Les automatisations. Un agent peut travailler sans que tu sois là : préparer le compte rendu chaque lundi, faire une veille, avancer une tâche en arrière-plan. Tu te souviens de la « ferme d'agents » sur LinkedIn ? Voilà ce qu'il y a derrière : les mêmes bases, appliquées en continu.</p>
+      <p><strong>Les sous-agents.</strong> Un agent peut en appeler d'autres : vois-les comme d'autres collègues, équipés comme lui, chacun avec son propre bureau. Il leur confie une part du travail et ne garde que leur synthèse. Et un sous-agent part d'un bureau vide : c'est un regard neuf, idéal pour relire.</p>
+      <p><strong>Le bon modèle.</strong> Pour reformuler un texte court, un modèle rapide peut suffire. Pour comparer des entretiens qui se contredisent, tu peux essayer un effort de réflexion plus élevé et vérifier ce que ça change.</p>
+      <p><strong>Tes propres skills.</strong> En partie 1, tu as utilisé ceux de l'entreprise. Ta procédure de compte rendu, celle qu'on a sortie de ton AGENTS.md, peut devenir ton skill : écrite une fois, chargée seulement quand il en a besoin.</p>
+      <p><strong>De nouveaux outils.</strong> Sa télécommande s'étend : des connecteurs, souvent appelés MCP, lui donnent accès à Jira, Figma, ou aux outils internes de ton entreprise. Toujours avec tes droits, et si tu l'autorises.</p>
+      <p><strong>Plusieurs sessions en parallèle.</strong> Une session par sujet, chacune avec son cycle. Les outils donnent à chacune sa propre copie du projet, pour qu'elles ne se marchent pas dessus.</p>
+      <p><strong>Les automatisations.</strong> Un agent peut travailler sans que tu sois là : préparer le compte rendu chaque lundi, faire une veille, avancer une tâche en arrière-plan. Tu te souviens de la « ferme d'agents » sur LinkedIn ? Voilà ce qu'il y a derrière : les mêmes bases, appliquées en continu.</p>
     </aside>
   </section>
 
@@ -1567,13 +1643,13 @@
     </div>
     <aside class="notes">
       <p>Son efficacité dépend de deux choses : l'agent, et la donnée qu'il a à disposition.</p>
-      <p>L'agent apporte l'intelligence : il raisonne, rédige, synthétise. Mais il ne sait que ce qu'on lui donne.</p>
-      <p>La donnée de ton projet, tes entretiens, tes décisions, le contexte de ton équipe : le seul à pouvoir la fournir, c'est toi. Sans elle, même le meilleur modèle comble avec des généralités. C'est l'onboarding de la partie 2.</p>
+      <p><strong>L'agent apporte l'intelligence</strong> : il raisonne, rédige, synthétise. Mais il ne sait que ce qu'on lui donne.</p>
+      <p><strong>La donnée de ton projet</strong>, tes entretiens, tes décisions, le contexte de ton équipe : le seul à pouvoir la fournir, c'est toi. Sans elle, même le meilleur modèle comble avec des généralités. C'est l'onboarding de la partie 2.</p>
     </aside>
   </section>
 
-  <section class="slide" aria-label="Un coût d'entrée, vite rattrapé">
-    <h2>Un coût d'entrée, vite rattrapé</h2>
+  <section class="slide" aria-label="Ce que tu réutilises d’un projet à l’autre">
+    <h2>Ce que tu réutilises d’un projet à l’autre</h2>
     <div class="project-rooms">
       <figure class="project-room">
         <div class="session-room">
@@ -1601,13 +1677,13 @@
     </div>
     <aside class="notes">
       <p>Fournir la donnée a un coût : c'est le coût d'entrée.</p>
-      <p>Souviens-toi de la pièce de session. Sur ton premier projet, le mur est vide : tu y mets tout. Ta façon de travailler, être concis, le format de tes slides. Le contexte de ton équipe. Et ton sujet. Les premiers jours, ça prend du temps, mais c'est vite rattrapé : une fois écrit, chaque session repart de là, sans que tu aies à le redire.</p>
-      <p>Sur le projet suivant, le mur est déjà presque plein. Tes préférences sont dans ton AGENTS.md, le format de tes slides dans ton skill, et le contexte de l'équipe, tu le reprends du projet précédent.</p>
-      <p>Il ne reste que le nouveau sujet : la donnée que toi seul peux lui fournir. C'est là que va ton temps.</p>
+      <p>Souviens-toi de la pièce de session. <strong>Sur ton premier projet</strong>, le mur est vide : tu y mets tout. Ta façon de travailler, être concis, le format de tes slides. Le contexte de ton équipe. Et ton sujet. Ça prend du temps au départ. Une fois ces éléments écrits, tu peux les réutiliser.</p>
+      <p><strong>Sur le projet suivant</strong>, le mur est déjà presque plein. Tes préférences sont dans ton AGENTS.md, le format de tes slides dans ton skill, et le contexte de l'équipe, tu le reprends du projet précédent.</p>
+      <p>Il ne reste que <strong>le nouveau sujet</strong> : la donnée que toi seul peux lui fournir. C'est là que va ton temps.</p>
     </aside>
   </section>
 
-  <section class="slide" aria-label="La priorité : la connaissance commune">
+  <section class="slide" aria-label="La priorité : la connaissance commune" data-topic="Partager les connaissances">
     <h2>La priorité : la connaissance commune</h2>
     <figure class="common-scene">
       <div class="common-wall">
@@ -1623,13 +1699,13 @@
     </figure>
     <aside class="notes">
       <p>Jusqu'ici, on a parlé de ton mur à toi. Passons à l'échelle de l'équipe, et de l'entreprise.</p>
-      <p>Chaque chose écrite par l'un sert à tous : le glossaire, les décisions et leur pourquoi, ta discovery, les skills de l'équipe, les retours utilisateurs. Chaque session de chaque collègue repart de là. L'agent des devs peut lire ta discovery, le tien peut lire leurs choix d'architecture.</p>
+      <p><strong>Chaque chose écrite par l'un sert à tous</strong> : le glossaire, les décisions et leur pourquoi, ta discovery, les skills de l'équipe, les retours utilisateurs. Chaque session de chaque collègue repart de là. L'agent des devs peut lire ta discovery, le tien peut lire leurs choix d'architecture.</p>
       <p>Plus ce mur commun s'enrichit, plus l'IA devient pertinente, pour tout le monde, et au fil du temps. C'est un écosystème : chacun y contribue, chacun en profite.</p>
-      <p>Souviens-toi de la formule : l'agent, et la donnée. Le modèle n'apprend pas de vous : d'une session à l'autre, il ne retient rien. Ce qui rend ses réponses meilleures, c'est la connaissance que vous lui apportez, et elle ne progresse que si vous l'écrivez et la partagez. Si tu veux être performant avec l'IA, c'est la priorité : faire monter la connaissance commune, avant de courir après le dernier modèle.</p>
+      <p>Souviens-toi de la formule : l'agent, et la donnée. Écrire une décision dans un fichier ne réentraîne pas le modèle. Ça permet à chacun de <strong>retrouver la même décision</strong>, quel que soit son outil. Ce qui rend ses réponses meilleures, c'est la connaissance que vous lui apportez, et elle ne progresse que si vous l'écrivez et la partagez. Si tu veux être performant avec l'IA, c'est la priorité : <strong>faire monter la connaissance commune</strong>, avant de courir après le dernier modèle.</p>
     </aside>
   </section>
 
-  <section class="slide with-mascot" aria-label="Mets les mains dedans">
+  <section class="slide with-mascot" aria-label="Mets les mains dedans" data-topic="Expérimenter">
     <img class="mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
     <div class="stack">
       <h2>Mets les mains dedans</h2>
@@ -1646,31 +1722,53 @@
     </div>
     <aside class="notes">
       <p>Tu as les bases. La suite, c'est à toi de la construire, en mettant les mains dedans.</p>
-      <p>Expérimente, sur tes vrais sujets. Cette présentation te donne un point de départ ; c'est en l'utilisant que tu te feras ta propre expérience, et que tu sauras ce qu'il vaut pour toi.</p>
-      <p>Jauge-le. Observe son comportement : ce qu'il fait bien, là où il se trompe, comment il réagit à une demande floue ou quand tu le contredis. Tu sauras quoi lui confier, et quoi vérifier de près.</p>
-      <p>Forme-le comme tu le souhaites. Un travers que tu repères devient une consigne ; une procédure que tu répètes devient un skill.</p>
-      <p>Et si tu le considères vraiment comme un collègue, tu as déjà, au moins en partie, les compétences pour le former : le relationnel, la pédagogie. Expliquer le contexte, dire ce que tu attends, corriger sans tout refaire toi-même : tu le fais déjà avec un humain.</p>
+      <p><strong>Expérimente</strong>, sur tes vrais sujets. Cette présentation te donne un point de départ ; c'est en l'utilisant que tu te feras ta propre expérience, et que tu sauras ce qu'il vaut pour toi.</p>
+      <p><strong>Jauge-le</strong>. Observe son comportement : ce qu'il fait bien, là où il se trompe, comment il réagit à une demande floue ou quand tu le contredis. Tu sauras quoi lui confier, et quoi vérifier de près.</p>
+      <p><strong>Forme-le</strong> comme tu le souhaites. Un travers que tu repères devient une consigne ; une procédure que tu répètes devient un skill.</p>
+      <p>Et si tu le considères vraiment comme un collègue, tu as déjà, au moins en partie, les compétences pour le former : <strong>le relationnel, la pédagogie</strong>. Expliquer le contexte, dire ce que tu attends, corriger sans tout refaire toi-même : tu le fais déjà avec un humain.</p>
     </aside>
   </section>
 
-  <section class="slide finale" aria-label="À toi de jouer">
+  <section class="slide finale" aria-label="À toi de jouer" data-topic="Auteur et réutilisation">
+    <div class="author">
+      <img class="portrait" src="assets/maxime-ghignet.jpeg" alt="Portrait de Maxime GHIGNET" loading="lazy">
+      <img class="signature" src="assets/maxime-signature-horizontal-couleur.svg" alt="Maxime GHIGNET, MGH Consulting">
+    </div>
     <div class="team-scene">
       <img class="team" src="assets/mascot/10-team-hello.svg" alt="Quatre collègues équipés, côte à côte, nous font coucou de la main, chacun avec sa coiffure et ses baskets.">
       <span class="thanks-bubble">Merci&nbsp;!</span>
     </div>
     <h1>À toi de <span class="good-text">jouer</span>.</h1>
-    <p class="lead">Des questions&nbsp;?</p>
+    <p class="lead"><strong>Consultant indépendant · Produit &amp; Tech</strong><br>Des équipes plus autonomes,<br>des organisations plus efficaces.</p>
+    <a href="https://www.linkedin.com/in/mghignet/" target="_blank" rel="noopener">Me retrouver sur LinkedIn ↗</a>
     <aside class="notes">
-      <p>Au début, il disait bonjour, les mains vides. Le voilà prêt, et il n'est plus seul : il a des collègues, équipés comme lui.</p>
-      <p>Deux réflexes pour démarrer. Ce n'est pas un moteur de recherche : plutôt que d'aller chercher toi-même, demande-lui comment faire, et fais-le faire. Et la courbe d'apprentissage est longue quand on est seul : partage tes pratiques, tes consignes, tes skills avec ton équipe.</p>
-      <p>À toi de jouer : présente-lui ton projet. Merci, et place aux questions.</p>
+      <p>Au début, il disait bonjour, les mains vides. Le voilà prêt, et il n’est plus seul. <strong>Présente-lui ton projet</strong> et partage avec ton équipe les consignes qui vous sont utiles.</p>
+      <p>Je suis <strong>Maxime GHIGNET</strong>, consultant indépendant. J’aide les équipes Produit &amp; Tech à <strong>gagner en autonomie</strong> et les organisations à travailler plus efficacement. L’IA est un des moyens d’y parvenir.</p>
+      <p>Une question ou un retour d’expérience ? <a href="https://www.linkedin.com/in/mghignet/" target="_blank" rel="noopener">Retrouve-moi sur LinkedIn ↗</a></p>
+      <p><strong>Partage et réutilisation</strong></p>
+      <p>Tu peux partager gratuitement cette présentation. Ton équipe peut aussi copier et présenter tout ou partie des slides en interne, en gardant la signature qui y figure.</p>
+      <p>La vente de ces supports et leur utilisation dans une prestation payante, même en partie, nécessitent mon accord préalable. Cela inclut les formations, les conférences et les missions de conseil facturées à un client.</p>
     </aside>
   </section>
 
   <div id="counter"></div>
 </div>
 <div id="progress"></div>
-<div id="notes" aria-live="polite"><div id="notes-text"></div></div>
+</div>
+  <div id="actions" class="reader-bar">
+    <button id="toggle-notes" aria-controls="notes" aria-expanded="true"><span>Masquer les notes</span> <kbd>N</kbd></button>
+    <button id="copy-link" aria-live="polite">Copier le lien</button>
+  </div>
+  <aside id="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title" aria-live="polite"></h2>
+    <div id="notes-text"></div>
+  </aside>
+</main>
+<nav id="navigation" class="reader-bar" aria-label="Navigation">
+  <button id="previous">← Précédente</button>
+  <span id="position"></span>
+  <button id="next">Suivante →</button>
+</nav>
 
 <script>
   const EQUIPMENT = [
@@ -1694,6 +1792,8 @@
   const progress = document.getElementById("progress");
   const notesText = document.getElementById("notes-text");
   const slides = [...document.querySelectorAll(".slide")];
+  const contents = document.getElementById("contents");
+  const copyLink = document.getElementById("copy-link");
 
   // Les slides du cycle montrent la même boucle : étapes passées, en cours, à venir. « overview » : aucune étape marquée ; « loop » : toutes faites, retour en jaune.
   const COMPACT_RING = { width: 560, height: 540, cx: 280, cy: 270, rx: 170, ry: 235, angles: [-90, -28, 10, 52, 128, 170, 208], arrowAngles: [-47, -9, 31, 90, 149, 189, 227] };
@@ -1763,21 +1863,42 @@
     cycleSteps.append(item);
   });
 
+  function buildContents() {
+    const links = contents.querySelector("nav");
+    const groups = ["Pour commencer", ...SECTION_LABELS.map((label, i) => `${i + 1} · ${label}`), "Pour finir"];
+    slides.forEach((slide, index) => {
+      if (index === 0 || slide.classList.contains("chapter")) {
+        const heading = document.createElement("h3");
+        heading.innerHTML = `<span class="good-text">${groups[slide.dataset.section || 0]}</span>`;
+        links.append(heading);
+      }
+      if (!slide.dataset.topic) return;
+      const link = document.createElement("a");
+      link.href = `#${index + 1}`;
+      link.textContent = slide.dataset.topic;
+      const number = document.createElement("span");
+      number.textContent = index + 1;
+      link.append(number);
+      links.append(link);
+    });
+  }
+
   let currentIndex = 0;
 
   const stepsOf = (slide) => [...slide.querySelectorAll(".step")];
 
-  // Same ratio as the width of #notes in the CSS.
-  const NOTES_WIDTH_RATIO = 0.38;
+  const reader = document.getElementById("reader");
+  const viewport = document.getElementById("viewport");
+  const notes = document.getElementById("notes");
+  const notesButton = document.getElementById("toggle-notes");
+  const previous = document.getElementById("previous");
+  const next = document.getElementById("next");
+  const isPresenting = () => document.body.classList.contains("presenting");
 
-  function fitStageToWindow() {
-    const isNotesOpen = document.body.classList.contains("notes-open");
-    const availableWidth = isNotesOpen ? window.innerWidth * (1 - NOTES_WIDTH_RATIO) : window.innerWidth;
-    const scale = Math.min(availableWidth / 1280, window.innerHeight / 720);
-    stage.style.transform = `scale(${scale})`;
-    stage.style.left = `${(availableWidth - 1280 * scale) / 2}px`;
-    stage.style.top = `${(window.innerHeight - 720 * scale) / 2}px`;
-  }
+  new ResizeObserver(() => {
+    const scale = Math.min(viewport.clientWidth / stage.offsetWidth, viewport.clientHeight / stage.offsetHeight);
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }).observe(viewport);
 
   function updateTracker(slide) {
     const section = Number(slide.dataset.section || 0);
@@ -1814,51 +1935,93 @@
     });
   }
 
-  function showNotesOf(slide) {
-    const notes = slide.querySelector("aside.notes");
-    notesText.innerHTML = notes ? notes.innerHTML : '<p class="empty">Pas de notes pour cette slide.</p>';
-  }
-
-  // ?notes in the URL keeps the notes open on reload or when sharing the link.
   function toggleNotes() {
-    const isOpen = document.body.classList.toggle("notes-open");
-    const url = new URL(location.href);
-    if (isOpen) url.searchParams.set("notes", ""); else url.searchParams.delete("notes");
-    history.replaceState(null, "", url);
-    fitStageToWindow();
+    if (isPresenting()) {
+      togglePresentation();
+      if (!notes.hidden) return;
+    }
+    notes.hidden = !notes.hidden;
+    notesButton.setAttribute("aria-expanded", String(!notes.hidden));
+    notesButton.querySelector("span").textContent = notes.hidden ? "Afficher les notes" : "Masquer les notes";
+    reader.scrollTop = 0;
   }
 
-  function showSlide(index, revealAllSteps) {
+  function togglePresentation() {
+    const presenting = document.body.classList.toggle("presenting");
+    showSlide(currentIndex, !presenting);
+  }
+
+  function showSlide(index, revealAllSteps = !isPresenting()) {
     currentIndex = index;
     slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
     stepsOf(slides[index]).forEach((step) => step.classList.toggle("shown", revealAllSteps));
     updateTracker(slides[index]);
     updateInventory(slides[index]);
     updateCycle(slides[index]);
-    showNotesOf(slides[index]);
+    document.getElementById("notes-title").textContent = slides[index].ariaLabel;
+    copyLink.textContent = "Copier le lien";
+    notesText.innerHTML = slides[index].querySelector("aside.notes").innerHTML;
+    reader.scrollTop = 0;
+    notes.scrollTop = 0;
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
     counter.textContent = `${index + 1} / ${slides.length}`;
+    document.getElementById("position").textContent = counter.textContent;
     progress.style.width = `${((index + 1) / slides.length) * 100}%`;
     history.replaceState(null, "", `#${index + 1}`);
   }
 
   function goForward() {
     const nextHiddenStep = stepsOf(slides[currentIndex]).find((step) => !step.classList.contains("shown"));
-    if (nextHiddenStep) return nextHiddenStep.classList.add("shown");
-    if (currentIndex < slides.length - 1) showSlide(currentIndex + 1, false);
+    if (isPresenting() && nextHiddenStep) return nextHiddenStep.classList.add("shown");
+    if (currentIndex < slides.length - 1) showSlide(currentIndex + 1);
   }
 
   function goBack() {
     const shownSteps = stepsOf(slides[currentIndex]).filter((step) => step.classList.contains("shown"));
-    if (shownSteps.length > 0) return shownSteps.at(-1).classList.remove("shown");
+    if (isPresenting() && shownSteps.length > 0) return shownSteps.at(-1).classList.remove("shown");
     if (currentIndex > 0) showSlide(currentIndex - 1, true);
   }
 
+  buildContents();
+  document.getElementById("open-contents").addEventListener("click", () => {
+    contents.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    const link = contents.querySelector(`a[href="#${currentIndex + 1}"]`);
+    link?.setAttribute("aria-current", "page");
+    contents.showModal();
+    if (link) link.scrollIntoView({ block: "center" });
+    else contents.scrollTop = 0;
+  });
+  contents.addEventListener("click", (event) => {
+    if (event.target.closest("a") || event.clientX > contents.getBoundingClientRect().right) contents.close();
+  });
+
+  copyLink.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      copyLink.textContent = "Lien copié ✓";
+      setTimeout(() => { copyLink.textContent = "Copier le lien"; }, 1800);
+    } catch {
+      window.prompt("Copie le lien de cette slide", location.href);
+    }
+  });
+
+  previous.addEventListener("click", goBack);
+  next.addEventListener("click", goForward);
+  notesButton.addEventListener("click", toggleNotes);
+  document.getElementById("present").addEventListener("click", togglePresentation);
+  viewport.addEventListener("click", (event) => {
+    if (isPresenting() && !event.target.closest("a") && !window.getSelection().toString()) togglePresentation();
+  });
+
   document.addEventListener("keydown", (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (contents.open || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.target.closest("button, a") && [" ", "Enter"].includes(event.key)) return;
     if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) goForward();
     else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(event.key)) goBack();
-    else if (event.key === "Home") showSlide(0, false);
+    else if (event.key === "Home") showSlide(0);
     else if (event.key === "End") showSlide(slides.length - 1, true);
+    else if (event.key.toLowerCase() === "p" || (event.key === "Escape" && isPresenting())) togglePresentation();
     else if (event.key.toLowerCase() === "n") toggleNotes();
     else if (event.key.toLowerCase() === "f") {
       if (document.fullscreenElement) document.exitFullscreen();
@@ -1867,22 +2030,25 @@
     event.preventDefault();
   });
 
-  let swipeStartX = null;
-  document.addEventListener("touchstart", (event) => { swipeStartX = event.touches[0].clientX; });
-  document.addEventListener("touchend", (event) => {
-    if (swipeStartX === null) return;
-    const deltaX = event.changedTouches[0].clientX - swipeStartX;
-    swipeStartX = null;
-    if (Math.abs(deltaX) < 50) return;
+  let swipeStart;
+  viewport.addEventListener("touchstart", (event) => {
+    swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+  });
+  viewport.addEventListener("touchend", (event) => {
+    if (!swipeStart || window.visualViewport?.scale > 1) return;
+    const deltaX = event.changedTouches[0].clientX - swipeStart.clientX;
+    const deltaY = event.changedTouches[0].clientY - swipeStart.clientY;
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
     if (deltaX < 0) goForward(); else goBack();
   });
 
-  window.addEventListener("resize", fitStageToWindow);
-  document.body.classList.toggle("notes-open", new URLSearchParams(location.search).has("notes"));
-  fitStageToWindow();
+  function showLinkedSlide() {
+    const index = Number(location.hash.slice(1)) - 1;
+    showSlide(Number.isInteger(index) && slides[index] ? index : 0, true);
+  }
 
-  const slideFromHash = Number(location.hash.slice(1)) - 1;
-  showSlide(slideFromHash >= 0 && slideFromHash < slides.length ? slideFromHash : 0, slideFromHash > 0);
+  window.addEventListener("hashchange", showLinkedSlide);
+  showLinkedSlide();
 </script>
 </body>
 </html>
