@@ -413,9 +413,7 @@
   /* Fichiers et arborescences : du texte brut, lu tel quel. */
   .files { font-family: var(--mono); font-size: 17px; line-height: 1.2; white-space: pre; text-align: left; background: var(--tint); border-radius: 12px; padding: 12px 20px; }
   .files .hint-text { color: var(--muted); }
-  /* La fenêtre de contexte comme un bureau qui se remplit ; le repère marque où la qualité commence à baisser. */
-  .context-meter { position: relative; height: 28px; border-radius: 14px; margin: 26px 0 4px; background: linear-gradient(to right, var(--highlight) 0 25%, color-mix(in srgb, var(--alert) 45%, transparent) 25% 80%, var(--line) 80%); }
-  .meter-mark { position: absolute; left: 25%; top: -24px; bottom: -6px; border-left: 2.5px solid var(--ink); padding-left: 8px; font-size: 14px; font-weight: 600; }
+  .context-meter { height: 28px; border-radius: 14px; margin: 10px 0 4px; background: linear-gradient(to right, var(--line), var(--highlight), var(--alert)); }
   .meter-legend { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); }
 
   .review-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -854,7 +852,7 @@
   <section class="slide statement" aria-label="La promesse">
     <p class="big">Alors, faut-il utiliser l'IA ? Si oui, <span class="good-text">comment</span> ?</p>
     <aside class="notes">
-      <p>À la fin de cette présentation, tu sauras lancer un projet qui exploite vraiment l'IA, sur l'un de tes propres sujets de discovery.</p>
+      <p>On va préparer la réunion de lundi avec un agent IA. Tu pourras ensuite reprendre la même démarche sur tes sujets produit, par exemple pour faire la synthèse de tes entretiens utilisateurs.</p>
       <p>Pourquoi maintenant ? Côté dev, beaucoup ont déjà pris le virage. Côté produit, on en est encore souvent à la question-réponse.</p>
       <p>Pas de cours technique ici : je te montre par où commencer, et ce que ça donne concrètement.</p>
     </aside>
@@ -958,7 +956,7 @@
           <span class="chips example"><span class="chips-label">Exemples</span><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">GitHub Copilot</span></span>
         </div>
         <div class="tools step">
-          <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Agir dans <strong>tout ce à quoi tu as accès</strong></span></li></ul></div>
+          <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Agir dans <strong>les outils autorisés</strong></span></li></ul></div>
           <div class="tool-groups">
             <div>
               <span class="chips-label">Tes outils</span>
@@ -971,7 +969,7 @@
               </ul>
             </div>
             <div>
-              <span class="chips-label">Tout le web, via ton navigateur</span>
+              <span class="chips-label">Le web, via ton navigateur</span>
               <div class="browser" style="--i:5"><span class="browser-bar"><i></i><i></i><i></i></span><span class="browser-page">leboncoin</span></div>
             </div>
           </div>
@@ -981,8 +979,8 @@
     <aside class="notes">
       <p>Du coup, on lui permet d'agir : on lui donne un corps et une télécommande. Ajoute-lui un corps, tu obtiens un agent. On est passé du LLM au RAG, puis à l'agent.</p>
       <p>Ce corps, c'est le harnais : un programme qui relance le LLM en boucle. Il lit et écrit des fichiers, lance des commandes, regarde le résultat, puis recommence. LLM + harnais = un agent. Un même harnais peut faire tourner plusieurs LLM.</p>
-      <p>Et surtout, il se branche sur les outils que tu utilises déjà, exactement comme toi : Google Drive, Miro, Slack, Figma, GitHub… On appelle ça des connecteurs. Pour tout le reste, il passe par ton navigateur : il peut chercher une annonce sur Leboncoin comme tu le ferais.</p>
-      <p>Retiens ça : tu peux le faire agir dans tout ce à quoi tu as accès. Mais seulement si tu l'autorises : c'est toi qui choisis à quoi tu le branches, et ce qu'il a le droit d'y faire.</p>
+      <p>Selon les outils disponibles, tu peux lui donner accès à Google Drive, Miro, Slack, Figma ou GitHub via des connecteurs. Certains agents peuvent aussi utiliser un navigateur, par exemple pour chercher une annonce sur Leboncoin.</p>
+      <p>Limite les accès à ce qui est utile et autorisé dans ton entreprise. Pour préparer une réunion, il peut avoir besoin de lire le dernier compte rendu. A-t-il besoin de pouvoir le modifier ?</p>
     </aside>
   </section>
 
@@ -1044,13 +1042,13 @@
       <h2>Donne-lui un guide : les skills</h2>
       <p class="lead">Une recette écrite pour une tâche précise.</p>
       <span class="chips example"><span class="chips-label">Exemples</span><span class="chip">Synthétiser des entretiens</span><span class="chip">Rédiger une user story</span><span class="chip">Écrire un compte rendu</span></span>
-      <div class="usages scene"><div><span class="usages-label">Usages</span><ul><li><span>Même travail, à chaque fois</span></li><li><span>Bien fait, au même format</span></li></ul></div><img src="assets/mascot/04-skills-cook.svg" alt="Le collègue tient ta fiche de recette d'une main et fait sauter une crêpe avec sa poêle de l'autre, ravi."></div>
+      <div class="usages scene"><div><span class="usages-label">Usages</span><ul><li><span>Une méthode commune</span></li><li><span>Un format réutilisable</span></li></ul></div><img src="assets/mascot/04-skills-cook.svg" alt="Le collègue tient ta fiche de recette d'une main et fait sauter une crêpe avec sa poêle de l'autre, ravi."></div>
     </div>
     <aside class="notes">
       <p>Donnons-lui un guide. La forme la plus simple, ce sont des recettes : les skills.</p>
       <p>Une procédure écrite pour une tâche précise. Il la suit au lieu d'improviser.</p>
       <p>Imagine-le dans ta cuisine. Demande-lui des crêpes sans rien dire : il prend la première poêle venue, de l'huile au lieu du beurre salé, et fait la pâte à sa façon. Donne-lui ta recette, la poêle en fonte, le beurre salé, la pâte qui repose une heure : il fait tes crêpes, à chaque fois.</p>
-      <p>Tu peux maintenant obtenir le même travail, bien fait, à chaque fois : tes synthèses d'entretiens toujours au même format, avec les mêmes questions posées.</p>
+      <p>Pour tes synthèses d’entretiens, ta recette précise les questions à poser et le format attendu. Tu peux ainsi comparer les réponses. À toi de vérifier qu’elles correspondent aux propos recueillis.</p>
     </aside>
   </section>
 
@@ -1088,17 +1086,16 @@
     </aside>
   </section>
 
-  <section class="slide with-mascot" data-section="1" data-gear="6" aria-label="Le SDLC d'entreprise" data-topic="Appliquer les règles de l’entreprise">
+  <section class="slide with-mascot" data-section="1" data-gear="6" aria-label="Les règles de ton entreprise" data-topic="Appliquer les règles de l’entreprise">
     <img class="mascot" src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise, casquette sur la tête, lève le pouce.">
     <div class="stack">
-      <h2>Rends-le corporate avec la surcouche de ton entreprise</h2>
-      <p class="lead">C'est le SDLC d'entreprise : il surcharge le framework avec <strong>ses conventions, son vocabulaire, ses skills</strong>.</p>
+      <h2>Apprends-lui les règles de ton entreprise</h2>
+      <p class="lead">Ses conventions, son vocabulaire, <strong>ses façons de faire</strong>.</p>
       <div class="usages"><span class="usages-label">Usages</span><ul><li><span>Utiliser le thème de l'entreprise sur tes slides</span></li><li><span>Respecter les conventions de sécurité</span></li></ul></div>
     </div>
     <aside class="notes">
-      <p>Hop : rends-le corporate avec la surcouche de ton entreprise. C'est le SDLC d'entreprise, qui surcharge le framework.</p>
-      <p>La surcouche maison : ses conventions, son vocabulaire, ses skills. On l'installe dans chaque projet, dès le départ.</p>
-      <p>Tu peux maintenant livrer un travail que l'équipe reconnaît comme le sien : nos templates, nos règles, nos mots.</p>
+      <p>Dans ton équipe, comment présente-t-on une décision ? Quels mots emploie-t-on pour parler des clients ? Qui doit valider un document avant sa diffusion ?</p>
+      <p>Donne-lui les règles et les modèles de documents que vous utilisez déjà. Il pourra les reprendre dès le premier projet.</p>
     </aside>
   </section>
 
@@ -1110,7 +1107,7 @@
       <li><img src="assets/mascot/02-harness.svg" alt="Le collègue a un corps et appuie sur le bouton de sa télécommande."><span class="term">Corps (Harnais)</span><span class="gear-unlock"><span>Agir dans tes outils</span></span></li>
       <li><img src="assets/mascot/03-storage.svg" alt="Le collègue enfonce une disquette Git dans son crâne."><span class="term">Mémoire</span><span class="gear-unlock"><span>Prototyper, Vibe coder</span></span></li>
       <li><img src="assets/mascot/05-framework.svg" alt="Le collègue lit un gros manuel, la fiche glissée dedans comme marque-page."><span class="term">Skills</span><span class="gear-unlock"><span>Travailler avec méthode</span></span></li>
-      <li><img src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise lève le pouce."><span class="term">SDLC d'entreprise</span><span class="gear-unlock"><span>Livrer comme l'équipe</span></span></li>
+      <li><img src="assets/mascot/06-sdlc.svg" alt="Le collègue en tenue de l'entreprise lève le pouce."><span class="term">Règles de l’entreprise</span><span class="gear-unlock"><span>Livrer comme l'équipe</span></span></li>
     </ol>
     <aside class="notes">
       <p>Récapitulons : chaque couche répond à la limite de la précédente, et te permet d'en faire plus. Poser des questions, puis agir dans tes outils, vibe coder, travailler avec méthode, et enfin livrer comme l'équipe.</p>
@@ -1161,8 +1158,8 @@
       <p>Première étape : j'ouvre une session. C'est une conversation avec lui, dans le harnais : Claude Code, Codex, Copilot.</p>
       <p>Imagine un nouveau collègue qui entre dans une pièce vide. Dans notre exemple, il n’a pas la conversation d’hier sous les yeux.</p>
       <p>Que faut-il afficher sur les murs pour qu’il puisse travailler ? Les consignes du projet, le dernier compte rendu, les sujets en cours. Même si ton outil peut retrouver certains échanges, garde les décisions importantes là où toute l’équipe peut les relire.</p>
-      <p>Une session a un seul objectif. Aujourd'hui : préparer l'ordre du jour de lundi. Pas « s'occuper des réunions » : un objectif qu'on peut relire et valider.</p>
-      <p>La toute première fois, on crée le dépôt du projet, et la toute première modification y installe la surcouche de l'entreprise, comme on installe un logiciel avant de s'en servir.</p>
+      <p>Je me donne un seul objectif par session. Aujourd'hui : préparer l'ordre du jour de lundi. Pas « s'occuper des réunions » : un objectif qu'on peut relire et valider.</p>
+      <p>La première fois, on crée le dépôt du projet et on y ajoute les règles de l’entreprise.</p>
     </aside>
   </section>
 
@@ -1189,9 +1186,9 @@
     </div>
     <aside class="notes">
       <p>Deuxième étape : je lui parle de mon sujet. C'est là que se fait l'onboarding. Le modèle sait réfléchir, mais il ne sait rien de ton métier : ni tes utilisateurs, ni tes contraintes, ni ce qui a déjà été décidé. Tant que tu ne le lui donnes pas, ou que tu ne lui dis pas où le trouver, il comble avec des généralités.</p>
-      <p>Donne-lui le plus possible : le compte rendu de la dernière réunion, la liste des sujets en cours, et les liens vers tes sources, le tableau sur Drive, le Miro de la rétro. Grâce à son harnais, il sait aller les lire.</p>
+      <p>Pour préparer lundi, donne-lui le dernier compte rendu et la liste des sujets en cours. Avant de joindre un fichier ou d’ouvrir un accès, vérifie que ton entreprise autorise l’usage de cet outil pour ces informations.</p>
       <p>Astuce : parle-lui en vocal. À l'oral, tu donnes naturellement le contexte, les nuances, ce qui t'inquiète. Tu en dis bien plus qu'en tapant, et plus vite.</p>
-      <p>Les premières fois, ça prend du temps. Ce coût d'onboarding est réel, mais il se rentabilise : une fois écrit dans le dépôt, tu n'auras plus à le redire.</p>
+      <p>La première fois, décrire ton contexte prend du temps. En le gardant dans le projet, tu pourras le réutiliser à la prochaine réunion.</p>
     </aside>
   </section>
 
@@ -1209,7 +1206,7 @@
       <p>Un piège, à cette étape : tu lui donnes tout, l'ancien comme le nouveau. La liste des sujets de février et le compte rendu du 3 mars se contredisent sur le lancement, et lui les met au même niveau. Ses réponses mélangent les deux.</p>
       <p>C'est ce qu'on appelle le context poisoning : un document périmé empoisonne ses réponses.</p>
       <p>La parade : dis-lui ce qui fait foi. Pour chaque source, quelle est la référence, et ce qui est obsolète. Ça tient dans un fichier, avec les liens vers chaque source.</p>
-      <p>Tu peux alors lui confier toutes tes sources sans crainte. Et comme il a les liens, tu peux lui dire : retourne voir la liste des sujets, ça a changé.</p>
+      <p>Demande-lui de citer la source de chaque décision. Ici, vérifie que la date du lancement vient bien du compte rendu du 3 mars.</p>
     </aside>
   </section>
 
@@ -1246,7 +1243,7 @@
     <aside class="notes">
       <p>Cinquième étape : je lui demande de commiter et d'ouvrir une PR. Une phrase suffit, il s'occupe de la mécanique.</p>
       <p>Un commit, c’est comme une photo datée de tes modifications. Ton agent partage ensuite cette version sur GitHub et ouvre une PR pour que l’équipe puisse la relire avant de l’adopter.</p>
-      <p>Si tu fermes la conversation, ton brouillon peut rester sur ton ordinateur. Mais si tu l’écrases, comment le retrouver ? Et si un collègue prend le relais demain, comment saura-t-il où tu en es ? Pense à faire les deux, enregistrer ta version puis la partager.</p>
+      <p>Si tu fermes la conversation, ton brouillon peut rester sur ton ordinateur. Mais si tu l’écrases, comment le retrouver ? Et si un collègue prend le relais demain, comment saura-t-il où tu en es ? Enregistre ta version, puis partage-la.</p>
     </aside>
   </section>
 
@@ -1281,15 +1278,14 @@
     <div class="ring-side">
       <p class="side-title">Puis, une session neuve</p>
       <p class="lead">Mais au fait, pourquoi ?</p>
-      <div><div class="context-meter"><span class="meter-mark">repère : ~25 %</span></div><div class="meter-legend"><span>Session neuve</span><span>Plein</span></div></div>
-      <div class="side-cards"><p><strong>Compaction du contexte</strong> : il résume et perd des détails</p><p><strong>Ça coûte</strong> : chaque mot relu se paie, en tokens</p></div>
+      <div><div class="context-meter"></div><div class="meter-legend"><span>Session neuve</span><span>Plein</span></div></div>
+      <div class="side-cards"><p><strong>Quand le bureau déborde</strong>, le résumé peut perdre des détails</p><p><strong>Nouvel objectif</strong>, nouvelle session</p></div>
     </div>
     <aside class="notes">
       <p>L'ordre du jour est mergé. Pour la suite, je n'enchaîne pas dans la même session : j'en ouvre une neuve. Pourquoi ?</p>
       <p>Imagine son bureau. Tout ce qu'il a sous les yeux doit y tenir : le prompt, les fichiers qu'il a lus, toute votre conversation. C'est la fenêtre de contexte, et sa taille est fixe.</p>
-      <p>Quand le bureau déborde, il fait de la place : il résume à sa façon ce qui s'est dit. C'est la compaction. Il choisit ce qu'il garde, des détails importants disparaissent, et il comble les trous en inventant. Bien avant de déborder, la qualité baisse déjà : un repère souvent cité est de ne pas dépasser un quart environ. C'est une recommandation, pas une règle.</p>
-      <p>Et ça coûte : à chaque réponse, il relit tout le bureau. Chaque mot relu se paie, en tokens. Une session longue coûte de plus en plus cher à chaque échange.</p>
-      <p>Comme tout est dans le dépôt, la session neuve ne perd rien : elle relit l'ordre du jour mergé, sur un bureau propre. Le contexte vit dans les fichiers, pas dans la conversation.</p>
+      <p>À mesure que le bureau se remplit, l’outil peut résumer les échanges pour faire de la place. C’est la compaction. Si le résumé oublie que Julie présente le lancement, tu risques de devoir le préciser à nouveau.</p>
+      <p>Avant de changer d’objectif, je vérifie que les décisions importantes figurent dans les fichiers du projet. Pour préparer le compte rendu, la prochaine session pourra repartir de l’ordre du jour validé.</p>
     </aside>
   </section>
 
@@ -1374,11 +1370,11 @@
       </li>
     </ol>
     <aside class="notes">
-      <p>Quatre travers que tu peux observer, un par clic. La liste s'empile à gauche ; à droite, l'exemple du travers dont tu parles. On les distingue par ce qui ne va pas dans le résultat, avant de chercher les parades.</p>
-      <p>Le format : il répond à la bonne question, mais pas de la façon qui te convient. Tu demandes combien d'entretiens parlent de ressaisie, tu reçois trois paragraphes pour retrouver un nombre. Plus largement, il produit surtout du texte, en paragraphes, alors que tu attendais un tableau, un schéma ou un exemple. Le problème est la présentation de la réponse, pas le travail effectué.</p>
-      <p>Le périmètre : il ajoute du travail non demandé. Tu demandes un résumé de l'atelier ; dans la PR, tu trouves le résumé, mais aussi un plan de conduite du changement, une matrice RACI et trois scénarios de déploiement. Même en trois lignes chacun, ces ajouts dépassent la demande. Tout ce qu'il ajoute reste à relire et peut induire en erreur.</p>
-      <p>La complaisance : il répond ce qu'il pense que tu attends. Tu lui demandes si ton hypothèse tient : il te donne raison, alors que cinq entretiens sur douze la contredisent. L'autre face : en relecture, il peut inventer un défaut parce qu'une relecture sans remarque lui semble ratée.</p>
-      <p>Le vocabulaire : ton équipe dit « magasinier ». Lui écrit « opérateur logistique », « agent d'entrepôt », puis « préparateur ». Pour lui, ce sont des synonymes. Pour le lecteur, ce sont trois métiers.</p>
+      <p>Voici quatre travers que tu peux rencontrer. Pour les distinguer, regarde ce qui te gêne dans le résultat.</p>
+      <p><strong>Le format</strong> : il répond à la bonne question, mais pas de la façon qui te convient. Tu demandes combien d'entretiens parlent de ressaisie, tu reçois trois paragraphes pour retrouver un nombre. Plus largement, il produit surtout du texte, en paragraphes, alors que tu attendais un tableau, un schéma ou un exemple. Le problème est la présentation de la réponse, pas le travail effectué.</p>
+      <p><strong>Le périmètre</strong> : il ajoute du travail non demandé. Tu demandes un résumé de l'atelier ; dans la PR, tu trouves le résumé, mais aussi un plan de conduite du changement, une matrice RACI et trois scénarios de déploiement. Même en trois lignes chacun, ces ajouts dépassent la demande. Tout ce qu'il ajoute reste à relire et peut induire en erreur.</p>
+      <p><strong>La complaisance</strong> : il répond ce qu'il pense que tu attends. Tu lui demandes si ton hypothèse tient : il te donne raison, alors que cinq entretiens sur douze la contredisent. L'autre face : en relecture, il peut inventer un défaut parce qu'une relecture sans remarque lui semble ratée.</p>
+      <p><strong>Le vocabulaire</strong> : ton équipe dit « magasinier ». Lui écrit « opérateur logistique », « agent d'entrepôt », puis « préparateur ». Pour lui, ce sont des synonymes. Pour le lecteur, ce sont trois métiers.</p>
       <p>Exemple vécu : dans une PR, il a introduit de lui-même un « réseau de partenaires certifiés » qui n'existait nulle part dans le projet.</p>
       <p>Ces quatre exemples ont un point commun : corriger seulement le document ne suffit pas à guider la session suivante.</p>
     </aside>
@@ -1467,7 +1463,7 @@
             <div class="aw-ask-row"><p class="aw-ask">Synthétise la réunion.</p><span class="aw-num">4</span></div>
           </div>
         </div>
-        <div class="aw-input">Réponds-lui…<span class="aw-model"><span class="aw-num">1</span>Claude Opus 5.5 ▾</span><span class="aw-send">↑</span></div>
+        <div class="aw-input">Réponds-lui…<span class="aw-model"><span class="aw-num">1</span>Modèle ▾</span><span class="aw-send">↑</span></div>
       </div>
       <div class="load-order">
         <div class="load-tier base"><span class="aw-num">1</span><span>Son caractère de base<small>Appris à l'entraînement. Tu choisis le modèle, pas son caractère.</small></span></div>
@@ -1574,7 +1570,7 @@
         <p>D'autres collègues : une part du travail, ou un regard neuf.</p>
       </li>
       <li class="next-card">
-        <span class="next-art"><span class="mini-pill">Claude Opus 5.5 ▾</span><span class="effort"><span>Faible</span><span class="current">Moyenne</span><span>Élevée</span></span></span>
+        <span class="next-art"><span class="mini-pill">Modèle ▾</span><span class="effort"><span>Faible</span><span class="current">Moyenne</span><span>Élevée</span></span></span>
         <h3>Le bon modèle</h3>
         <p>Plus ou moins intelligent, plus ou moins de réflexion.</p>
       </li>
@@ -1603,7 +1599,7 @@
     <aside class="notes">
       <p>Des pistes à explorer quand les bases sont en place. Il y en a bien d'autres : ces outils bougent tous les mois.</p>
       <p>Les sous-agents. Un agent peut en appeler d'autres : vois-les comme d'autres collègues, équipés comme lui, chacun avec son propre bureau. Il leur confie une part du travail et ne garde que leur synthèse. Et un sous-agent part d'un bureau vide : c'est un regard neuf, idéal pour relire.</p>
-      <p>Le bon modèle. Certains modèles sont plus intelligents, d'autres plus rapides et moins chers. Et beaucoup ont un réglage d'effort : plus il réfléchit, meilleure est la réponse sur un sujet difficile, mais plus elle est lente et coûteuse. Les noms changent vite : ceux de la slide sont des exemples.</p>
+      <p>Le bon modèle. Pour reformuler un texte court, un modèle rapide peut suffire. Pour comparer des entretiens qui se contredisent, tu peux essayer un effort de réflexion plus élevé et vérifier ce que ça change.</p>
       <p>Tes propres skills. En partie 1, tu as utilisé ceux de l'entreprise. Ta procédure de compte rendu, celle qu'on a sortie de ton AGENTS.md, peut devenir ton skill : écrite une fois, chargée seulement quand il en a besoin.</p>
       <p>De nouveaux outils. Sa télécommande s'étend : des connecteurs, souvent appelés MCP, lui donnent accès à Jira, Figma, ou aux outils internes de ton entreprise. Toujours avec tes droits, et si tu l'autorises.</p>
       <p>Plusieurs sessions en parallèle. Une session par sujet, chacune avec son cycle. Les outils donnent à chacune sa propre copie du projet, pour qu'elles ne se marchent pas dessus.</p>
@@ -1631,8 +1627,8 @@
     </aside>
   </section>
 
-  <section class="slide" aria-label="Un coût d'entrée, vite rattrapé">
-    <h2>Un coût d'entrée, vite rattrapé</h2>
+  <section class="slide" aria-label="Ce que tu réutilises d’un projet à l’autre">
+    <h2>Ce que tu réutilises d’un projet à l’autre</h2>
     <div class="project-rooms">
       <figure class="project-room">
         <div class="session-room">
@@ -1660,7 +1656,7 @@
     </div>
     <aside class="notes">
       <p>Fournir la donnée a un coût : c'est le coût d'entrée.</p>
-      <p>Souviens-toi de la pièce de session. Sur ton premier projet, le mur est vide : tu y mets tout. Ta façon de travailler, être concis, le format de tes slides. Le contexte de ton équipe. Et ton sujet. Les premiers jours, ça prend du temps, mais c'est vite rattrapé : une fois écrit, chaque session repart de là, sans que tu aies à le redire.</p>
+      <p>Souviens-toi de la pièce de session. Sur ton premier projet, le mur est vide : tu y mets tout. Ta façon de travailler, être concis, le format de tes slides. Le contexte de ton équipe. Et ton sujet. Ça prend du temps au départ. Une fois ces éléments écrits, tu peux les réutiliser.</p>
       <p>Sur le projet suivant, le mur est déjà presque plein. Tes préférences sont dans ton AGENTS.md, le format de tes slides dans ton skill, et le contexte de l'équipe, tu le reprends du projet précédent.</p>
       <p>Il ne reste que le nouveau sujet : la donnée que toi seul peux lui fournir. C'est là que va ton temps.</p>
     </aside>
