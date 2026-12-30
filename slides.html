@@ -681,8 +681,7 @@
   #stage:has(.finale.active)::after { display: none; }
   .slide.finale { align-items: flex-start; gap: 28px; padding-top: 66px; }
   .finale .author { display: flex; align-items: center; gap: 32px; margin-bottom: 32px; }
-  .finale .portrait { width: 124px; height: 124px; border-radius: 50%; overflow: hidden; box-shadow: 5px 5px 0 var(--highlight); }
-  .portrait img { width: 155%; translate: -13% -6%; }
+  .finale .portrait { width: 124px; height: 124px; border-radius: 50%; object-fit: cover; object-position: center 20%; box-shadow: 5px 5px 0 var(--highlight); }
   .finale .signature { width: 352px; }
   .finale h1 { font-size: 64px; }
   .finale .lead { font-size: 25px; color: var(--ink); }
@@ -1730,7 +1729,7 @@
 
   <section class="slide finale" aria-label="À toi de jouer" data-topic="Auteur et réutilisation">
     <div class="author">
-      <span class="portrait"><img src="assets/maxime-ghignet.jpeg" alt="Portrait de Maxime GHIGNET" loading="lazy"></span>
+      <img class="portrait" src="assets/maxime-ghignet.jpeg" alt="Portrait de Maxime GHIGNET" loading="lazy">
       <img class="signature" src="assets/maxime-signature-horizontal-couleur.svg" alt="Maxime GHIGNET, MGH Consulting">
     </div>
     <div class="team-scene">
@@ -1740,7 +1739,7 @@
     <h1>À toi de <span class="good-text">jouer</span>.</h1>
     <p class="lead"><strong>Consultant indépendant · Produit &amp; Tech</strong><br>Des équipes plus autonomes,<br>des organisations plus efficaces.</p>
     <a href="https://www.linkedin.com/in/mghignet/" target="_blank" rel="noopener">Me retrouver sur LinkedIn ↗</a>
-    <p class="reuse">Partage gratuit et réutilisation en interne autorisés<br>Prestations payantes avec mon accord préalable</p>
+    <p class="reuse">Partage gratuit et réutilisation en interne autorisés</p>
     <aside class="notes">
       <p>Au début, il disait bonjour, les mains vides. Le voilà prêt, et il n’est plus seul. Présente-lui ton projet et partage avec ton équipe les consignes qui vous sont utiles.</p>
       <p>Je suis <strong>Maxime GHIGNET</strong>, consultant indépendant. J’aide les équipes Produit &amp; Tech à gagner en autonomie et les organisations à travailler plus efficacement. L’IA est un des moyens d’y parvenir.</p>
